@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+.claimmate-mcp-token
+*.pem
+*.key
+.venv/
+__pycache__/
+*.py[cod]

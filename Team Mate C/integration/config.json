@@ -1,0 +1,131 @@
+{
+  "document_kind": "claimmate_course_design",
+  "design_version": "1.0",
+  "environment": "classroom_demo",
+  "shop_id": "ceramics-demo",
+  "default_action_mode": "simulated",
+  "policy_version": "claims-v1",
+  "memory_version": "sku-v1",
+  "agents": {
+    "triage": {
+      "display_name": "ClaimMate Triage",
+      "project_role": "claims-triage-agent",
+      "trigger": "slack_mention",
+      "outcome": "Look up the claim, process it through the guarded triage service, return its route and reasons in the originating Slack thread, and flag missing shop knowledge.",
+      "entry_tool": "triage_claim",
+      "model_tool": "liquid_d1_system1",
+      "model": "d1.2"
+    },
+    "curator": {
+      "display_name": "ClaimMate Curator",
+      "project_role": "knowledge-curator-agent",
+      "trigger": "daily_schedule",
+      "tools": [
+        "memory_store_io"
+      ],
+      "outcome": "Read new claim traces and decisions since the last successful run; propose scoped shop notes with source IDs and counterexamples for the policy owner."
+    }
+  },
+  "slack": {
+    "channel_name": "#claims-review",
+    "thread_key": [
+      "slack_team_id",
+      "slack_channel_id",
+      "slack_root_ts"
+    ],
+    "reply_target": "originating_thread",
+    "reviewer_identity_source": "verified_platform_identity",
+    "reviewer_decision_owner": "member_D",
+    "reviewer_allowlist": []
+  },
+  "schedule": {
+    "agent": "curator",
+    "frequency": "daily",
+    "time_utc": "01:00",
+    "equivalent_utc_cron": "0 1 * * *",
+    "local_timezone": "Europe/Copenhagen",
+    "local_time_during_assignment": "02:00",
+    "last_successful_cursor": null
+  },
+  "workflow": {
+    "correlation_key": [
+      "shop_id",
+      "claim_id"
+    ],
+    "input_fields": [
+      "claim_id",
+      "order_id",
+      "line_id",
+      "photo_ref",
+      "claim_text"
+    ],
+    "backend_steps": [
+      "shop_order_lookup",
+      "liquid_d1_system1",
+      "policy_router"
+    ],
+    "routes": {
+      "auto_refund": "guarded_simulator",
+      "human_review": "slack_post_review_card"
+    },
+    "action_tool": "issue_refund_or_replacement",
+    "fallback_for_invalid_evidence": "human_review",
+    "on_duplicate": "return_existing_state_or_receipt",
+    "allow_automatic_denial": false
+  },
+  "tracing": {
+    "project": "ClaimMate-Demo",
+    "metadata_fields": [
+      "shop_id",
+      "claim_id",
+      "policy_version",
+      "memory_version",
+      "model_mode",
+      "action_mode"
+    ],
+    "ledger_references": [
+      "trace_id",
+      "run_id",
+      "slack_team_id",
+      "slack_channel_id",
+      "slack_root_ts",
+      "slack_permalink",
+      "receipt_id"
+    ],
+    "curator_links": [
+      "curation_run_id",
+      "source_claim_ids",
+      "source_trace_ids",
+      "proposed_note_id"
+    ]
+  },
+  "live_bindings": {
+    "triage_fleet_id": null,
+    "curator_fleet_id": null,
+    "slack_team_id": null,
+    "slack_channel_id": null,
+    "mcp_connection_name": null
+  },
+  "demo_cases": {
+    "chipped": {
+      "claim_id": "CM-4471",
+      "order_id": "ORD-4471",
+      "line_id": "L1",
+      "sku": "CER-102",
+      "amount_usd_cents": 2800,
+      "claim_text": "The cup has a small chip on the rim.",
+      "photo_ref": "fixture://chipped-rim",
+      "expected_route": "human_review"
+    },
+    "clear": {
+      "claim_id": "CM-4470",
+      "order_id": "ORD-4470",
+      "line_id": "L1",
+      "sku": "CER-102",
+      "amount_usd_cents": 2400,
+      "claim_text": "The cup arrived shattered. I would like a refund.",
+      "photo_ref": "fixture://shattered-cup",
+      "expected_route": "auto_refund"
+    }
+  }
+}

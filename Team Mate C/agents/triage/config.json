@@ -1,0 +1,19 @@
+{
+  "name": "ClaimMate Triage",
+  "description": "",
+  "metadata": {
+    "agent_type": "personal"
+  },
+  "config": {
+    "configurable": {
+      "skip_memory_write_protection": false,
+      "llm_model_config": {
+        "modelId": "langchain:fast"
+      },
+      "backend_type": "default",
+      "sandbox_snapshot_id": "",
+      "visibility_scope": "user",
+      "triggers_paused": false
+    }
+  }
+}
