@@ -9,9 +9,16 @@ A Slack mention ran Fleet's `triage_claim` tool for `CM-4471`. The backend looke
 - [Setup and test commands](README.md#run-the-triage-connection-demo)
 - [Current config](integration/config.json), [tool contracts](../Team%20Mate%20B/tools.json) and [reviewer instructions](../Team%20Mate%20D/AGENTS.md#3-human-review)
 
+## Order 2 is verified
+
+Live Slack review verified for `CM-4471`. An unauthorized reply left the case pending. The authorized reviewer produced one simulated replacement, `SIM-CM-4471-01`. Replaying the same Slack reply returned the existing receipt without another change.
+
+- [Connected Order 2 live Slack review result](evidence/triage-mcp-review-slack.json)
+- [Offline Order 2 MCP review check](evidence/triage-mcp-review-local.json)
+
 ## Orders 2–4
 
-**Order 2 status:** the review operation is built in the MCP adapter and passes the offline check with a recorded Slack thread ([result](evidence/triage-mcp-review-local.json)). The live run needs a Slack bot token, the reviewer's Slack ID and updated Fleet instructions. Steps: [Team Mate D/ORDER2_LIVE_RUN.md](../Team%20Mate%20D/ORDER2_LIVE_RUN.md).
+**Order 2 status:** verified live in Slack through Fleet ([live result](evidence/triage-mcp-review-slack.json); offline check: [result](evidence/triage-mcp-review-local.json)). Steps: [Team Mate D/ORDER2_LIVE_RUN.md](../Team%20Mate%20D/ORDER2_LIVE_RUN.md).
 
 | Order | Owners | What to connect | Proof to save |
 | --- | --- | --- | --- |

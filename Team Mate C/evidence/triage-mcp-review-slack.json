@@ -1,0 +1,63 @@
+{
+  "test": "Order 2 Slack reviewer through Fleet",
+  "case_key": "ceramics-demo:CM-4471",
+  "slack_mode": "live",
+  "action_mode": "simulated",
+  "intake": {
+    "shop_id": "ceramics-demo",
+    "claim_id": "CM-4471",
+    "order_id": "ORD-1025",
+    "route": "return_current_state",
+    "reasons": [
+      "repeat_pending_review"
+    ],
+    "status": "pending_review",
+    "receipt_id": null,
+    "trace_id": "80846e9b-0ae3-488a-8d13-3380593d49b8",
+    "initial_decision": {
+      "route": "human_review",
+      "reasons": [
+        "refund_not_requested",
+        "damage_below_min",
+        "severity_not_shattered",
+        "severity_probability_below_min"
+      ],
+      "trace_id": "9283581d-b3d3-40f5-8bfa-a8395092e088"
+    },
+    "policy_version": "claims-v1",
+    "memory_version": "sku-v1",
+    "model_mode": "fixture",
+    "action_mode": "simulated"
+  },
+  "reviews": [
+    {
+      "result": "review.unauthorized",
+      "changed": false,
+      "status": "pending_review",
+      "decision": null,
+      "reason": null,
+      "receipt_id": null,
+      "trace_id": "de986df5-e9d7-4014-90da-723e38561c8e"
+    },
+    {
+      "result": "review.replacement",
+      "changed": true,
+      "status": "completed",
+      "decision": "replacement",
+      "reason": "Rim damage affects use.",
+      "receipt_id": "SIM-CM-4471-01",
+      "trace_id": "84533909-5546-4769-a969-05269c7fa0cf"
+    },
+    {
+      "result": "review.duplicate_ignored",
+      "changed": false,
+      "status": "completed",
+      "decision": null,
+      "reason": null,
+      "receipt_id": "SIM-CM-4471-01",
+      "trace_id": "ac087897-598a-48ba-a9b8-a44243a82474"
+    }
+  ],
+  "completed_replacements": 1,
+  "replayed_same_slack_reply": true
+}
