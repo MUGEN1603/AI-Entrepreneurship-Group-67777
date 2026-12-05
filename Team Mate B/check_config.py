@@ -2,7 +2,7 @@
 
 Run from the repo root:
     python3 "Team Mate B/check_config.py" "Team Mate C/integration/config.json"
-Prints PASS / CHECK lines. CHECK means: look at it, not necessarily wrong.
+Prints one result per design check. Exit status 1 means at least one needs review.
 """
 import json
 import os
@@ -10,8 +10,6 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHARED = {"shop": "ceramics-demo", "policy": "claims-v1", "memory": "sku-v1", "model": "d1.2",
-          "cap": 4000, "cron": "0 1 * * *", "channel": "claims-review"}
 SECRET = re.compile(r"(xox[abprs]-[A-Za-z0-9-]+|sk-[A-Za-z0-9]{16,}|lsv2_[A-Za-z0-9_]+|"
                     r"\"(api_?key|token|secret|password|client_secret)\"\s*:\s*\"[^\"<]{8,}\")", re.I)
 
@@ -29,54 +27,85 @@ def walk(o, path=""):
 
 def main(cfg_path):
     out = []
-    ok = lambda c, msg: out.append(("PASS " if c else "CHECK") + "  " + msg)  # noqa: E731
-    raw = open(cfg_path, encoding="utf-8").read()
+
+    def ok(condition, message):
+        out.append(("PASS   " if condition else "CHECK  ") + message)
+
+    with open(cfg_path, encoding="utf-8") as source:
+        raw = source.read()
     try:
         cfg = json.loads(raw)
-        ok(True, "config.json parses as JSON")
-    except json.JSONDecodeError as e:
-        print("CHECK  config.json does not parse:", e)
-        return
-    tools = json.load(open(os.path.join(HERE, "tools.json")))
-    known = {t["name"] for t in tools["tools"]} | {s["name"] for s in tools["service_operations"]}
-    fleet_native = {"slack_send_channel_message", "slack_write_private_message", "slack_send_file",
-                    "slack_send_file_to_user", "slack_read_channel_history"}
+    except json.JSONDecodeError as exc:
+        print("CHECK  config.json does not parse:", exc)
+        return 1
+    if not isinstance(cfg, dict):
+        print("CHECK  config.json must contain an object")
+        return 1
+    ok(True, "config.json parses as a JSON object")
+    with open(os.path.join(HERE, "tools.json"), encoding="utf-8") as source:
+        tools = json.load(source)
+
+    agents = cfg.get("agents", {})
+    triage = agents.get("triage", {})
+    for field in ("shop_id", "policy_version", "memory_version", "currency"):
+        ok(cfg.get(field) == tools[field], f"{field} matches tools.json ({tools[field]})")
+    cap = cfg.get("auto_refund_cap_cents")
+    ok(type(cap) is int and cap == tools["auto_refund_cap_cents"],
+       "auto-refund cap matches tools.json in integer cents")
+    ok(triage.get("model") == tools["model"], "visual model matches tools.json")
+    ok(triage.get("entry_tool") == "triage_claim", "Triage calls triage_claim")
+    for name, role in (("triage", "claims-triage-agent"), ("curator", "knowledge-curator-agent")):
+        agent = agents.get(name, {})
+        bindings = agent.get("tools", [])
+        ok(agent.get("project_role") == role and isinstance(bindings, list)
+           and all(isinstance(name, str) for name in bindings)
+           and sorted(bindings) == sorted(tools["bound_by_agent"][role]),
+           f"{name} agent bindings match the course tool contract")
+
+    contract = next(t["contract"] for t in tools["tools"] if t["name"] == "triage_claim")
+    fields = contract["input"]["triage"]
+    workflow = cfg.get("workflow", {})
+    ok(set(workflow.get("input_fields", [])) == set(fields), "triage input fields match the contract")
+    ok(workflow.get("action_tool") == "issue_refund_or_replacement",
+       "the workflow uses the guarded action service")
+    examples = [e for e in contract["examples"] if e["request"]["op"] == "triage"]
+    cases = cfg.get("demo_cases", {})
+    for example in examples:
+        req = example["request"]
+        matches = [case for case in cases.values() if case.get("claim_id") == req["claim_id"]]
+        valid = len(matches) == 1
+        if valid:
+            case = matches[0]
+            payload = {key: case.get(key) for key in fields}
+            payload["shop_id"] = cfg.get("shop_id")
+            valid = (payload == {key: req[key] for key in fields}
+                     and case.get("expected_route") == example["response"]["route"])
+        ok(valid, f"{req['claim_id']} request and route match the tool example")
+    ok(all(type(case.get("amount_usd_cents")) is int for case in cases.values()),
+       "demo amounts use integer cents")
+
+    schedule = cfg.get("schedule", {})
+    ok(schedule.get("equivalent_utc_cron") == "0 1 * * *" and schedule.get("time_utc") == "01:00"
+       and schedule.get("timezone") == "UTC", "Curator runs daily at 01:00 UTC")
+    slack = cfg.get("slack", {})
+    ok(slack.get("channel_name") == "#claims-review", "review channel is #claims-review")
+    fixture = cfg.get("fixture_review", {}).get("reviewer_allowlist", [])
+    ok(isinstance(fixture, list) and "DEMO-REVIEWER" in fixture and "DEMO-OBSERVER" not in fixture,
+       "fixture permits DEMO-REVIEWER and excludes DEMO-OBSERVER")
+    live = slack.get("reviewer_allowlist")
+    ok(isinstance(live, list) and all(isinstance(user, str) and re.fullmatch(r"[UW][A-Z0-9]+", user)
+                                      and user not in (fixture or []) for user in live),
+       "live allowlist is empty or contains Slack user IDs distinct from fixture identities")
+
     leaves = list(walk(cfg))
-    text = json.dumps(cfg)
-
-    # every string listed under a key whose path mentions "tool" must be a known tool
-    referenced = {v for p, v in leaves if isinstance(v, str) and "tool" in p.lower()
-                  and re.fullmatch(r"[a-z][a-z0-9_]{3,}", v)}
-    unknown = sorted(referenced - known - fleet_native)
-    ok(not unknown, "tool names match tools.json" + ("" if not unknown else
-       ": not in tools.json -> " + ", ".join(unknown)))
-    ok("triage_claim" in text, "triage_claim is referenced (AGENTS.md expects it as the Triage wrapper)")
-    ok("issue_refund_or_replacement" not in text or "service" in text.lower(),
-       "issue_refund_or_replacement is not bound to an agent")
-
-    for label, val in [("shop id", SHARED["shop"]), ("policy version", SHARED["policy"]),
-                       ("memory version", SHARED["memory"]), ("model", SHARED["model"]),
-                       ("review channel", SHARED["channel"])]:
-        ok(val in text, f"{label} '{val}' present")
-    ok(any(v == SHARED["cap"] for _, v in leaves) or "4000" in text, "cap 4000 cents present")
-    ok("40.00" not in text or "4000" in text, "money in integer cents, not decimal dollars")
-
-    crons = [(p, v) for p, v in leaves if isinstance(v, str) and re.fullmatch(r"(\S+\s+){4}\S+", v.strip())]
-    ok(any(v.strip() == SHARED["cron"] for _, v in crons),
-       f"curator schedule '{SHARED['cron']}' present" + (f" (found {[v for _, v in crons]})" if crons else ""))
-    tz = [(p, v) for p, v in leaves if "timezone" in p.lower() or p.lower().endswith("tz")]
-    ok(not tz or all(str(v).upper() in ("UTC", "ETC/UTC") for _, v in tz),
-       "schedule time zone is UTC" + (f" (found {tz})" if tz else " (no timezone field: cron read as UTC)"))
-    ok("DEMO-REVIEWER" in text and "reviewer_allowlist" in text, "slack.reviewer_allowlist contains DEMO-REVIEWER")
-
-    hits = SECRET.findall(raw)
-    ok(not hits, "no credentials or tokens" + ("" if not hits else f" -> remove: {[h[0][:12] + '...' for h in hits]}"))
+    ok(not SECRET.search(raw), "no recognized credential patterns")
     ids = [p for p, v in leaves if any(k in p.lower() for k in ("tenant_id", "organization_id", "ls_user_id",
                                                                "oauth_provider"))
            and isinstance(v, str) and v and not v.startswith("<")]
     ok(not ids, "no workspace IDs" + ("" if not ids else f" -> consider blanking: {ids}"))
     print("\n".join(out))
+    return int(any(line.startswith("CHECK") for line in out))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "config.json")
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "config.json"))

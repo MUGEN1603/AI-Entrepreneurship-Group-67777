@@ -11,6 +11,8 @@ Both runs use fixed visual answers and scripted routes. The chipped replay block
 
 The [updated chipped-claim replay](chipped-trace-review-fix.jsonl) includes `refund_not_requested` and uses the fixture reviewer allowlist. The [original trace](chipped-trace.jsonl) preserves the trace ID referenced in the Curator screenshot.
 
+The archived intake events use `ORD-4470` and `ORD-4471`. The shared demo now uses Arman’s contract examples, `ORD-1024` for the shattered cup and `ORD-1025` for the chipped cup. The claim IDs, amounts and expected outcomes are the same. The example JPG paths are placeholders. Both offline runs use recorded scores and can run without the images.
+
 ## Fleet sandbox
 
 | Evidence | Observed result |

@@ -43,7 +43,7 @@ Hard rules for every agent:
 | --- | --- |
 | Fleet name | ClaimMate Triage |
 | Trigger | @mention in `#claims-review` with a synthetic claim ID. A webshop `claim.created` webhook is the planned production intake. It is specified, not built. |
-| Input fields | `claim_id`, `order_id`, `line_id`, `photo_ref`, `claim_text` |
+| Triage request | `op=triage`, `shop_id`, `claim_id`, `order_id`, `line_id`, `photo_ref`, `claim_text`, `requested_remedy`. The planned intake looks up the synthetic claim from its ID. |
 | Design tools | `triage_claim` (guarded service that runs `shop_order_lookup`, then `liquid_d1_system1`, then the policy router), `slack_post_review_card`, `memory_store_io` (read and flag only) |
 | Bound in Fleet now | Fleet Slack tools, including `slack_reply_to_message` and `slack_read_thread_messages`. `triage_claim` is not bound yet. |
 | Memory scope | Reads approved SKU notes and current policy. May flag a missing or contradictory note. May not write notes. |
@@ -99,24 +99,24 @@ Owner: Member D. This is the path for `CM-4471`.
 - Policy and memory version, and any approved SKU note for that SKU
 - Allowed actions: **refund**, **replacement**, **request evidence**, **decline**
 
-**Example: `CM-4471`** (Member C's offline replay, `python integration/replay.py chipped`, fixture scores)
+**Example: `CM-4471`** (Member C's offline replay, `python3 "Team Mate C/integration/replay.py" chipped` from the repository root, fixture scores)
 
 | Field | Value |
 | --- | --- |
 | Claim | $28 blue cup, SKU `CER-102`. "The cup has a small chip on the rim." |
 | Scores | damage 0.88, SKU match 0.95, severity `chipped` 0.68, review signal 0.02 |
-| Failed gates | `damage_below_min`, `severity_not_shattered`, `severity_probability_below_min`. The Request gate also fails (`refund_not_requested`), because the customer did not ask for a refund; the replay does not list this reason yet. |
+| Failed gates | `refund_not_requested`, `damage_below_min`, `severity_not_shattered`, `severity_probability_below_min`. The customer reported damage and did not request a refund. |
 | Reviewer | `DEMO-REVIEWER` chooses replacement. Reason: "Rim damage affects use." |
 | Receipt | `SIM-CM-4471-01`. A second click and a repeat both return this receipt. |
 | Rejected | `DEMO-OBSERVER` is not authorized. The click is logged and ignored. |
 
 **Reviewer rules**
-1. **Identity.** A reviewer is identified by the verified Slack user ID on the event, never by a typed name. Only identities in `slack.reviewer_allowlist` in `config.json` may act. For the demo the allowlist is `["DEMO-REVIEWER"]`; replace it with real Slack user IDs for a live test. An unauthorized decision is logged as `review.unauthorized` and changes nothing.
-2. **How a decision arrives.** The reviewer replies in the claim's thread, starting with the action and followed by the reason, for example "Replacement. A rim chip affects use." Triage reads the thread with `slack_read_thread_messages` and takes the reviewer's identity from Slack's user ID on that message. Slack buttons would need a separate interactivity handler, so they are not used in this version.
+1. **Identity.** For a connected review, check the Slack author against `slack.reviewer_allowlist`. It is empty until a shared reviewer is verified. The offline replay uses `fixture_review.reviewer_allowlist` and rejects `DEMO-OBSERVER`.
+2. **Review reply.** The reviewer posts “Replacement. Rim damage affects use.” in the claim thread. For the planned mention-based demo, mention Triage in a follow-up in that thread to resume the case. Triage reads the reviewer’s reply and calls `triage_claim` with `op=review_decision`, the shop and claim IDs, the channel ID and the **reviewer’s reply timestamp**. The service must retrieve that reply from Slack, check it belongs to the claim thread and verify the author. The offline test supplies this event as a fixture.
 3. **Reason.** Every decision needs at least one sentence explaining it. A decline must say which policy point applies.
-4. **Record.** The ledger stores actor, decision, reason, trace ID, Slack thread and receipt.
+4. **Record.** The connected ledger must link the actor, decision, reason, trace ID and Slack thread. A completed refund or replacement also carries a receipt.
 5. **Request evidence.** The case stays `pending_review`. The new evidence comes back into the same thread.
-6. **Closed case.** After a receipt the case is closed. Reopening the thread shows the final state. Further decisions are logged as `review.duplicate_ignored`.
+6. **Closed case.** A completed remedy closes the case with its receipt. A human decline closes it with the recorded reason and no remedy receipt. A repeated decision returns `review.duplicate_ignored` and leaves the outcome unchanged.
 
 ## 4. knowledge-curator-agent
 
@@ -124,7 +124,7 @@ Owner: Member D. This is the path for `CM-4471`.
 | --- | --- |
 | Fleet name | ClaimMate Curator |
 | Trigger | Daily at `0 1 * * *` UTC. A manual run for the demo is labelled as a replay of the nightly job. |
-| Design tools | `memory_store_io`: read, flag, propose. No publish permission. |
+| Design tools | `memory_store_io` reads published notes and submits proposals. Triage owns the flag operation. Only a human may authorize publication. |
 | Bound in Fleet now | No tools. The case-data source is still to be connected. |
 | Memory scope | Reads traces, reviewer decisions and current SKU notes. Writes proposals only. Keeps notes separate from the claim ledger. |
 
@@ -169,5 +169,6 @@ Slack @mention ──> Triage ──> triage_claim (order lookup → d1.2 → ro
 | Manual Curator run keeps the source trace ID | Live in Fleet |
 | Curator daily schedule, and a timer run that paused for approval | Live in Fleet |
 | Visual scores, order data, reviewer decision, refunds and replacements | Fixture. Member C's offline replay runs `CM-4470` and `CM-4471`, including the blocked observer and the ignored repeat. |
-| `triage_claim` backend, Curator data source, webshop webhook | Specified, not connected |
-| Reviewer allowlist | Decided (`DEMO-REVIEWER` for the demo); still to be added to `config.json` |
+| `triage_claim` | Member B’s reference implementation passes 37 router checks and 8 workflow steps using fixtures. The Fleet export has no ClaimMate MCP binding. |
+| Curator case feed and webshop webhook | Specified. Awaiting connection. |
+| Reviewer allowlist | Offline reviewer configured. Live allowlist empty. |

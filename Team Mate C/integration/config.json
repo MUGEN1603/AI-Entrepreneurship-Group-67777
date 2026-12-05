@@ -1,11 +1,18 @@
 {
   "document_kind": "claimmate_course_design",
-  "design_version": "1.0",
+  "design_version": "1.1",
   "environment": "classroom_demo",
   "shop_id": "ceramics-demo",
   "default_action_mode": "simulated",
+  "currency": "USD",
+  "auto_refund_cap_cents": 4000,
   "policy_version": "claims-v1",
   "memory_version": "sku-v1",
+  "references": {
+    "policy": "Team Mate B/tools.json → triage_claim.contract.gates (implemented in Team Mate B/router/claims_v1.py)",
+    "visual_questions": "Team Mate B/tools.json → service_operations → liquid_d1_system1.contract.questions",
+    "authority": "Team Mate D/AGENTS.md → 1. Who may do what"
+  },
   "agents": {
     "triage": {
       "display_name": "ClaimMate Triage",
@@ -13,8 +20,15 @@
       "trigger": "slack_mention",
       "outcome": "Look up the claim, process it through the guarded triage service, return its route and reasons in the originating Slack thread, and flag missing shop knowledge.",
       "entry_tool": "triage_claim",
-      "model_tool": "liquid_d1_system1",
-      "model": "d1.2"
+      "model": "d1.2",
+      "tools": [
+        "triage_claim",
+        "slack_post_review_card",
+        "memory_store_io",
+        "slack_reply_to_message",
+        "slack_read_thread_messages"
+      ],
+      "exported_bindings": "Team Mate C/agents/triage/tools.json"
     },
     "curator": {
       "display_name": "ClaimMate Curator",
@@ -23,7 +37,8 @@
       "tools": [
         "memory_store_io"
       ],
-      "outcome": "Read new claim traces and decisions since the last successful run; propose scoped shop notes with source IDs and counterexamples for the policy owner."
+      "outcome": "Read new claim traces and decisions since the last successful run; propose scoped shop notes with source IDs and counterexamples for the policy owner.",
+      "exported_bindings": "Team Mate C/agents/curator/tools.json"
     }
   },
   "slack": {
@@ -39,7 +54,9 @@
     "reviewer_allowlist": []
   },
   "fixture_review": {
-    "reviewer_allowlist": ["DEMO-REVIEWER"]
+    "reviewer_allowlist": [
+      "DEMO-REVIEWER"
+    ]
   },
   "schedule": {
     "agent": "curator",
@@ -48,7 +65,8 @@
     "equivalent_utc_cron": "0 1 * * *",
     "local_timezone": "Europe/Copenhagen",
     "local_time_during_assignment": "02:00",
-    "last_successful_cursor": null
+    "last_successful_cursor": null,
+    "timezone": "UTC"
   },
   "workflow": {
     "correlation_key": [
@@ -56,11 +74,13 @@
       "claim_id"
     ],
     "input_fields": [
+      "shop_id",
       "claim_id",
       "order_id",
       "line_id",
       "photo_ref",
-      "claim_text"
+      "claim_text",
+      "requested_remedy"
     ],
     "backend_steps": [
       "shop_order_lookup",
@@ -74,7 +94,9 @@
     "action_tool": "issue_refund_or_replacement",
     "fallback_for_invalid_evidence": "human_review",
     "on_duplicate": "return_existing_state_or_receipt",
-    "allow_automatic_denial": false
+    "allow_automatic_denial": false,
+    "intake_mapping": "For the classroom demo, seed intake from demo_cases. The planned Slack handler selects one record using the configured shop_id and the exact claim_id from the mention. Send its order_id, line_id, photo_ref, claim_text and requested_remedy with op=triage. If the record is missing or ambiguous, ask for the claim details and leave the case unprocessed.",
+    "review_mapping": "The planned review handler resolves the reviewer reply in the original claim thread and passes its channel_id and message_ts with shop_id, claim_id and op=review_decision. The service verifies the Slack author before applying the live allowlist."
   },
   "tracing": {
     "project": "ClaimMate-Demo",
@@ -109,26 +131,35 @@
     "slack_channel_id": null,
     "mcp_connection_name": null
   },
+  "connection_status": {
+    "slack_triage": "Seven Slack tools in the sandbox export. Mention and threaded reply observed. The agent reported triage_claim unavailable.",
+    "triage_claim": "Offline reference in Team Mate B/router/triage_claim.py. The MCP URL in the tool contract is a placeholder.",
+    "review": "Fixture identities and an in-memory ledger. The shared Slack review handler and live reviewer are pending.",
+    "curator": "Daily schedule and zero tools in the sandbox export. Manual test used supplied records. The timer test reached an instruction approval prompt. A scheduled read of the claim ledger is pending.",
+    "shared_ids": "Null entries under live_bindings have no verified shared binding recorded here."
+  },
   "demo_cases": {
     "chipped": {
       "claim_id": "CM-4471",
-      "order_id": "ORD-4471",
+      "order_id": "ORD-1025",
       "line_id": "L1",
       "sku": "CER-102",
       "amount_usd_cents": 2800,
       "claim_text": "The cup has a small chip on the rim.",
-      "photo_ref": "fixture://chipped-rim",
-      "expected_route": "human_review"
+      "photo_ref": "fixtures/cm-4471.jpg",
+      "expected_route": "human_review",
+      "requested_remedy": "unspecified"
     },
     "clear": {
       "claim_id": "CM-4470",
-      "order_id": "ORD-4470",
+      "order_id": "ORD-1024",
       "line_id": "L1",
       "sku": "CER-102",
       "amount_usd_cents": 2400,
-      "claim_text": "The cup arrived shattered. I would like a refund.",
-      "photo_ref": "fixture://shattered-cup",
-      "expected_route": "auto_refund"
+      "claim_text": "My blue cup arrived shattered. Can I get my money back?",
+      "photo_ref": "fixtures/cm-4470.jpg",
+      "expected_route": "auto_refund",
+      "requested_remedy": "refund"
     }
   }
 }

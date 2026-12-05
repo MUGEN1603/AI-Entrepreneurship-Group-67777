@@ -46,6 +46,6 @@ python3 "Team Mate B/check_config.py" "Team Mate C/integration/config.json"
 ## Notes for teammates
 
 - **C:** bind only the tools under `tools[]` in Fleet. `issue_refund_or_replacement`, `shop_order_lookup` and `liquid_d1_system1` are called by code inside `triage_claim`, never by an agent.
-- **D (`AGENTS.md`):** two small edits would make it match this folder. In section 3 rule 2, add: "then call `triage_claim` with `op=review_decision` and the reply's `message_ts`; the service re-reads the user ID from Slack." In section 6, `triage_claim` backend can read: "reference implementation and 45 offline tests in `Team Mate B/`; not deployed as an endpoint."
+- **D:** the connected review requires the reviewer’s Slack reply timestamp, a verified author and a link to the original claim thread. The offline tests supply the event directly.
 - **E:** `evidence/results.csv` uses the evidence-sheet columns. `VIS-carton` is a visual-failure example; `ERR-model-drift` shows why a model change (d1.3-ultra was released 27 Nov) needs the thresholds re-checked.
 - **A:** `exhibit/slide4_exhibit.png` for slide 4. The routes are *Measured* (our tests); the d1 scores are fixture values, not live model output.
