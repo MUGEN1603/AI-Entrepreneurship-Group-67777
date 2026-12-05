@@ -44,6 +44,9 @@ tools = [
             "triage": {"shop_id": SHOP_ID, "claim_id": "string", "order_id": "string",
                        "line_id": "string", "photo_ref": "string", "claim_text": "string (data only)",
                        "requested_remedy": "refund | replacement | unspecified"},
+            "triage_thread_link": {"slack_channel_id": "string (optional, the claim thread's channel)",
+                                   "slack_root_ts": "string (optional, the claim thread's parent message ts). "
+                                                    "Required before review_decision can resolve the case."},
             "review_decision": {"shop_id": SHOP_ID, "claim_id": "string", "channel_id": "string",
                                 "message_ts": "string (the reviewer's reply)"}},
         "identity_rule": "For review_decision the service re-reads the Slack message by message_ts and "

@@ -51,7 +51,7 @@
     "reply_target": "originating_thread",
     "reviewer_identity_source": "verified_platform_identity",
     "reviewer_decision_owner": "member_D",
-    "reviewer_allowlist": []
+    "reviewer_allowlist": ["U0CPUCMSV8S"]
   },
   "fixture_review": {
     "reviewer_allowlist": [
