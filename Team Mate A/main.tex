@@ -1,0 +1,390 @@
+% ClaimMate pitch deck for the DTU Beamer template.
+% Replace the sample main.tex in your existing Overleaf project with this file.
+% Keep the template's preamble.tex, theme files, fonts and logos unchanged.
+% Compile in Overleaf using the compiler recommended by the DTU template.
+%
+% There are 10 main slides, including the title, and 2 reference slides.
+% The private presenter script is a separate file and is not embedded here.
+% Evidence reflects repository commit 3a9655e, checked on 5 December 2026.
+
+\documentclass[aspectratio=169,hyperref={pdfpagelabels=false}]{beamer}
+\input{preamble.tex}
+
+\title{ClaimMate}
+\subtitle{Damage claims handled by agents and human reviewers}
+% Replace the author below with the actual group members before submitting.
+\author{AI for Entrepreneurship project team}
+\date{6 December 2026}
+
+\setdepartment{DTU Compute}
+\setcolor{blue}
+
+% A visible description takes the place of each photo or screenshot.
+% To add your image later, replace the entire \imageplaceholder command with:
+% \includegraphics[width=\linewidth,height=2.4cm,keepaspectratio]{your-image.png}
+% Keep any evidence labels and captions when replacing the placeholder.
+\newcommand{\imageplaceholder}[2][2.4cm]{%
+  \begingroup
+  \setlength{\fboxsep}{7pt}%
+  \noindent\fcolorbox{blue!45}{blue!4}{%
+    \parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \centering\footnotesize
+      \textbf{Image to add}\par\medskip
+      #2\par
+    }%
+  }%
+  \endgroup
+}
+
+% Compact source line above the template's existing footer.
+\newcommand{\claimsource}[1]{%
+  \par\vfill
+  {\fontsize{6.5}{8}\selectfont\color{black!65}#1\par}%
+}
+
+\begin{document}
+
+% -------------------------------------------------------------------------
+% 1. Cover. Keep the DTU template's native title layout.
+% -------------------------------------------------------------------------
+\inserttitlepage
+
+% -------------------------------------------------------------------------
+% 2. Problem and customer
+% -------------------------------------------------------------------------
+\begin{frame}{Damage claims create a manual support job}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.55\textwidth}
+      \small
+      \textbf{First customer}\par
+      Independent online ceramics and fragile-homeware merchants.
+
+      \medskip
+      \textbf{Buyer:} owner or head of support.\par
+      \textbf{User:} the support reviewer.
+
+      \medskip
+      \textbf{For each claim, the reviewer must:}
+      \begin{itemize}
+        \item Match the photo to an order.
+        \item Check policy and choose a remedy.
+        \item Save the reason for the next case.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \imageplaceholder[2.8cm]{An illustrative support workspace showing a customer's damage claim beside an order record and the shop's refund policy.}
+
+      \medskip
+      \footnotesize
+      \textbf{Problem hypothesis:} repeated checks consume time, while product knowledge stays scattered.
+    \end{column}
+  \end{columns}
+  \claimsource{Source: team project plan, p. 10. Merchant demand and baseline handling times still require validation.}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% 3. Product, decision rights and shared system of record
+% -------------------------------------------------------------------------
+\begin{frame}{One claim record connects people and agents}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \small
+      \begin{description}
+        \item[Triage agent] Gathers evidence and calls guarded tools.
+        \item[Policy code] Authorizes eligible remedies within shop rules.
+        \item[Human reviewer] Resolves exceptions and any decline.
+        \item[Curator agent] Proposes knowledge for human approval.
+      \end{description}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Shared claims record}
+        \small
+        Claim and order evidence\par\medskip
+        Policy and memory versions\par\medskip
+        Reviewer identity and reason\par\medskip
+        Remedy state and receipt
+      \end{block}
+      \footnotesize
+      Approved product notes live in a separate, versioned knowledge store.
+    \end{column}
+  \end{columns}
+  \medskip
+  \footnotesize
+  \textbf{Fleet workflow:} a Slack mention starts Triage. A nightly schedule starts Curator.\par
+  \textbf{Integration status:} intake is connected. Reviewer completion and the memory loop remain in progress.
+  \claimsource{Sources: a16z, Databricks \& the Future of the Firm (2026); team AGENTS.md and integration handoff.}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% 4. Typed visual checks and policy routing
+% -------------------------------------------------------------------------
+\begin{frame}{Visual checks feed a code-controlled policy}
+  \footnotesize
+  \textbf{System One design:} state, output type, instructions and criteria.\par
+  Liquid d1.2 is the planned visual tool. Code checks order facts and every refund gate.
+
+  \medskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \imageplaceholder[1.65cm]{A shattered ceramic cup, with a box marking the damaged area. Use an original photo or label an illustration.}
+      \medskip
+      \small\textbf{\$24 shattered cup}\par
+      \footnotesize All gates pass. One simulated refund.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \imageplaceholder[1.65cm]{A close-up of a chipped ceramic cup, clearly showing the actual rim chip.}
+      \medskip
+      \small\textbf{\$28 chipped cup}\par
+      \footnotesize Failed gates. Human review with reasons.
+    \end{column}
+  \end{columns}
+  \medskip
+  \footnotesize
+  Automatic refunds require \textbf{every gate} to pass, including the \$40 cap.\par
+  Uncertain cases go to review. \textbf{No automatic denial.}
+  \claimsource{Sources: TypeSafe AI (2026); ClaimMate router fixtures. Recorded visual scores and simulated remedies. Live photo accuracy remains unmeasured.}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% 5. Proposed learning loop
+% -------------------------------------------------------------------------
+\begin{frame}{Approved cases become shop knowledge}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.55\textwidth}
+      \small
+      \textbf{Planned learning loop}
+      \begin{enumerate}
+        \item Save cases and reviewer reasons.
+        \item Curator examines traces nightly.
+        \item Support lead approves a scoped SKU note.
+        \item Later Triage retrieves the published note.
+      \end{enumerate}
+      \medskip
+      \footnotesize
+      Each note retains source traces and a version history.\par
+      A harmful note can be rolled back.
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \begin{block}{Example to test}
+        \small
+        A verified glaze pattern helps interpret a later photo of the same product.
+      \end{block}
+      \begin{block}{Control case}
+        \small
+        A genuine rim chip must still reach human review.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \medskip
+  \footnotesize
+  \textbf{Status:} Curator setup explored in Fleet. Publication, later retrieval and measured improvement remain pending.
+  \claimsource{Sources: Anthropic, The components of agent memory (2026); LangChain, How to build a knowledge factory (2026); team memory design.}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% 6. Illustrative business case
+% -------------------------------------------------------------------------
+\begin{frame}{Value depends on claim volume}
+  \small\textbf{Illustrative scenario: 300 claims per month}
+  \medskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \small
+      Manual handling\hfill 30 hours\par
+      \textcolor{black!30}{\rule{0.95\linewidth}{0.24cm}}
+
+      \medskip
+      Assisted handling\hfill 14.5 hours\par
+      \textcolor{blue}{\rule{0.4592\linewidth}{0.24cm}}
+
+      \medskip
+      \textbf{15.5 hours of capacity released}
+
+      \medskip
+      \footnotesize
+      At 100 claims/month, the same assumptions give \textbf{-\$25} after the subscription.
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{block}{Monthly merchant value}
+        \small
+        Capacity value at \$24/hour: \textbf{\$372}\par\medskip
+        Proposed subscription: \textbf{\$149}\par\medskip
+        Value after subscription: \textbf{\$223}\par
+        \footnotesize Before other costs.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \medskip
+  \footnotesize
+  \textbf{Assumptions:} 6 manual min/claim. 40\% automatic handling. 60\% reviewed at 4 min. Audit/operations: 0.5 min per incoming claim.
+  \claimsource{Source: team project plan, p. 10. All inputs are hypotheses, in USD. Capacity value is not a measured cash saving. Vendor costs remain unmeasured.}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% 7. First market and market-sizing method
+% -------------------------------------------------------------------------
+\begin{frame}{Start with merchants selling fragile goods}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \small
+      \textbf{Initial segment}\par
+      Independent ceramics and fragile-homeware merchants with recurring damage claims.
+
+      \medskip
+      \textbf{First sales step}\par
+      A supervised pilot with an owner who can share a baseline workflow.
+
+      \medskip
+      \textbf{Expansion hypothesis}\par
+      Other fragile products using the same shared claims record.
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \small
+      \textbf{Size the market from qualified buyers}\par
+      \footnotesize
+      TAM: all qualified merchants in a defined market.\par\smallskip
+      SAM: merchants the product can serve.\par\smallskip
+      SOM: merchants the team can reach and win.
+
+      \begin{block}{Illustrative scale}
+        \small
+        1,000 merchants $\times$ \$149 $\times$ 12\par\smallskip
+        \textbf{\$1.788m in annual subscriptions}\par
+        \footnotesize At full penetration of that hypothetical segment.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \claimsource{Source: team project plan, p. 10. The merchant count and willingness to pay are unvalidated. This is a sizing example, not an established TAM or revenue forecast.}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% 8. Competition and proposed moat
+% -------------------------------------------------------------------------
+\begin{frame}{Shop-specific knowledge is the proposed moat}
+  \small
+  \begin{tabular}{@{}p{0.23\textwidth}p{0.72\textwidth}@{}}
+    \textbf{Approach} & \textbf{How it handles context} \\
+    \hline
+    \rule{0pt}{2.8ex}Manual support & Staff recover order, policy and product context for each case. \\[1.0ex]
+    Existing platforms & Loop already documents photo-condition and damage analysis. \\[1.0ex]
+    ClaimMate's proposal & Approved SKU precedents link source cases to decisions and later claims. \\
+  \end{tabular}
+
+  \medskip
+  \begin{block}{Test the advantage}
+    \small
+    Do approved notes improve unseen cases without increasing incorrect remedies?
+  \end{block}
+  \footnotesize
+  Learning gains and switching value remain unmeasured. Competitors may offer overlapping features.
+  \claimsource{Sources: Loop, AI Image Recognition (accessed 5 Dec 2026); a16z (2026); team product design.}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% 9. Evidence and limits
+% -------------------------------------------------------------------------
+\begin{frame}{Slack intake reaches the claims backend}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \small
+      \textbf{Repository evidence}
+      \begin{itemize}
+        \item 45 offline checks pass with fixed visual scores.
+        \item Slack calls Fleet Triage and returns the backend result in the same thread.
+        \item Four concurrent local requests yield one simulated refund and three repeats.
+      \end{itemize}
+      \footnotesize
+      The local ledger preserves case state after a restart.
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \imageplaceholder[2.15cm]{Actual Slack thread for CM-4471: human-review route, matching backend trace, pending-review state and no remedy receipt.}
+      \medskip
+      \footnotesize
+      \textbf{Still to validate:} connected reviewer completion, approved-memory loop, live visual accuracy and merchant value.
+    \end{column}
+  \end{columns}
+  \claimsource{Sources: team router evidence and connected Slack/local MCP test records, commit 3a9655e (5 Dec 2026). Recorded scores, simulated actions, no real refunds.}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% 10. Roadmap and concrete ask
+% -------------------------------------------------------------------------
+\begin{frame}{Next step: a controlled merchant pilot}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \small
+      \textbf{Proposed next steps}
+      \begin{enumerate}
+        \item Complete reviewer identity checks and approved-note retrieval.
+        \item Validate visual thresholds and memory on unseen cases.
+        \item Run a two-week shadow pilot with one merchant.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Measure}
+        \small
+        Reviewer minutes per case\par\smallskip
+        Correct remedies\par\smallskip
+        Duplicate-action prevention\par\smallskip
+        Outcomes with and without approved memory
+      \end{block}
+    \end{column}
+  \end{columns}
+  \medskip
+  \small
+  \textbf{Ask:} one design partner willing to share a baseline workflow and review pilot outcomes.
+  \claimsource{Proposed pilot. People approve outcomes in shadow mode. Any move to real automatic remedies requires merchant approval and further validation.}
+\end{frame}
+
+% -------------------------------------------------------------------------
+% Reference appendix: full clickable sources, no external .bib file required.
+% -------------------------------------------------------------------------
+\appendix
+
+\begin{frame}{References: design foundations}
+  \small
+  \textbf{TypeSafe AI (3 November 2026)}\par
+  \href{https://typesafe.ai/blog/dont-call-it-a-decision-model}{\textit{Don't Call It a Decision Model}}\par
+  \footnotesize Narrow visual judgments within code-controlled decisions. Slide 4.
+
+  \medskip
+  \small
+  \textbf{Ben Horowitz and Michael McGuiness, a16z (27 October 2026)}\par
+  \href{https://a16z.com/databricks-the-future-of-the-firm/}{\textit{Databricks \& the Future of the Firm}}\par
+  \footnotesize Shared systems of record, workflow knowledge and the proposed moat. Slides 3 and 8.
+
+  \medskip
+  \small
+  \textbf{Anthropic (6 November 2026)}\par
+  \href{https://www.anthropic.com/research/components-of-agent-memory}{\textit{The components of agent memory}}\par
+  \footnotesize Experience retained and consolidated into reusable knowledge. Slide 5.
+
+  \claimsource{These sources inform the design. Their research results do not establish ClaimMate's own performance.}
+\end{frame}
+
+\begin{frame}{References: curation and evidence}
+  \small
+  \textbf{Harrison Chase, LangChain (21 November 2026)}\par
+  \href{https://www.langchain.com/blog/knowledge-factory}{\textit{How to build a knowledge factory}}\par
+  \footnotesize Curating reusable knowledge for later agent work. Slide 5.
+
+  \medskip
+  \small
+  \textbf{Loop (accessed 5 December 2026)}\par
+  \href{https://help.loopreturns.com/en/articles/9565825}{\textit{AI Image Recognition}}\par
+  \footnotesize Documented photo-condition analysis. This does not establish the absence of other features. Slide 8.
+
+  \medskip
+  \small
+  \textbf{ClaimMate team materials (2026)}\par
+  \footnotesize
+  Five-person project plan, pp. 10--11: business assumptions and pitch structure.\par
+  AGENTS.md: roles, policy gates and approved-note lifecycle.\par
+  Router results and workflow checks: 37 router cases plus 8 workflow steps.\par
+  Connected Slack and local MCP records: intake, duplicate handling and restart state.\par
+  Team handoff: remaining reviewer and memory integrations.
+
+  \claimsource{Repository evidence: commit 3a9655e, checked 5 Dec 2026. Project claims use synthetic cases and simulated actions.}
+\end{frame}
+
+\end{document}
