@@ -13,6 +13,7 @@ def new_id():
 def rehearse(config, scenario):
     case = config["demo_cases"][scenario]
     claim_id = case["claim_id"]
+    reviewer_allowlist = config.get("fixture_review", {}).get("reviewer_allowlist", [])
     ledger = {"status": "new", "receipt_id": None}
     events = []
     channel = {"slack_channel_id": "DEMO-CHANNEL", "slack_team_id": "DEMO-TEAM",
@@ -37,7 +38,7 @@ def rehearse(config, scenario):
 
     def reviewer_click(actor, decision):
         trace = new_id()
-        if actor != "DEMO-REVIEWER":
+        if actor not in reviewer_allowlist:
             log(trace, "review.unauthorized", actor=actor, **channel)
             return
         if ledger["status"] == "closed":
@@ -58,8 +59,12 @@ def rehearse(config, scenario):
     if scenario == "chipped":
         scores = dict(has_photo=.99, has_damage=.88, matches_sku=.95,
                       severity="chipped", severity_probability=.68, review_signal=.02)
-        route, reasons = "human_review", ["damage_below_min", "severity_not_shattered",
-                                          "severity_probability_below_min"]
+        route, reasons = "human_review", [
+            "refund_not_requested",
+            "damage_below_min",
+            "severity_not_shattered",
+            "severity_probability_below_min",
+        ]
     else:
         scores = dict(has_photo=.99, has_damage=.96, matches_sku=.93,
                       severity="shattered", severity_probability=.91, review_signal=.03)
