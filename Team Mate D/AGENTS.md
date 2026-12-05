@@ -1,0 +1,173 @@
+# AGENTS.md: ClaimMate
+
+ClaimMate handles damaged-item claims for one fragile-goods webshop (`ceramics-demo`). A customer reports a broken ceramic cup with a photo. Agents do the fast, repeatable work: reading the claim, checking the photo with narrow typed questions, and remembering what the shop has learned. People keep every decision that is uncertain, adverse or changes policy. That split is how ClaimMate combines token capital with human capital.
+
+This file defines the agents, who may do what, and how a claim moves between agents and people.
+
+## 0. Shared values
+
+These must be identical in `config.json`, `tools.json`, `SKILL.md` and the pitch.
+
+| Item | Value |
+| --- | --- |
+| Shop, currency | `ceramics-demo`, USD, money in integer cents |
+| Auto-refund cap | $40.00 (`4000` cents). $40.01 goes to review. |
+| Versions | policy `claims-v1`, memory `sku-v1`, visual model `d1.2` |
+| Case key | `shop_id` + `claim_id`. This is also the idempotency key for actions. |
+| Review channel | `#claims-review`, one thread per claim |
+| Curator schedule | `0 1 * * *` UTC (02:00 Copenhagen in December) |
+| Action mode | `simulated`. No real money moves in the demo. |
+| Demo cases | `CM-4470`: $24 shattered cup, expected `auto_refund`. `CM-4471`: $28 chipped cup, expected `human_review`. Both are SKU `CER-102`. |
+
+## 1. Who may do what
+
+| Actor | Issue an action | Decline a claim | Propose a rule or note | Publish a rule or note |
+| --- | --- | --- | --- | --- |
+| Triage agent | No | No | Flag a gap only | No |
+| Router and action service (code) | Yes, one simulated refund, only when every gate passes | **Never** | No | No |
+| Reviewer (authorized human) | Yes: refund or replacement | **Yes, with a written reason** | No | No |
+| Support lead | Yes, when resolving an exception | Yes, with a reason | Yes | SKU notes only |
+| Shop owner / policy owner | Yes | Yes | Yes | Yes, including eligibility and the cap |
+| Curator agent | No | No | Yes, marked pending approval | No |
+
+Hard rules for every agent:
+1. **No automatic denial.** A missing, low, invalid or timed-out result sends the claim to a reviewer. It never produces a denial.
+2. **Code decides, the model judges.** The visual model answers typed questions. The router applies the policy. No agent writes a free-text verdict.
+3. **No receipt, no remedy.** A remedy is reported as done only when the action service returns a receipt.
+4. **One action per claim.** A repeat of the same `shop_id` + `claim_id` returns the existing receipt or the current state. It never issues a second action.
+5. **Memory holds precedents, not money.** Notes store references, reasons and trace IDs. Order facts and balances are re-read at action time.
+
+## 2. claims-triage-agent
+
+| Field | Value |
+| --- | --- |
+| Fleet name | ClaimMate Triage |
+| Trigger | @mention in `#claims-review` with a synthetic claim ID. A webshop `claim.created` webhook is the planned production intake. It is specified, not built. |
+| Input fields | `claim_id`, `order_id`, `line_id`, `photo_ref`, `claim_text` |
+| Design tools | `triage_claim` (guarded service that runs `shop_order_lookup`, then `liquid_d1_system1`, then the policy router), `slack_post_review_card`, `memory_store_io` (read and flag only) |
+| Bound in Fleet now | Fleet Slack tools, including `slack_reply_to_message` and `slack_read_thread_messages`. `triage_claim` is not bound yet. |
+| Memory scope | Reads approved SKU notes and current policy. May flag a missing or contradictory note. May not write notes. |
+
+**Outcome prompt**
+
+> Resolve eligible, clearly shattered, low-value claims promptly under the current shop policy. Send uncertain, high-value and potentially adverse cases to a reviewer with the evidence and the reason. Persist the outcome and flag missing shop knowledge.
+
+**Operating rules**
+1. Work only with synthetic claims. Repeat claim IDs exactly as supplied.
+2. Call `triage_claim` and report the route and reasons it returns, word for word.
+3. If `triage_claim` is unavailable or times out, say that case processing is unavailable. Do not guess a route.
+4. Reply in the thread of the message that started the run.
+5. If a needed SKU note or policy rule is missing, raise a knowledge flag through `memory_store_io` with the claim and trace IDs.
+
+**Visual questions** (System One: each has a state, type, instructions and criteria; the router reads the answers)
+
+| ID | Type | Question |
+| --- | --- | --- |
+| `has_photo` | noul | Is the ordered product visible in a usable photo? |
+| `has_damage` | noul | Is the item itself broken, cracked or chipped? Carton damage alone does not count. |
+| `matches_sku` | noul | Does the item match the ordered SKU's description, shape and colour? |
+| `severity` | choice | One of `shattered`, `chipped`, `box_only`, `intact`, `unclear` |
+| `damage_box` | box | Where is the damage? The reviewer sees the crop. |
+| `review_signal` | noul | Are there screenshot borders, stock watermarks or similar cues? Used only to request review, never as a fraud verdict. |
+
+**Auto-refund gates, policy `claims-v1`.** The router is the authority. They are listed here so reviewers can read the card.
+
+| Gate | Passes when |
+| --- | --- |
+| Order | Eligible, delivered, paid, single-line, USD, no prior remedy or open duplicate |
+| Value | Order total ≤ $40.00 and refund ≤ remaining balance |
+| Request | The customer asked for a refund |
+| Photo | `has_photo` ≥ 0.95 |
+| Damage | `has_damage` ≥ 0.90 |
+| SKU match | `matches_sku` ≥ 0.90 |
+| Severity | Top label `shattered` with probability ≥ 0.85 |
+| Review signal | `review_signal` ≤ 0.15 |
+| Box | Damage box found, valid and in bounds |
+
+All gates pass: the router sends one simulated refund to the action service. Any gate fails: the claim goes to human review with every failed reason kept.
+
+## 3. Human review
+
+Owner: Member D. This is the path for `CM-4471`.
+
+**When a claim goes to review:** any gate fails, a replacement is requested, a prior remedy is uncertain, or a tool returns an error.
+
+**The review card** (posted in the claim's thread) shows:
+- Claim ID, order ID, SKU, amount, and the customer's words
+- Photo link and damage-box crop
+- Scores and **which gates failed**, by reason code
+- Policy and memory version, and any approved SKU note for that SKU
+- Allowed actions: **refund**, **replacement**, **request evidence**, **decline**
+
+**Example: `CM-4471`** (Member C's offline replay, `python integration/replay.py chipped`, fixture scores)
+
+| Field | Value |
+| --- | --- |
+| Claim | $28 blue cup, SKU `CER-102`. "The cup has a small chip on the rim." |
+| Scores | damage 0.88, SKU match 0.95, severity `chipped` 0.68, review signal 0.02 |
+| Failed gates | `damage_below_min`, `severity_not_shattered`, `severity_probability_below_min`. The Request gate also fails (`refund_not_requested`), because the customer did not ask for a refund; the replay does not list this reason yet. |
+| Reviewer | `DEMO-REVIEWER` chooses replacement. Reason: "Rim damage affects use." |
+| Receipt | `SIM-CM-4471-01`. A second click and a repeat both return this receipt. |
+| Rejected | `DEMO-OBSERVER` is not authorized. The click is logged and ignored. |
+
+**Reviewer rules**
+1. **Identity.** A reviewer is identified by the verified Slack user ID on the event, never by a typed name. Only identities in `slack.reviewer_allowlist` in `config.json` may act. For the demo the allowlist is `["DEMO-REVIEWER"]`; replace it with real Slack user IDs for a live test. An unauthorized decision is logged as `review.unauthorized` and changes nothing.
+2. **How a decision arrives.** The reviewer replies in the claim's thread, starting with the action and followed by the reason, for example "Replacement. A rim chip affects use." Triage reads the thread with `slack_read_thread_messages` and takes the reviewer's identity from Slack's user ID on that message. Slack buttons would need a separate interactivity handler, so they are not used in this version.
+3. **Reason.** Every decision needs at least one sentence explaining it. A decline must say which policy point applies.
+4. **Record.** The ledger stores actor, decision, reason, trace ID, Slack thread and receipt.
+5. **Request evidence.** The case stays `pending_review`. The new evidence comes back into the same thread.
+6. **Closed case.** After a receipt the case is closed. Reopening the thread shows the final state. Further decisions are logged as `review.duplicate_ignored`.
+
+## 4. knowledge-curator-agent
+
+| Field | Value |
+| --- | --- |
+| Fleet name | ClaimMate Curator |
+| Trigger | Daily at `0 1 * * *` UTC. A manual run for the demo is labelled as a replay of the nightly job. |
+| Design tools | `memory_store_io`: read, flag, propose. No publish permission. |
+| Bound in Fleet now | No tools. The case-data source is still to be connected. |
+| Memory scope | Reads traces, reviewer decisions and current SKU notes. Writes proposals only. Keeps notes separate from the claim ledger. |
+
+**Outcome prompt**
+
+> Find repeated or instructive patterns in claims, approvals and reviews. Propose a scoped change with trace IDs, an example and a counterexample. Send policy-impacting edits to the shop owner. Write a changelog and make approved knowledge available to later claims.
+
+**Operating rules**
+1. Use only the synthetic claim records supplied. Every proposal includes source claim IDs, source trace IDs and the proposed note ID. Mark it "pending human approval".
+2. If the batch is empty, report 0 claims reviewed and 0 proposals. If the data is unavailable, say so.
+3. Learn from successful approvals as well as overrides. Restricting memory to failures made it less useful in Anthropic's evaluated task.
+4. Keep counterexamples. Example: a glaze-speckle note for `CER-102` must not stop a real rim chip from going to review.
+5. Never propose a change to eligibility or the $40 cap as a SKU note. Route it to the shop owner.
+
+**Note lifecycle:** proposed by the Curator, approved by the support lead, then published as a new version (`sku-v1` becomes `sku-v2`) with author, date, prior version and reason. If a note causes a wrong route or confusing advice, restore the prior version, record why, and rerun the affected tests.
+
+## 5. Handoffs
+
+```
+Slack @mention ──> Triage ──> triage_claim (order lookup → d1.2 → router)
+                                   │
+              all gates pass ──────┼────── any gate fails
+                     │                          │
+       action service: 1 simulated      review card in thread
+       refund + receipt                         │
+                     │              authorized reviewer: decision + reason
+                     │                          │
+                     └──────> claim ledger <────┘
+                                   │
+                    nightly Curator reads traces + decisions
+                                   │
+                  proposed SKU note → support lead approves
+                                   │
+                    published note is read by later claims
+```
+
+## 6. Status
+
+| Component | State |
+| --- | --- |
+| Slack @mention reaches Triage and it replies in the thread | Live in Fleet |
+| Manual Curator run keeps the source trace ID | Live in Fleet |
+| Curator daily schedule, and a timer run that paused for approval | Live in Fleet |
+| Visual scores, order data, reviewer decision, refunds and replacements | Fixture. Member C's offline replay runs `CM-4470` and `CM-4471`, including the blocked observer and the ignored repeat. |
+| `triage_claim` backend, Curator data source, webshop webhook | Specified, not connected |
+| Reviewer allowlist | Decided (`DEMO-REVIEWER` for the demo); still to be added to `config.json` |
