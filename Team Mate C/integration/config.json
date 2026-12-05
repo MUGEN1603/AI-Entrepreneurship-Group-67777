@@ -38,6 +38,9 @@
     "reviewer_decision_owner": "member_D",
     "reviewer_allowlist": []
   },
+  "fixture_review": {
+    "reviewer_allowlist": ["DEMO-REVIEWER"]
+  },
   "schedule": {
     "agent": "curator",
     "frequency": "daily",

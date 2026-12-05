@@ -9,6 +9,8 @@
 
 Both runs use fixed visual answers and scripted routes. The chipped replay blocks `DEMO-OBSERVER`, records `DEMO-REVIEWER` choosing replacement because rim damage affects use, and ignores a repeated review decision. The repeat points back to the original receipt. The reviewer decision and action share trace `9b9cfafd-e48f-4aab-8500-af6fbfec298e` in the archived replay.
 
+The [updated chipped-claim replay](chipped-trace-review-fix.jsonl) includes `refund_not_requested` and uses the fixture reviewer allowlist. The [original trace](chipped-trace.jsonl) preserves the trace ID referenced in the Curator screenshot.
+
 ## Fleet sandbox
 
 | Evidence | Observed result |
