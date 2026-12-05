@@ -27,15 +27,9 @@ Result saved in `Team Mate C/evidence/triage-mcp-review-local.json`:
 
 ## What the live run still needs
 
-### 1. Reviewer Slack ID (D)
+### 1. Reviewer Slack ID (D) · done
 
-In Slack, open the reviewer's profile → ⋮ → **Copy member ID** (starts with `U`). Add it to `Team Mate C/integration/config.json`:
-
-```json
-"reviewer_allowlist": ["U0XXXXXXX"]
-```
-
-A Slack member ID is not a secret. Member B's `check_config.py` accepts real IDs as long as they differ from the fixture names.
+Akash joined the demo workspace. His member ID `U0CPUCMSV8S` is in `slack.reviewer_allowlist` in `Team Mate C/integration/config.json`. Gaurav stays off the list so he can play the unauthorized user in step 4.
 
 ### 2. Slack token for reading the thread (C)
 

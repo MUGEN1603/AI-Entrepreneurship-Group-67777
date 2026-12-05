@@ -112,7 +112,7 @@ Owner: Member D. This is the path for `CM-4471`.
 | Rejected | `DEMO-OBSERVER` is not authorized. The click is logged and ignored. |
 
 **Reviewer rules**
-1. **Identity.** For a connected review, check the Slack author against `slack.reviewer_allowlist`. It is empty until a shared reviewer is verified. The offline replay uses `fixture_review.reviewer_allowlist` and rejects `DEMO-OBSERVER`.
+1. **Identity.** For a connected review, check the Slack author against `slack.reviewer_allowlist`. The live reviewer is Akash (Member D, Slack ID `U0CPUCMSV8S`). Everyone else, including the agent, is refused. The offline replay uses `fixture_review.reviewer_allowlist` and rejects `DEMO-OBSERVER`.
 2. **Review reply.** The reviewer posts “Replacement. Rim damage affects use.” in the claim thread, then mentions Triage in a follow-up in that thread to resume the case. Triage calls `triage_claim` with `op=review_decision`, the claim ID, the channel ID and the **reviewer’s reply timestamp**. The service re-reads that reply from Slack, checks it is a person's reply in the thread linked at intake, takes the author from Slack and checks the allowlist. Bot messages, the thread's parent, other channels and other threads are refused. `Team Mate C/integration/check_triage_mcp.py` verifies these rules offline with a recorded thread.
 3. **Reason.** Every decision needs at least one sentence explaining it. A decline must say which policy point applies.
 4. **Record.** The connected ledger must link the actor, decision, reason, trace ID and Slack thread. A completed refund or replacement also carries a receipt.
@@ -173,4 +173,4 @@ Slack @mention ──> Triage ──> triage_claim (order lookup → d1.2 → ro
 | `triage_claim` | Member B’s reference implementation passes 37 router checks and 8 workflow steps using fixtures. The original Fleet export predates the demo binding. Member C verified a Slack-triggered MCP call using the router. |
 | Curator case feed and webshop webhook | Specified. Awaiting connection. |
 | Slack reviewer → backend (`op=review_decision`) | Built in Member C's adapter. Offline check passes: unauthorized reply unchanged, reply without a reason refused, one replacement `SIM-CM-4471-01`, repeats and later decisions ignored after a restart. Live run needs a Slack bot token and a live reviewer ID. |
-| Reviewer allowlist | Offline reviewer configured. Live allowlist empty until the reviewer's Slack user ID is added. |
+| Reviewer allowlist | Offline: `DEMO-REVIEWER`. Live: Akash's Slack ID `U0CPUCMSV8S` in the demo workspace. |
