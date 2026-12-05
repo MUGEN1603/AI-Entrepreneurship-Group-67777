@@ -30,8 +30,14 @@ The [HTTP test output](triage-mcp-local.json) records seven successful calls usi
 
 A mention in `#claims-review` triggered Fleet's `triage_claim` call with `CM-4471`. Its response identified order `ORD-1025` and returned `human_review` with four reasons. The agent posted the same result and backend trace ID in the original Slack thread. The [connected test record](triage-mcp-slack.json) contains the backend result and thread references. The backend used recorded visual answers and simulated action mode. The claim stayed pending review with no receipt. Fleet also proposed an unrelated instruction edit, which was rejected before the tool call and reply completed.
 
+## Connected Order 2 Slack review
+
+Live Slack review verified for `CM-4471`. An unauthorized reply left the case pending. The authorized reviewer produced one simulated replacement, `SIM-CM-4471-01`. Replaying the same Slack reply returned the existing receipt without another change.
+
+See [the Order 2 live Slack review record](triage-mcp-review-slack.json) (and the earlier [offline review check](triage-mcp-review-local.json)).
+
 ## Connected demo checks to run
 
-1. Connect the verified Slack reviewer path. Record an authorized replacement and confirm a repeat returns the same simulated receipt.
+1. **Verified:** Connected Slack reviewer path for `CM-4471` ([record](triage-mcp-review-slack.json)) — an unauthorized reply left the case pending, the authorized reviewer recorded one simulated replacement (`SIM-CM-4471-01`), and a replay returned the same receipt without another change.
 2. Run `CM-4470` from Slack and repeat the same claim in a separate request. Confirm one simulated refund in the backend ledger. The local MCP test already covers this check.
 3. Connect the Curator to approved case data and verify the scheduled run retrieves source trace IDs.
