@@ -22,9 +22,16 @@ The archived intake events use `ORD-4470` and `ORD-4471`. The shared demo now us
 | [Daily schedule](screenshots/curator-daily.webp) | The daily entry was active at `02:00` Copenhagen time. |
 | [Automatic timer run](screenshots/curator-timer-approval.webp) | The temporary schedule fired. Fleet paused a proposed `AGENTS.md` wording change for approval. Completion after the pause is unverified. |
 
+## Local Triage MCP check
+
+The [HTTP test output](triage-mcp-local.json) records seven successful calls using two seeded claims and a temporary ledger. The chipped claim entered human review with no receipt. Four concurrent clear-claim requests yielded one simulated refund and three repeats. A server restart preserved both states. The test also rejected an unknown claim, a mismatched order, a foreign shop, a review operation, and absent or invalid authentication. These calls were made from a local MCP client.
+
+## Connected Triage demo
+
+A mention in `#claims-review` triggered Fleet's `triage_claim` call with `CM-4471`. Its response identified order `ORD-1025` and returned `human_review` with four reasons. The agent posted the same result and backend trace ID in the original Slack thread. The [connected test record](triage-mcp-slack.json) contains the backend result and thread references. The backend used recorded visual answers and simulated action mode. The claim stayed pending review with no receipt. Fleet also proposed an unrelated instruction edit, which was rejected before the tool call and reply completed.
+
 ## Connected demo checks to run
 
-1. Connect the team's `triage_claim` endpoint and capture a Slack mention, the corresponding Fleet tool call and its actual response for `CM-4471`.
-2. Verify `human_review` with an authorized reviewer action, recorded reason and a single simulated receipt. Check the actual route reasons from the connected backend.
-3. If all live policy gates pass for `CM-4470`, capture one simulated refund. Repeat with the same shop and claim ID and verify zero additional completed actions using the backend ledger.
-4. Connect the Curator to approved case data and verify the scheduled run can retrieve source trace IDs. Record whether the visual assessment used live inference or recorded scores.
+1. Connect the verified Slack reviewer path. Record an authorized replacement and confirm a repeat returns the same simulated receipt.
+2. Run `CM-4470` from Slack and repeat the same claim in a separate request. Confirm one simulated refund in the backend ledger. The local MCP test already covers this check.
+3. Connect the Curator to approved case data and verify the scheduled run retrieves source trace IDs.

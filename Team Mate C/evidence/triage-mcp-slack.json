@@ -1,0 +1,42 @@
+{
+  "verified_at_utc": "2026-12-05T14:57:06.968590+00:00",
+  "test": "Slack mention, Fleet MCP tool call, response in the original Slack thread",
+  "connection_name": "ClaimMate-Triage-Demo",
+  "tool": "triage_claim",
+  "tool_input": {
+    "claim_id": "CM-4471"
+  },
+  "backend_result": {
+    "shop_id": "ceramics-demo",
+    "claim_id": "CM-4471",
+    "order_id": "ORD-1025",
+    "route": "human_review",
+    "reasons": [
+      "refund_not_requested",
+      "damage_below_min",
+      "severity_not_shattered",
+      "severity_probability_below_min"
+    ],
+    "status": "pending_review",
+    "receipt_id": null,
+    "trace_id": "9283581d-b3d3-40f5-8bfa-a8395092e088",
+    "initial_decision": {
+      "route": "human_review",
+      "reasons": [
+        "refund_not_requested",
+        "damage_below_min",
+        "severity_not_shattered",
+        "severity_probability_below_min"
+      ],
+      "trace_id": "9283581d-b3d3-40f5-8bfa-a8395092e088"
+    },
+    "policy_version": "claims-v1",
+    "memory_version": "sku-v1",
+    "model_mode": "fixture",
+    "action_mode": "simulated"
+  },
+  "slack_thread_ts": "1796482526.385659",
+  "slack_reply_ts": "1796482568.936269",
+  "fleet_thread_id": "4c17d554-d79b-7da9-3e20-7355a038bc76",
+  "observation": "Fleet marked Triage Claim and Slack Reply To Message completed. An unrelated automatic instruction edit was rejected. The backend result matched the Slack reply."
+}

@@ -132,8 +132,8 @@
     "mcp_connection_name": null
   },
   "connection_status": {
-    "slack_triage": "Seven Slack tools in the sandbox export. Mention and threaded reply observed. The agent reported triage_claim unavailable.",
-    "triage_claim": "Offline reference in Team Mate B/router/triage_claim.py. The MCP URL in the tool contract is a placeholder.",
+    "slack_triage": "Seven Slack tools in the sandbox export. Mention and threaded reply observed. The original sandbox test reported the tool unavailable. A later Slack run called the demo MCP adapter and returned human_review in the same thread for CM-4471.",
+    "triage_claim": "Tested through the ClaimMate-Triage-Demo Fleet connection using the local MCP adapter and a temporary HTTPS tunnel. See Team Mate C/evidence/triage-mcp-slack.json. The course contract retains its placeholder URL for shared hosting.",
     "review": "Fixture identities and an in-memory ledger. The shared Slack review handler and live reviewer are pending.",
     "curator": "Daily schedule and zero tools in the sandbox export. Manual test used supplied records. The timer test reached an instruction approval prompt. A scheduled read of the claim ledger is pending.",
     "shared_ids": "Null entries under live_bindings have no verified shared binding recorded here."

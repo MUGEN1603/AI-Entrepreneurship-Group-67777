@@ -41,7 +41,7 @@ python3 "Team Mate B/check_config.py" "Team Mate C/integration/config.json"
 | --- | --- |
 | Router gates, `triage_claim` logic, reviewer allowlist, idempotency | Built and tested offline (fixtures) |
 | Live d1.2 scores | Not measured. All scores are recorded fixtures, so results show routing, not visual accuracy. |
-| `triage_claim` as a hosted MCP endpoint bound in Fleet | Not deployed. `mcp.claimmate.example` in `tools.json` is a placeholder. |
+| `triage_claim` in Fleet | Member C’s adapter passed the Slack intake test through a temporary HTTPS tunnel. See [the recorded result](../Team%20Mate%20C/evidence/triage-mcp-slack.json). The course contract keeps `mcp.claimmate.example` as a placeholder for shared hosting. |
 
 ## Notes for teammates
 

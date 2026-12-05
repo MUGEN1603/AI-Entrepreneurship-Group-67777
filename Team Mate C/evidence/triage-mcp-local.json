@@ -1,0 +1,47 @@
+{
+  "transport": "MCP over loopback HTTP",
+  "tools": [
+    "triage_claim"
+  ],
+  "first_chipped_call": {
+    "shop_id": "ceramics-demo",
+    "claim_id": "CM-4471",
+    "order_id": "ORD-1025",
+    "route": "human_review",
+    "reasons": [
+      "refund_not_requested",
+      "damage_below_min",
+      "severity_not_shattered",
+      "severity_probability_below_min"
+    ],
+    "status": "pending_review",
+    "receipt_id": null,
+    "trace_id": "1cff1a2a-a4ca-4427-a067-cd82e8a6d658",
+    "initial_decision": {
+      "route": "human_review",
+      "reasons": [
+        "refund_not_requested",
+        "damage_below_min",
+        "severity_not_shattered",
+        "severity_probability_below_min"
+      ],
+      "trace_id": "1cff1a2a-a4ca-4427-a067-cd82e8a6d658"
+    },
+    "policy_version": "claims-v1",
+    "memory_version": "sku-v1",
+    "model_mode": "fixture",
+    "action_mode": "simulated"
+  },
+  "concurrent_clear_routes": [
+    "auto_refund",
+    "return_existing_receipt",
+    "return_existing_receipt",
+    "return_existing_receipt"
+  ],
+  "after_restart": {
+    "chipped": "return_current_state",
+    "clear": "return_existing_receipt"
+  },
+  "verified_cases": 2,
+  "successful_calls": 7
+}

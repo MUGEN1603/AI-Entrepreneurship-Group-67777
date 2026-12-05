@@ -45,7 +45,7 @@ Hard rules for every agent:
 | Trigger | @mention in `#claims-review` with a synthetic claim ID. A webshop `claim.created` webhook is the planned production intake. It is specified, not built. |
 | Triage request | `op=triage`, `shop_id`, `claim_id`, `order_id`, `line_id`, `photo_ref`, `claim_text`, `requested_remedy`. The planned intake looks up the synthetic claim from its ID. |
 | Design tools | `triage_claim` (guarded service that runs `shop_order_lookup`, then `liquid_d1_system1`, then the policy router), `slack_post_review_card`, `memory_store_io` (read and flag only) |
-| Bound in Fleet now | Fleet Slack tools, including `slack_reply_to_message` and `slack_read_thread_messages`. `triage_claim` is not bound yet. |
+| Bound in Fleet now | Fleet Slack tools and `triage_claim` through the temporary classroom MCP connection. The tested adapter handles intake. The reviewer callback is pending. |
 | Memory scope | Reads approved SKU notes and current policy. May flag a missing or contradictory note. May not write notes. |
 
 **Outcome prompt**
@@ -169,6 +169,6 @@ Slack @mention ──> Triage ──> triage_claim (order lookup → d1.2 → ro
 | Manual Curator run keeps the source trace ID | Live in Fleet |
 | Curator daily schedule, and a timer run that paused for approval | Live in Fleet |
 | Visual scores, order data, reviewer decision, refunds and replacements | Fixture. Member C's offline replay runs `CM-4470` and `CM-4471`, including the blocked observer and the ignored repeat. |
-| `triage_claim` | Member B’s reference implementation passes 37 router checks and 8 workflow steps using fixtures. The Fleet export has no ClaimMate MCP binding. |
+| `triage_claim` | Member B’s reference implementation passes 37 router checks and 8 workflow steps using fixtures. The original Fleet export predates the demo binding. Member C verified a Slack-triggered MCP call using the router. |
 | Curator case feed and webshop webhook | Specified. Awaiting connection. |
 | Reviewer allowlist | Offline reviewer configured. Live allowlist empty. |
