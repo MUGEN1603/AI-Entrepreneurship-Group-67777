@@ -47,6 +47,10 @@
             "claim_text": "string (data only)",
             "requested_remedy": "refund | replacement | unspecified"
           },
+          "triage_thread_link": {
+            "slack_channel_id": "string (optional, the claim thread's channel)",
+            "slack_root_ts": "string (optional, the claim thread's parent message ts). Required before review_decision can resolve the case."
+          },
           "review_decision": {
             "shop_id": "ceramics-demo",
             "claim_id": "string",

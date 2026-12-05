@@ -43,9 +43,9 @@ Hard rules for every agent:
 | --- | --- |
 | Fleet name | ClaimMate Triage |
 | Trigger | @mention in `#claims-review` with a synthetic claim ID. A webshop `claim.created` webhook is the planned production intake. It is specified, not built. |
-| Triage request | `op=triage`, `shop_id`, `claim_id`, `order_id`, `line_id`, `photo_ref`, `claim_text`, `requested_remedy`. The planned intake looks up the synthetic claim from its ID. |
+| Triage request | `op=triage`, `shop_id`, `claim_id`, `order_id`, `line_id`, `photo_ref`, `claim_text`, `requested_remedy`, plus `slack_channel_id` and `slack_root_ts` of the claim thread so a reviewer can resolve it there. The classroom intake looks up the synthetic claim from its ID. |
 | Design tools | `triage_claim` (guarded service that runs `shop_order_lookup`, then `liquid_d1_system1`, then the policy router), `slack_post_review_card`, `memory_store_io` (read and flag only) |
-| Bound in Fleet now | Fleet Slack tools and `triage_claim` through the temporary classroom MCP connection. The tested adapter handles intake. The reviewer callback is pending. |
+| Bound in Fleet now | Fleet Slack tools and `triage_claim` through the temporary classroom MCP connection. Intake is verified live. The adapter also handles `op=review_decision`; that path is verified offline and its live run is pending. |
 | Memory scope | Reads approved SKU notes and current policy. May flag a missing or contradictory note. May not write notes. |
 
 **Outcome prompt**
@@ -56,8 +56,9 @@ Hard rules for every agent:
 1. Work only with synthetic claims. Repeat claim IDs exactly as supplied.
 2. Call `triage_claim` and report the route and reasons it returns, word for word.
 3. If `triage_claim` is unavailable or times out, say that case processing is unavailable. Do not guess a route.
-4. Reply in the thread of the message that started the run.
+4. Reply in the thread of the message that started the run. Pass that thread's channel ID and parent timestamp to `triage_claim`.
 5. If a needed SKU note or policy rule is missing, raise a knowledge flag through `memory_store_io` with the claim and trace IDs.
+6. When mentioned in a claim thread after a reviewer has replied, call `triage_claim` with `op=review_decision`, the claim ID, the channel ID and the reviewer reply's timestamp. Report the result and any receipt. Never state who the reviewer is or what they decided; the service reads both from Slack.
 
 **Visual questions** (System One: each has a state, type, instructions and criteria; the router reads the answers)
 
@@ -112,7 +113,7 @@ Owner: Member D. This is the path for `CM-4471`.
 
 **Reviewer rules**
 1. **Identity.** For a connected review, check the Slack author against `slack.reviewer_allowlist`. It is empty until a shared reviewer is verified. The offline replay uses `fixture_review.reviewer_allowlist` and rejects `DEMO-OBSERVER`.
-2. **Review reply.** The reviewer posts “Replacement. Rim damage affects use.” in the claim thread. For the planned mention-based demo, mention Triage in a follow-up in that thread to resume the case. Triage reads the reviewer’s reply and calls `triage_claim` with `op=review_decision`, the shop and claim IDs, the channel ID and the **reviewer’s reply timestamp**. The service must retrieve that reply from Slack, check it belongs to the claim thread and verify the author. The offline test supplies this event as a fixture.
+2. **Review reply.** The reviewer posts “Replacement. Rim damage affects use.” in the claim thread, then mentions Triage in a follow-up in that thread to resume the case. Triage calls `triage_claim` with `op=review_decision`, the claim ID, the channel ID and the **reviewer’s reply timestamp**. The service re-reads that reply from Slack, checks it is a person's reply in the thread linked at intake, takes the author from Slack and checks the allowlist. Bot messages, the thread's parent, other channels and other threads are refused. `Team Mate C/integration/check_triage_mcp.py` verifies these rules offline with a recorded thread.
 3. **Reason.** Every decision needs at least one sentence explaining it. A decline must say which policy point applies.
 4. **Record.** The connected ledger must link the actor, decision, reason, trace ID and Slack thread. A completed refund or replacement also carries a receipt.
 5. **Request evidence.** The case stays `pending_review`. The new evidence comes back into the same thread.
@@ -171,4 +172,5 @@ Slack @mention ──> Triage ──> triage_claim (order lookup → d1.2 → ro
 | Visual scores, order data, reviewer decision, refunds and replacements | Fixture. Member C's offline replay runs `CM-4470` and `CM-4471`, including the blocked observer and the ignored repeat. |
 | `triage_claim` | Member B’s reference implementation passes 37 router checks and 8 workflow steps using fixtures. The original Fleet export predates the demo binding. Member C verified a Slack-triggered MCP call using the router. |
 | Curator case feed and webshop webhook | Specified. Awaiting connection. |
-| Reviewer allowlist | Offline reviewer configured. Live allowlist empty. |
+| Slack reviewer → backend (`op=review_decision`) | Built in Member C's adapter. Offline check passes: unauthorized reply unchanged, reply without a reason refused, one replacement `SIM-CM-4471-01`, repeats and later decisions ignored after a restart. Live run needs a Slack bot token and a live reviewer ID. |
+| Reviewer allowlist | Offline reviewer configured. Live allowlist empty until the reviewer's Slack user ID is added. |

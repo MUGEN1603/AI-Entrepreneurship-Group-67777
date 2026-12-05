@@ -1,0 +1,83 @@
+{
+  "transport": "MCP over loopback HTTP",
+  "tools": [
+    "triage_claim"
+  ],
+  "first_chipped_call": {
+    "shop_id": "ceramics-demo",
+    "claim_id": "CM-4471",
+    "order_id": "ORD-1025",
+    "route": "human_review",
+    "reasons": [
+      "refund_not_requested",
+      "damage_below_min",
+      "severity_not_shattered",
+      "severity_probability_below_min"
+    ],
+    "status": "pending_review",
+    "receipt_id": null,
+    "trace_id": "8f92a360-20eb-49f3-b9c2-aa001bcd6a41",
+    "initial_decision": {
+      "route": "human_review",
+      "reasons": [
+        "refund_not_requested",
+        "damage_below_min",
+        "severity_not_shattered",
+        "severity_probability_below_min"
+      ],
+      "trace_id": "8f92a360-20eb-49f3-b9c2-aa001bcd6a41"
+    },
+    "policy_version": "claims-v1",
+    "memory_version": "sku-v1",
+    "model_mode": "fixture",
+    "action_mode": "simulated"
+  },
+  "concurrent_clear_routes": [
+    "auto_refund",
+    "return_existing_receipt",
+    "return_existing_receipt",
+    "return_existing_receipt"
+  ],
+  "after_restart": {
+    "chipped": "return_current_state",
+    "clear": "return_existing_receipt"
+  },
+  "review": {
+    "slack_mode": "fixture",
+    "refused_before_thread_link": true,
+    "refused_messages": [
+      "wrong channel",
+      "thread parent",
+      "bot message",
+      "unknown message"
+    ],
+    "unauthorized": "review.unauthorized",
+    "missing_reason": "review.reason_required",
+    "authorized": {
+      "shop_id": "ceramics-demo",
+      "claim_id": "CM-4471",
+      "op": "review_decision",
+      "result": "review.replacement",
+      "changed": true,
+      "status": "completed",
+      "receipt_id": "SIM-CM-4471-01",
+      "reviewer_slack_id": "UDEMOREVIEWER",
+      "decision": "replacement",
+      "reason": "Rim damage affects use.",
+      "trace_id": "9b861c43-5d0f-4d95-beac-caf737ef42cd",
+      "slack": {
+        "channel_id": "CDEMOREVIEW",
+        "thread_ts": "1796500000.000100",
+        "message_ts": "1796500000.000500"
+      },
+      "slack_mode": "fixture",
+      "action_mode": "simulated"
+    },
+    "repeat": "review.duplicate_ignored",
+    "later_decision_after_restart": "review.duplicate_ignored",
+    "intake_after_close": "return_existing_receipt",
+    "completed_actions": 1
+  },
+  "verified_cases": 2,
+  "successful_calls": 14
+}

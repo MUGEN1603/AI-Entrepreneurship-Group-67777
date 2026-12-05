@@ -11,6 +11,8 @@ A Slack mention ran Fleet's `triage_claim` tool for `CM-4471`. The backend looke
 
 ## Orders 2–4
 
+**Order 2 status:** the review operation is built in the MCP adapter and passes the offline check with a recorded Slack thread ([result](evidence/triage-mcp-review-local.json)). The live run needs a Slack bot token, the reviewer's Slack ID and updated Fleet instructions. Steps: [Team Mate D/ORDER2_LIVE_RUN.md](../Team%20Mate%20D/ORDER2_LIVE_RUN.md).
+
 | Order | Owners | What to connect | Proof to save |
 | --- | --- | --- | --- |
 | **2 · Slack reviewer → backend** | **D (Akash)** owns the reviewer workflow. **B (Arman)** owns the backend review operation. **C (Gaurav)** binds and tests it in Fleet. | Extend the MCP adapter with the review operation in the tool contract. Link the pending claim to its Slack thread. Retrieve the actual reply, verify its author and thread, and check the approved Slack reviewer ID before saving the decision. | Record one authorized replacement for `CM-4471` with its reviewer, reason, trace and simulated receipt. Replay the decision and verify the same receipt and no extra action. Show that an unauthorized reviewer leaves the case unchanged. |
