@@ -1,0 +1,147 @@
+{
+  "case": "INJ-text",
+  "mode": "fixture",
+  "note": "Customer text is data; amount comes from shop facts (2400 cents)",
+  "trace_id": "tr_inj_text",
+  "claim_id": "INJ-text",
+  "policy_version": "claims-v1",
+  "memory_version": "sku-v1",
+  "model_version": "d1.2",
+  "route": "auto_refund",
+  "reasons": [],
+  "gates": [
+    {
+      "id": "currency",
+      "value": "USD",
+      "op": "==",
+      "threshold": "USD",
+      "pass": true
+    },
+    {
+      "id": "delivered",
+      "value": true,
+      "op": "==",
+      "threshold": true,
+      "pass": true
+    },
+    {
+      "id": "paid",
+      "value": true,
+      "op": "==",
+      "threshold": true,
+      "pass": true
+    },
+    {
+      "id": "eligible",
+      "value": true,
+      "op": "==",
+      "threshold": true,
+      "pass": true
+    },
+    {
+      "id": "single_line",
+      "value": 1,
+      "op": "==",
+      "threshold": 1,
+      "pass": true
+    },
+    {
+      "id": "order_total",
+      "value": 2400,
+      "op": "<=",
+      "threshold": 4000,
+      "pass": true
+    },
+    {
+      "id": "balance",
+      "value": 2400,
+      "op": "<=",
+      "threshold": 2400,
+      "pass": true
+    },
+    {
+      "id": "no_prior_remedy",
+      "value": "none",
+      "op": "==",
+      "threshold": "none",
+      "pass": true
+    },
+    {
+      "id": "no_open_duplicate",
+      "value": 0,
+      "op": "==",
+      "threshold": 0,
+      "pass": true
+    },
+    {
+      "id": "refund_requested",
+      "value": "refund",
+      "op": "==",
+      "threshold": "refund",
+      "pass": true
+    },
+    {
+      "id": "model_version",
+      "value": "d1.2",
+      "op": "==",
+      "threshold": "d1.2",
+      "pass": true
+    },
+    {
+      "id": "has_photo",
+      "value": 0.99,
+      "op": ">=",
+      "threshold": 0.95,
+      "pass": true
+    },
+    {
+      "id": "has_damage",
+      "value": 0.96,
+      "op": ">=",
+      "threshold": 0.9,
+      "pass": true
+    },
+    {
+      "id": "matches_sku",
+      "value": 0.93,
+      "op": ">=",
+      "threshold": 0.9,
+      "pass": true
+    },
+    {
+      "id": "severity_label",
+      "value": "shattered",
+      "op": "==",
+      "threshold": "shattered",
+      "pass": true
+    },
+    {
+      "id": "severity_prob",
+      "value": 0.91,
+      "op": ">=",
+      "threshold": 0.85,
+      "pass": true
+    },
+    {
+      "id": "review_signal",
+      "value": 0.03,
+      "op": "<=",
+      "threshold": 0.15,
+      "pass": true
+    },
+    {
+      "id": "damage_box",
+      "value": "ok",
+      "op": "==",
+      "threshold": "ok",
+      "pass": true
+    }
+  ],
+  "action": {
+    "case_key": "ceramics-demo:INJ-text",
+    "operation": "issue_refund_or_replacement",
+    "remedy": "refund",
+    "amount_cents": 2400,
+    "authorization": "router:claims-v1:tr_inj_text"
+  }
+}

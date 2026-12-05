@@ -1,0 +1,20 @@
+{
+  "case": "DUP-pending",
+  "mode": "fixture",
+  "note": "Payment outcome uncertain -> reconcile by case key, never re-issue",
+  "trace_id": "tr_dup_pending",
+  "claim_id": "DUP-pending",
+  "policy_version": "claims-v1",
+  "memory_version": "sku-v1",
+  "model_version": null,
+  "route": "return_current_state",
+  "reasons": [
+    "repeat_pending"
+  ],
+  "gates": [],
+  "action": {
+    "case_key": "ceramics-demo:DUP-pending",
+    "status": "pending",
+    "receipt_id": null
+  }
+}

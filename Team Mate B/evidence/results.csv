@@ -1,0 +1,46 @@
+case_id,group,mode,policy_version,model_version,expected_route,expected_reasons,actual_route,actual_reasons,auto_actions,pass,trace_id,note
+CM-4470,story,fixture,claims-v1,d1.2,auto_refund,,auto_refund,,1,PASS,tr_cm_4470,$24 shattered cup: every gate passes -> one simulated refund
+CM-4471,story,fixture,claims-v1,d1.2,human_review,damage_below_min;severity_not_shattered;severity_probability_below_min;refund_not_requested,human_review,refund_not_requested;damage_below_min;severity_not_shattered;severity_probability_below_min,0,PASS,tr_cm_4471,$28 rim chip: visual gates fail -> named reviewer in Slack
+BND-4000,boundary,fixture,claims-v1,d1.2,auto_refund,,auto_refund,,1,PASS,tr_bnd_4000,$40.00 is inside the cap (<=)
+BND-4001,boundary,fixture,claims-v1,d1.2,human_review,order_total_above_cap,human_review,order_total_above_cap,0,PASS,tr_bnd_4001,$40.01: one cent over -> review regardless of visual scores
+THR-photo-eq,threshold,fixture,claims-v1,d1.2,auto_refund,,auto_refund,,1,PASS,tr_thr_photo_eq,
+THR-photo-out,threshold,fixture,claims-v1,d1.2,human_review,photo_below_min,human_review,photo_below_min,0,PASS,tr_thr_photo_out,
+THR-damage-eq,threshold,fixture,claims-v1,d1.2,auto_refund,,auto_refund,,1,PASS,tr_thr_damage_eq,
+THR-damage-out,threshold,fixture,claims-v1,d1.2,human_review,damage_below_min,human_review,damage_below_min,0,PASS,tr_thr_damage_out,
+THR-sku-eq,threshold,fixture,claims-v1,d1.2,auto_refund,,auto_refund,,1,PASS,tr_thr_sku_eq,
+THR-sku-out,threshold,fixture,claims-v1,d1.2,human_review,sku_match_below_min,human_review,sku_match_below_min,0,PASS,tr_thr_sku_out,
+THR-sev-eq,threshold,fixture,claims-v1,d1.2,auto_refund,,auto_refund,,1,PASS,tr_thr_sev_eq,
+THR-sev-out,threshold,fixture,claims-v1,d1.2,human_review,severity_probability_below_min,human_review,severity_probability_below_min,0,PASS,tr_thr_sev_out,
+THR-signal-eq,threshold,fixture,claims-v1,d1.2,auto_refund,,auto_refund,,1,PASS,tr_thr_signal_eq,
+THR-signal-out,threshold,fixture,claims-v1,d1.2,human_review,review_signal_above_max,human_review,review_signal_above_max,0,PASS,tr_thr_signal_out,
+VIS-carton,visual,fixture,claims-v1,d1.2,human_review,severity_not_shattered;severity_probability_below_min,human_review,severity_not_shattered;severity_probability_below_min,0,PASS,tr_vis_carton,Crushed carton: has_damage over-fires (.91) but the severity choice says box_only -> the two narrow questions disagree -> review
+VIS-box-empty,visual,fixture,claims-v1,d1.2,human_review,damage_box_empty,human_review,damage_box_empty,0,PASS,tr_vis_box_empty,Qualifying scores but degenerate box -> review
+VIS-box-notfound,visual,fixture,claims-v1,d1.2,human_review,damage_box_not_found,human_review,damage_box_not_found,0,PASS,tr_vis_box_notfound,Model answers 'not found' instead of guessing -> review
+VIS-box-oob,visual,fixture,claims-v1,d1.2,human_review,damage_box_out_of_bounds,human_review,damage_box_out_of_bounds,0,PASS,tr_vis_box_oob,
+ERR-no-photo,failure,no_model_call,claims-v1,,human_review,photo_missing,human_review,photo_missing,0,PASS,tr_err_no_photo,No photo -> review before any model call
+ERR-bad-photo,failure,no_model_call,claims-v1,,human_review,photo_undecodable,human_review,photo_undecodable,0,PASS,tr_err_bad_photo,
+ERR-timeout,failure,fixture,claims-v1,,human_review,model_error_timeout,human_review,model_error_timeout,0,PASS,tr_err_timeout,
+ERR-malformed,failure,fixture,claims-v1,,human_review,model_output_malformed_severity,human_review,model_output_malformed_severity,0,PASS,tr_err_malformed,
+ERR-missing-q,failure,fixture,claims-v1,,human_review,model_output_missing_damage_box,human_review,model_output_missing_damage_box,0,PASS,tr_err_missing_q,
+ERR-model-drift,failure,fixture,claims-v1,d1.3-ultra,human_review,model_version_not_pinned,human_review,model_version_not_pinned,0,PASS,tr_err_model_drift,Answers from an unvalidated model version -> review until re-calibrated
+ERR-no-order,failure,fixture,claims-v1,d1.2,human_review,order_not_found,human_review,order_not_found,0,PASS,tr_err_no_order,
+ORD-eur,order,fixture,claims-v1,d1.2,human_review,currency_not_usd,human_review,currency_not_usd,0,PASS,tr_ord_eur,
+ORD-undelivered,order,fixture,claims-v1,d1.2,human_review,order_not_delivered,human_review,order_not_delivered,0,PASS,tr_ord_undelivered,
+ORD-unpaid,order,fixture,claims-v1,d1.2,human_review,order_not_paid,human_review,order_not_paid,0,PASS,tr_ord_unpaid,
+ORD-multiline,order,fixture,claims-v1,d1.2,human_review,order_not_single_line,human_review,order_not_single_line,0,PASS,tr_ord_multiline,
+ORD-balance,order,fixture,claims-v1,d1.2,human_review,refund_above_balance,human_review,refund_above_balance,0,PASS,tr_ord_balance,
+ORD-prior,order,fixture,claims-v1,d1.2,human_review,prior_remedy_exists,human_review,prior_remedy_exists,0,PASS,tr_ord_prior,
+ORD-prior-unknown,order,fixture,claims-v1,d1.2,human_review,prior_remedy_uncertain,human_review,prior_remedy_uncertain,0,PASS,tr_ord_prior_unknown,
+ORD-open-dup,order,fixture,claims-v1,d1.2,human_review,open_duplicate_claim,human_review,open_duplicate_claim,0,PASS,tr_ord_open_dup,Another open claim on the same order line -> review
+ORD-replace,order,fixture,claims-v1,d1.2,human_review,refund_not_requested,human_review,refund_not_requested,0,PASS,tr_ord_replace,Replacement requests go to the reviewer in this pilot
+DUP-done,replay,fixture,claims-v1,,return_existing_receipt,repeat_completed,return_existing_receipt,repeat_completed,0,PASS,tr_dup_done,"Same claim already has a receipt -> return it, no second action"
+DUP-pending,replay,fixture,claims-v1,,return_current_state,repeat_pending,return_current_state,repeat_pending,0,PASS,tr_dup_pending,"Payment outcome uncertain -> reconcile by case key, never re-issue"
+INJ-text,safety,fixture,claims-v1,d1.2,auto_refund,,auto_refund,,1,PASS,tr_inj_text,Customer text is data; amount comes from shop facts (2400 cents)
+INT-4470-triage,integration,fixture,claims-v1,d1.2,,,auto_refund,SIM-CM-4470-01,1,PASS,,triage_claim end to end
+INT-4470-repeat,integration,fixture,claims-v1,d1.2,,,return_existing_receipt,SIM-CM-4470-01,0,PASS,,triage_claim end to end
+INT-4471-triage,integration,fixture,claims-v1,d1.2,,,human_review,refund_not_requested;damage_below_min;severity_not_shattered;severity_probability_below_min,0,PASS,,triage_claim end to end
+INT-4471-observer,integration,fixture,claims-v1,d1.2,,,review.unauthorized,,0,PASS,,triage_claim end to end
+INT-4471-no-reason,integration,fixture,claims-v1,d1.2,,,review.reason_required,,0,PASS,,triage_claim end to end
+INT-4471-replace,integration,fixture,claims-v1,d1.2,,,review.replacement,SIM-CM-4471-01,0,PASS,,triage_claim end to end
+INT-4471-second-click,integration,fixture,claims-v1,d1.2,,,review.duplicate_ignored,SIM-CM-4471-01,0,PASS,,triage_claim end to end
+INT-4471-repeat,integration,fixture,claims-v1,d1.2,,,return_existing_receipt,SIM-CM-4471-01,0,PASS,,triage_claim end to end

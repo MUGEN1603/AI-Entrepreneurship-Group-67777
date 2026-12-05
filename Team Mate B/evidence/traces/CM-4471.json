@@ -1,0 +1,155 @@
+{
+  "case": "CM-4471",
+  "mode": "fixture",
+  "note": "$28 rim chip: visual gates fail -> named reviewer in Slack",
+  "trace_id": "tr_cm_4471",
+  "claim_id": "CM-4471",
+  "policy_version": "claims-v1",
+  "memory_version": "sku-v1",
+  "model_version": "d1.2",
+  "route": "human_review",
+  "reasons": [
+    "refund_not_requested",
+    "damage_below_min",
+    "severity_not_shattered",
+    "severity_probability_below_min"
+  ],
+  "gates": [
+    {
+      "id": "currency",
+      "value": "USD",
+      "op": "==",
+      "threshold": "USD",
+      "pass": true
+    },
+    {
+      "id": "delivered",
+      "value": true,
+      "op": "==",
+      "threshold": true,
+      "pass": true
+    },
+    {
+      "id": "paid",
+      "value": true,
+      "op": "==",
+      "threshold": true,
+      "pass": true
+    },
+    {
+      "id": "eligible",
+      "value": true,
+      "op": "==",
+      "threshold": true,
+      "pass": true
+    },
+    {
+      "id": "single_line",
+      "value": 1,
+      "op": "==",
+      "threshold": 1,
+      "pass": true
+    },
+    {
+      "id": "order_total",
+      "value": 2800,
+      "op": "<=",
+      "threshold": 4000,
+      "pass": true
+    },
+    {
+      "id": "balance",
+      "value": 2800,
+      "op": "<=",
+      "threshold": 2800,
+      "pass": true
+    },
+    {
+      "id": "no_prior_remedy",
+      "value": "none",
+      "op": "==",
+      "threshold": "none",
+      "pass": true
+    },
+    {
+      "id": "no_open_duplicate",
+      "value": 0,
+      "op": "==",
+      "threshold": 0,
+      "pass": true
+    },
+    {
+      "id": "refund_requested",
+      "value": "unspecified",
+      "op": "==",
+      "threshold": "refund",
+      "pass": false
+    },
+    {
+      "id": "model_version",
+      "value": "d1.2",
+      "op": "==",
+      "threshold": "d1.2",
+      "pass": true
+    },
+    {
+      "id": "has_photo",
+      "value": 0.99,
+      "op": ">=",
+      "threshold": 0.95,
+      "pass": true
+    },
+    {
+      "id": "has_damage",
+      "value": 0.88,
+      "op": ">=",
+      "threshold": 0.9,
+      "pass": false
+    },
+    {
+      "id": "matches_sku",
+      "value": 0.95,
+      "op": ">=",
+      "threshold": 0.9,
+      "pass": true
+    },
+    {
+      "id": "severity_label",
+      "value": "chipped",
+      "op": "==",
+      "threshold": "shattered",
+      "pass": false
+    },
+    {
+      "id": "severity_prob",
+      "value": 0.14,
+      "op": ">=",
+      "threshold": 0.85,
+      "pass": false
+    },
+    {
+      "id": "review_signal",
+      "value": 0.02,
+      "op": "<=",
+      "threshold": 0.15,
+      "pass": true
+    },
+    {
+      "id": "damage_box",
+      "value": "ok",
+      "op": "==",
+      "threshold": "ok",
+      "pass": true
+    }
+  ],
+  "action": {
+    "case_key": "ceramics-demo:CM-4471",
+    "operation": "slack_post_review_card",
+    "allowed_actions": [
+      "refund",
+      "replacement",
+      "request_evidence",
+      "decline"
+    ]
+  }
+}

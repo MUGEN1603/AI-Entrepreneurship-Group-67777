@@ -1,0 +1,96 @@
+{
+  "case": "ERR-malformed",
+  "mode": "fixture",
+  "note": "",
+  "trace_id": "tr_err_malformed",
+  "claim_id": "ERR-malformed",
+  "policy_version": "claims-v1",
+  "memory_version": "sku-v1",
+  "model_version": null,
+  "route": "human_review",
+  "reasons": [
+    "model_output_malformed_severity"
+  ],
+  "gates": [
+    {
+      "id": "currency",
+      "value": "USD",
+      "op": "==",
+      "threshold": "USD",
+      "pass": true
+    },
+    {
+      "id": "delivered",
+      "value": true,
+      "op": "==",
+      "threshold": true,
+      "pass": true
+    },
+    {
+      "id": "paid",
+      "value": true,
+      "op": "==",
+      "threshold": true,
+      "pass": true
+    },
+    {
+      "id": "eligible",
+      "value": true,
+      "op": "==",
+      "threshold": true,
+      "pass": true
+    },
+    {
+      "id": "single_line",
+      "value": 1,
+      "op": "==",
+      "threshold": 1,
+      "pass": true
+    },
+    {
+      "id": "order_total",
+      "value": 2400,
+      "op": "<=",
+      "threshold": 4000,
+      "pass": true
+    },
+    {
+      "id": "balance",
+      "value": 2400,
+      "op": "<=",
+      "threshold": 2400,
+      "pass": true
+    },
+    {
+      "id": "no_prior_remedy",
+      "value": "none",
+      "op": "==",
+      "threshold": "none",
+      "pass": true
+    },
+    {
+      "id": "no_open_duplicate",
+      "value": 0,
+      "op": "==",
+      "threshold": 0,
+      "pass": true
+    },
+    {
+      "id": "refund_requested",
+      "value": "refund",
+      "op": "==",
+      "threshold": "refund",
+      "pass": true
+    }
+  ],
+  "action": {
+    "case_key": "ceramics-demo:ERR-malformed",
+    "operation": "slack_post_review_card",
+    "allowed_actions": [
+      "refund",
+      "replacement",
+      "request_evidence",
+      "decline"
+    ]
+  }
+}

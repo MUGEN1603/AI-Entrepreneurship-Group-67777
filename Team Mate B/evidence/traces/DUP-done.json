@@ -1,0 +1,20 @@
+{
+  "case": "DUP-done",
+  "mode": "fixture",
+  "note": "Same claim already has a receipt -> return it, no second action",
+  "trace_id": "tr_dup_done",
+  "claim_id": "DUP-done",
+  "policy_version": "claims-v1",
+  "memory_version": "sku-v1",
+  "model_version": null,
+  "route": "return_existing_receipt",
+  "reasons": [
+    "repeat_completed"
+  ],
+  "gates": [],
+  "action": {
+    "case_key": "ceramics-demo:DUP-done",
+    "status": "completed",
+    "receipt_id": "SIM-DUP-done-01"
+  }
+}

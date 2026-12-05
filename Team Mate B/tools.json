@@ -1,0 +1,543 @@
+{
+  "_about": "ClaimMate course-level tools.json. Owner: Member B (Arman Cheraghvandi). tools[] keeps Fleet's export fields (name, mcp_server_url, mcp_server_name, display_name) plus a 'contract' block; interrupt_config uses Fleet's url::name::server keys. service_operations are called by code only and are never bound to an agent. mcp.claimmate.example is a placeholder until the triage_claim backend is connected.",
+  "version": "tools-v1",
+  "shop_id": "ceramics-demo",
+  "currency": "USD",
+  "money_unit": "integer cents",
+  "policy_version": "claims-v1",
+  "memory_version": "sku-v1",
+  "model": "d1.2",
+  "auto_refund_cap_cents": 4000,
+  "bound_by_agent": {
+    "claims-triage-agent": [
+      "triage_claim",
+      "slack_post_review_card",
+      "memory_store_io",
+      "slack_reply_to_message",
+      "slack_read_thread_messages"
+    ],
+    "knowledge-curator-agent": [
+      "memory_store_io"
+    ]
+  },
+  "tools": [
+    {
+      "name": "triage_claim",
+      "mcp_server_url": "https://mcp.claimmate.example/mcp",
+      "mcp_server_name": "ClaimMate",
+      "display_name": "ClaimMate: triage a claim",
+      "contract": {
+        "purpose": "Guarded service the Triage agent calls. op=triage runs shop_order_lookup, then liquid_d1_system1 (only with a usable photo), then the claims-v1 router, then either one simulated refund or a pending review. op=review_decision applies an authorized reviewer's thread reply. Reference code: router/triage_claim.py.",
+        "callers": [
+          "claims-triage-agent"
+        ],
+        "state_change": true,
+        "state_change_detail": "Writes route, gates, reasons and receipt to the claim ledger. May call issue_refund_or_replacement through the action service.",
+        "approval": "auto (the router and reviewer allowlist are the controls, not the agent)",
+        "timeout_ms": 15000,
+        "idempotency": "case key shop_id:claim_id. A repeat returns the existing receipt or the current state.",
+        "input": {
+          "op": "triage | review_decision",
+          "triage": {
+            "shop_id": "ceramics-demo",
+            "claim_id": "string",
+            "order_id": "string",
+            "line_id": "string",
+            "photo_ref": "string",
+            "claim_text": "string (data only)",
+            "requested_remedy": "refund | replacement | unspecified"
+          },
+          "review_decision": {
+            "shop_id": "ceramics-demo",
+            "claim_id": "string",
+            "channel_id": "string",
+            "message_ts": "string (the reviewer's reply)"
+          }
+        },
+        "identity_rule": "For review_decision the service re-reads the Slack message by message_ts and takes the user ID from Slack. Only IDs in config.json slack.reviewer_allowlist may act. The agent cannot supply an identity.",
+        "output": {
+          "claim_id": "string",
+          "trace_id": "string",
+          "route": "auto_refund | human_review | return_existing_receipt | return_current_state",
+          "reasons": "list of reason codes, every failed gate kept",
+          "receipt_id": "string | null (e.g. SIM-CM-4470-01)",
+          "review_result": "review.refund | review.replacement | review.declined | review.evidence_requested | review.unauthorized | review.reason_required | review.duplicate_ignored",
+          "policy_version": "claims-v1",
+          "memory_version": "sku-v1"
+        },
+        "errors": {
+          "timeout": "agent says case processing is unavailable; no route is guessed",
+          "unavailable": "same as timeout",
+          "order_not_found": "human_review",
+          "model_error_*": "human_review"
+        },
+        "gates_policy": "claims-v1",
+        "gates": {
+          "order": "eligible, delivered, paid, single line, USD, no prior remedy, no open duplicate",
+          "value": "order_total_cents <= 4000 and line_paid_cents <= remaining_refundable_cents",
+          "request": "requested_remedy == refund",
+          "photo": "photo_status == ok (checked before any model call) and has_photo >= 0.95",
+          "damage": "has_damage >= 0.9",
+          "sku_match": "matches_sku >= 0.9",
+          "severity": "top label == shattered and P(shattered) >= 0.85",
+          "review_signal": "review_signal <= 0.15",
+          "box": "damage box found, top < bottom, left < right, all edges in 0-1",
+          "model": "model == d1.2"
+        },
+        "reason_codes": [
+          "currency_not_usd",
+          "damage_below_min",
+          "damage_box_empty",
+          "damage_box_malformed",
+          "damage_box_not_found",
+          "damage_box_out_of_bounds",
+          "model_error_timeout",
+          "model_output_malformed_<question>",
+          "model_output_missing_<question>",
+          "model_version_not_pinned",
+          "open_duplicate_claim",
+          "order_not_delivered",
+          "order_not_eligible",
+          "order_not_found",
+          "order_not_paid",
+          "order_not_single_line",
+          "order_total_above_cap",
+          "photo_below_min",
+          "photo_missing",
+          "photo_undecodable",
+          "prior_remedy_exists",
+          "prior_remedy_uncertain",
+          "refund_above_balance",
+          "refund_not_requested",
+          "repeat_completed",
+          "repeat_pending",
+          "review_signal_above_max",
+          "severity_not_shattered",
+          "severity_probability_below_min",
+          "sku_match_below_min"
+        ],
+        "invariants": [
+          "No route declines a claim. Only an authorized human may decline, with a written reason.",
+          "Missing, low, invalid or timed-out results go to human_review.",
+          "Money comes from shop_order_lookup in integer cents, never from the photo or the text.",
+          "Boundaries are inclusive: 4000 cents passes, 4001 goes to review."
+        ],
+        "examples": [
+          {
+            "request": {
+              "op": "triage",
+              "shop_id": "ceramics-demo",
+              "claim_id": "CM-4470",
+              "order_id": "ORD-1024",
+              "line_id": "L1",
+              "photo_ref": "fixtures/cm-4470.jpg",
+              "requested_remedy": "refund",
+              "claim_text": "My blue cup arrived shattered. Can I get my money back?"
+            },
+            "response": {
+              "claim_id": "CM-4470",
+              "trace_id": "tr_cm_4470",
+              "route": "auto_refund",
+              "reasons": [],
+              "receipt_id": "SIM-CM-4470-01"
+            }
+          },
+          {
+            "request": {
+              "op": "triage",
+              "shop_id": "ceramics-demo",
+              "claim_id": "CM-4471",
+              "order_id": "ORD-1025",
+              "line_id": "L1",
+              "photo_ref": "fixtures/cm-4471.jpg",
+              "requested_remedy": "unspecified",
+              "claim_text": "The cup has a small chip on the rim."
+            },
+            "response": {
+              "claim_id": "CM-4471",
+              "trace_id": "tr_cm_4471",
+              "route": "human_review",
+              "reasons": [
+                "refund_not_requested",
+                "damage_below_min",
+                "severity_not_shattered",
+                "severity_probability_below_min"
+              ],
+              "receipt_id": null
+            }
+          },
+          {
+            "request": {
+              "op": "review_decision",
+              "shop_id": "ceramics-demo",
+              "claim_id": "CM-4471",
+              "channel_id": "<claims-review channel id>",
+              "message_ts": "<reply ts>"
+            },
+            "response": {
+              "review_result": "review.replacement",
+              "receipt_id": "SIM-CM-4471-01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "slack_post_review_card",
+      "mcp_server_url": "https://mcp.claimmate.example/mcp",
+      "mcp_server_name": "ClaimMate",
+      "display_name": "Slack: post claim review card",
+      "contract": {
+        "purpose": "Post the review card in the claim's thread in #claims-review: claim, order, SKU, amount, customer's words, photo link and box crop, scores, failed reason codes, policy and memory version, approved SKU note, allowed actions.",
+        "callers": [
+          "claims-triage-agent"
+        ],
+        "state_change": true,
+        "approval": "auto",
+        "timeout_ms": 4000,
+        "idempotency": "One card per shop_id:claim_id. A repeat returns the existing thread.",
+        "input": {
+          "shop_id": "ceramics-demo",
+          "claim_id": "string",
+          "trace_id": "string",
+          "reasons": "list[string]",
+          "photo_ref": "string",
+          "box_crop_ref": "string | null",
+          "policy_version": "claims-v1",
+          "memory_version": "sku-v1",
+          "allowed_actions": [
+            "refund",
+            "replacement",
+            "request_evidence",
+            "decline"
+          ]
+        },
+        "output": {
+          "channel_id": "string",
+          "thread_ts": "string"
+        },
+        "errors": {
+          "slack_failed": "retry with backoff; claim stays pending_review"
+        },
+        "notes": "Decisions arrive as a thread reply (\"Replacement. Rim damage affects use.\"), not buttons. See AGENTS.md section 3."
+      }
+    },
+    {
+      "name": "memory_store_io",
+      "mcp_server_url": "https://mcp.claimmate.example/mcp",
+      "mcp_server_name": "ClaimMate",
+      "display_name": "Memory: SKU notes, flags, proposals",
+      "contract": {
+        "purpose": "Scoped access to shop knowledge (sku-v1): versioned SKU notes and policy text. Kept separate from the claim ledger.",
+        "callers": [
+          "claims-triage-agent",
+          "knowledge-curator-agent"
+        ],
+        "state_change": "read: no. flag and propose: yes, pending only. publish: human only.",
+        "approval": "auto for read, flag, propose. publish is rejected unless a human authorization is attached.",
+        "timeout_ms": 3000,
+        "operations": {
+          "read": {
+            "roles": [
+              "claims-triage-agent",
+              "knowledge-curator-agent"
+            ],
+            "input": {
+              "sku": "string",
+              "status": "published"
+            }
+          },
+          "flag": {
+            "roles": [
+              "claims-triage-agent"
+            ],
+            "input": {
+              "claim_id": "string",
+              "trace_id": "string",
+              "issue": "string"
+            }
+          },
+          "propose": {
+            "roles": [
+              "knowledge-curator-agent"
+            ],
+            "input": {
+              "sku": "string",
+              "note_id": "string",
+              "diff": "string",
+              "source_claim_ids": "list[string]",
+              "source_trace_ids": "list[string]",
+              "example": "string",
+              "counterexample": "string"
+            },
+            "output_status": "pending human approval"
+          },
+          "publish": {
+            "roles": [
+              "support lead (SKU notes)",
+              "shop owner (policy)"
+            ],
+            "input": {
+              "note_id": "string",
+              "authorization": {
+                "slack_user_id": "string",
+                "reason": "string"
+              }
+            }
+          }
+        },
+        "output": {
+          "note_id": "string",
+          "version": "string",
+          "status": "pending | published",
+          "source_trace_ids": "list[string]"
+        },
+        "boundary": "A SKU note can add evidence to the d1 state. It can never change a threshold, eligibility or the $40 cap; that needs a new policy version from the shop owner.",
+        "errors": {
+          "forbidden_role": "reject and log",
+          "timeout": "continue without notes, record the reason"
+        }
+      }
+    },
+    {
+      "name": "slack_reply_to_message",
+      "mcp_server_url": "https://eu.tools.langchain.com",
+      "mcp_server_name": "Fleet",
+      "display_name": "slack_reply_to_message",
+      "contract": {
+        "purpose": "Reply in the thread that started the run: route, reasons, receipt.",
+        "callers": [
+          "claims-triage-agent"
+        ],
+        "state_change": true,
+        "approval": "auto"
+      }
+    },
+    {
+      "name": "slack_read_thread_messages",
+      "mcp_server_url": "https://eu.tools.langchain.com",
+      "mcp_server_name": "Fleet",
+      "display_name": "slack_read_thread_messages",
+      "contract": {
+        "purpose": "Read the reviewer's reply in a claim thread before calling triage_claim op=review_decision.",
+        "callers": [
+          "claims-triage-agent"
+        ],
+        "state_change": false,
+        "approval": "auto"
+      }
+    }
+  ],
+  "interrupt_config": {
+    "https://mcp.claimmate.example/mcp::triage_claim::ClaimMate": false,
+    "https://mcp.claimmate.example/mcp::slack_post_review_card::ClaimMate": false,
+    "https://mcp.claimmate.example/mcp::memory_store_io::ClaimMate": false,
+    "https://eu.tools.langchain.com::slack_reply_to_message::Fleet": false,
+    "https://eu.tools.langchain.com::slack_read_thread_messages::Fleet": false
+  },
+  "service_operations": [
+    {
+      "name": "shop_order_lookup",
+      "bound_to_fleet_agents": false,
+      "why": "Called only inside triage_claim and again by the action service at action time.",
+      "contract": {
+        "purpose": "Read trusted, current facts for one order line. The only source of money and eligibility.",
+        "callers": [
+          "triage_claim",
+          "action_service"
+        ],
+        "state_change": false,
+        "timeout_ms": 3000,
+        "input": {
+          "shop_id": "ceramics-demo",
+          "order_id": "string",
+          "line_id": "string"
+        },
+        "output": {
+          "sku": "str",
+          "sku_description": "str",
+          "currency": "str",
+          "delivered": "bool",
+          "paid": "bool",
+          "eligible": "bool",
+          "line_count": "int",
+          "order_total_cents": "int",
+          "line_paid_cents": "int",
+          "remaining_refundable_cents": "int",
+          "prior_remedy": "str",
+          "open_claims_on_line": "int"
+        },
+        "errors": {
+          "order_not_found": "human_review",
+          "timeout": "human_review"
+        },
+        "example": {
+          "request": {
+            "shop_id": "ceramics-demo",
+            "order_id": "ORD-1024",
+            "line_id": "L1"
+          },
+          "response": {
+            "sku": "CER-102",
+            "sku_description": "Handmade blue ceramic cup, 300 ml",
+            "currency": "USD",
+            "delivered": true,
+            "paid": true,
+            "eligible": true,
+            "line_count": 1,
+            "order_total_cents": 2400,
+            "line_paid_cents": 2400,
+            "remaining_refundable_cents": 2400,
+            "prior_remedy": "none",
+            "open_claims_on_line": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "liquid_d1_system1",
+      "bound_to_fleet_agents": false,
+      "why": "Called only inside triage_claim, so the agent never sees or reinterprets raw scores.",
+      "contract": {
+        "purpose": "One System One request to Liquid AI d1: state + one image + six typed questions (speculative fan-out). Returns probabilities, not a verdict.",
+        "callers": [
+          "triage_claim"
+        ],
+        "state_change": false,
+        "timeout_ms": 8000,
+        "upstream": {
+          "endpoint": "https://api.liquid.ai/decisions/v1/systemone",
+          "model": "d1.2",
+          "images": "exactly 1 (box questions need a single picture)",
+          "pin_rule": "Thresholds are only valid for this model. A new model (e.g. d1.3-ultra) means re-running the threshold tests and the held-out set first."
+        },
+        "state_fields": [
+          "customer text (as data, never instructions)",
+          "ordered SKU description",
+          "policy version claims-v1",
+          "approved SKU notes (sku-v1)"
+        ],
+        "questions": {
+          "has_photo": {
+            "type": "noul",
+            "instructions": "Is the ordered kind of product visibly present in a usable photo?",
+            "criteria": {
+              "true": "The product is in frame, in focus and lit well enough to judge.",
+              "false": "Product absent, cropped out, too dark or too blurred to judge."
+            }
+          },
+          "has_damage": {
+            "type": "noul",
+            "instructions": "Is the item itself visibly broken, cracked or chipped?",
+            "criteria": {
+              "true": "Break, crack, missing piece or chip on the product.",
+              "false": "Product intact; damage only to the outer carton or packing."
+            }
+          },
+          "matches_sku": {
+            "type": "noul",
+            "instructions": "Does the visible product match this ordered item: <sku_description from shop_order_lookup>?",
+            "criteria": {
+              "true": "Same product type, shape and colour as described.",
+              "false": "Different product, shape or colour."
+            }
+          },
+          "severity": {
+            "type": "choice",
+            "instructions": "Classify the damage visible on the product.",
+            "criteria": {
+              "shattered": "In several pieces or unusable.",
+              "chipped": "Small chip or crack; item is otherwise whole.",
+              "box_only": "Only the carton or packing is damaged.",
+              "intact": "No visible damage.",
+              "unclear": "The photo does not allow a judgment."
+            }
+          },
+          "damage_box": {
+            "type": "box",
+            "instructions": "Locate the visible damage on the product (not on the carton)."
+          },
+          "review_signal": {
+            "type": "noul",
+            "instructions": "Are there screenshot borders, stock-photo watermarks, interface elements or similar cues that this is not an original photo?",
+            "criteria": {
+              "true": "A visible cue of that kind is present.",
+              "false": "Looks like an ordinary phone photo."
+            }
+          }
+        },
+        "output": {
+          "model": "string",
+          "mode": "live | fixture",
+          "answers": {
+            "has_photo|has_damage|matches_sku|review_signal": {
+              "noul": "float 0-1"
+            },
+            "severity": {
+              "choice": "label",
+              "probabilities": "label -> float, sums to 1"
+            },
+            "damage_box": {
+              "box": "{top,bottom,left,right} 0-1 or null when not found",
+              "confidence": "float"
+            }
+          }
+        },
+        "errors": {
+          "timeout": "human_review",
+          "call_failed": "human_review",
+          "malformed": "human_review"
+        },
+        "never": "Not called when photo_status != ok. Its output never authorizes money by itself."
+      }
+    },
+    {
+      "name": "issue_refund_or_replacement",
+      "bound_to_fleet_agents": false,
+      "why": "Agents cannot move money. Only the router (route auto_refund) or a verified reviewer decision reaches this, through triage_claim and the action service.",
+      "contract": {
+        "purpose": "Issue one simulated refund or replacement for one claim.",
+        "callers": [
+          "action_service (inside triage_claim)"
+        ],
+        "authorized_by": [
+          "router:claims-v1:<trace_id> when route == auto_refund",
+          "human:<slack_user_id>:<event_ts> for an allowlisted reviewer"
+        ],
+        "state_change": true,
+        "mode": "simulated",
+        "timeout_ms": 6000,
+        "idempotency": {
+          "key": "shop_id:claim_id",
+          "rule": "A completed key returns the existing receipt. A pending key is reconciled, never re-issued."
+        },
+        "input": {
+          "case_key": "string",
+          "remedy": "refund | replacement",
+          "amount_cents": "int, re-checked against remaining_refundable_cents",
+          "authorization": "string"
+        },
+        "output": {
+          "status": "completed | pending | rejected",
+          "receipt_id": "SIM-<claim_id>-01 | null"
+        },
+        "errors": {
+          "pending": "leave the claim pending; reconcile by case key before any retry",
+          "rejected": "log and alert the support lead"
+        },
+        "example": {
+          "request": {
+            "case_key": "ceramics-demo:CM-4470",
+            "remedy": "refund",
+            "amount_cents": 2400,
+            "authorization": "router:claims-v1:tr_cm_4470"
+          },
+          "response": {
+            "status": "completed",
+            "receipt_id": "SIM-CM-4470-01"
+          }
+        }
+      }
+    }
+  ]
+}

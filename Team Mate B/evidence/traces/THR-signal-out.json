@@ -1,0 +1,152 @@
+{
+  "case": "THR-signal-out",
+  "mode": "fixture",
+  "note": "",
+  "trace_id": "tr_thr_signal_out",
+  "claim_id": "THR-signal-out",
+  "policy_version": "claims-v1",
+  "memory_version": "sku-v1",
+  "model_version": "d1.2",
+  "route": "human_review",
+  "reasons": [
+    "review_signal_above_max"
+  ],
+  "gates": [
+    {
+      "id": "currency",
+      "value": "USD",
+      "op": "==",
+      "threshold": "USD",
+      "pass": true
+    },
+    {
+      "id": "delivered",
+      "value": true,
+      "op": "==",
+      "threshold": true,
+      "pass": true
+    },
+    {
+      "id": "paid",
+      "value": true,
+      "op": "==",
+      "threshold": true,
+      "pass": true
+    },
+    {
+      "id": "eligible",
+      "value": true,
+      "op": "==",
+      "threshold": true,
+      "pass": true
+    },
+    {
+      "id": "single_line",
+      "value": 1,
+      "op": "==",
+      "threshold": 1,
+      "pass": true
+    },
+    {
+      "id": "order_total",
+      "value": 2400,
+      "op": "<=",
+      "threshold": 4000,
+      "pass": true
+    },
+    {
+      "id": "balance",
+      "value": 2400,
+      "op": "<=",
+      "threshold": 2400,
+      "pass": true
+    },
+    {
+      "id": "no_prior_remedy",
+      "value": "none",
+      "op": "==",
+      "threshold": "none",
+      "pass": true
+    },
+    {
+      "id": "no_open_duplicate",
+      "value": 0,
+      "op": "==",
+      "threshold": 0,
+      "pass": true
+    },
+    {
+      "id": "refund_requested",
+      "value": "refund",
+      "op": "==",
+      "threshold": "refund",
+      "pass": true
+    },
+    {
+      "id": "model_version",
+      "value": "d1.2",
+      "op": "==",
+      "threshold": "d1.2",
+      "pass": true
+    },
+    {
+      "id": "has_photo",
+      "value": 0.99,
+      "op": ">=",
+      "threshold": 0.95,
+      "pass": true
+    },
+    {
+      "id": "has_damage",
+      "value": 0.96,
+      "op": ">=",
+      "threshold": 0.9,
+      "pass": true
+    },
+    {
+      "id": "matches_sku",
+      "value": 0.93,
+      "op": ">=",
+      "threshold": 0.9,
+      "pass": true
+    },
+    {
+      "id": "severity_label",
+      "value": "shattered",
+      "op": "==",
+      "threshold": "shattered",
+      "pass": true
+    },
+    {
+      "id": "severity_prob",
+      "value": 0.91,
+      "op": ">=",
+      "threshold": 0.85,
+      "pass": true
+    },
+    {
+      "id": "review_signal",
+      "value": 0.151,
+      "op": "<=",
+      "threshold": 0.15,
+      "pass": false
+    },
+    {
+      "id": "damage_box",
+      "value": "ok",
+      "op": "==",
+      "threshold": "ok",
+      "pass": true
+    }
+  ],
+  "action": {
+    "case_key": "ceramics-demo:THR-signal-out",
+    "operation": "slack_post_review_card",
+    "allowed_actions": [
+      "refund",
+      "replacement",
+      "request_evidence",
+      "decline"
+    ]
+  }
+}
