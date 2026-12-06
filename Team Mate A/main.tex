@@ -18,23 +18,6 @@
 \setdepartment{DTU Compute}
 \setcolor{blue}
 
-% A visible description takes the place of each photo or screenshot.
-% To add your image later, replace the entire \imageplaceholder command with:
-% \includegraphics[width=\linewidth,height=2.4cm,keepaspectratio]{your-image.png}
-% Keep any evidence labels and captions when replacing the placeholder.
-\newcommand{\imageplaceholder}[2][2.4cm]{%
-  \begingroup
-  \setlength{\fboxsep}{7pt}%
-  \noindent\fcolorbox{blue!45}{blue!4}{%
-    \parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
-      \centering\footnotesize
-      \textbf{Image to add}\par\medskip
-      #2\par
-    }%
-  }%
-  \endgroup
-}
-
 % Compact note or citation above the DTU footer.
 \newcommand{\claimfooter}[1]{%
   \par\vfill
@@ -74,7 +57,9 @@
       \end{itemize}
     \end{column}
     \begin{column}{0.41\textwidth}
-      \imageplaceholder[2.8cm]{An illustrative support workspace showing a customer's damage claim beside an order record and the shop's refund policy.}
+      {\centering
+        \includegraphics[width=\linewidth]{figures/support-workspace-ai.png}\par
+      }
 
       \medskip
       \footnotesize
@@ -82,6 +67,7 @@
       ClaimMate prepares the evidence for review, so staff can spend less time gathering it and give customers an answer sooner.
     \end{column}
   \end{columns}
+  \claimfooter{Support workspace image generated with OpenAI's image generation tool.}
 \end{frame}
 
 % -------------------------------------------------------------------------
@@ -113,7 +99,10 @@
   \end{columns}
   \medskip
   \footnotesize
-  \textbf{Fleet workflow:} a Slack mention starts Triage. A nightly schedule starts Curator.
+  \textbf{Triage goal}\enspace
+  Resolve eligible damage claims under shop policy. Send exceptions to an authorized reviewer with the evidence and reasons.\par\smallskip
+  \textbf{LangSmith Fleet workflow}\enspace
+  A Slack mention starts Triage, which calls \texttt{triage\_claim}. The reviewer replies in the same thread and mentions Triage again to record the decision. Curator reads completed cases on a schedule.
   \claimfooter{Source: a16z, Databricks \& the Future of the Firm (2026).}
 \end{frame}
 
@@ -123,21 +112,23 @@
 \begin{frame}{Visual checks feed a code-controlled policy}
   \footnotesize
   \textbf{System One design:} state, output type, instructions and criteria.\par
-  The design uses Liquid d1.2 for visual checks. Code checks order facts and every refund gate.
+  The design asks Liquid d1.2 for a typed severity label, such as \texttt{shattered}, \texttt{chipped} or \texttt{unclear}. Policy code checks that answer alongside order facts.
 
   \medskip
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \imageplaceholder[1.65cm]{A shattered ceramic cup, with a box marking the damaged area. Use an original photo or label an illustration.}
+      \centering
+      \includegraphics[height=2.1cm,keepaspectratio]{figures/shattered-cup-ai.png}\par
       \medskip
       \small\textbf{\$24 shattered cup}\par
-      \footnotesize All gates pass. One simulated refund.
+      \footnotesize All gates pass. One simulated refund.\par
     \end{column}
     \begin{column}{0.48\textwidth}
-      \imageplaceholder[1.65cm]{A close-up of a chipped ceramic cup, clearly showing the actual rim chip.}
+      \centering
+      \includegraphics[height=2.1cm,keepaspectratio]{figures/chipped-rim-ai.png}\par
       \medskip
       \small\textbf{\$28 chipped cup}\par
-      \footnotesize Failed gates. Human review with reasons.
+      \footnotesize Human review with reasons.\par
     \end{column}
   \end{columns}
   \medskip
@@ -146,7 +137,8 @@
   Uncertain cases go to review. \textbf{No automatic denial.}
   \par\smallskip
   The demo uses recorded visual scores and simulated remedies.
-  \claimfooter{Source: TypeSafe AI, Don't Call It a Decision Model (2026).}
+  \claimfooter{Cup illustrations generated with OpenAI's image generation tool.\par
+    Source: TypeSafe AI, Don't Call It a Decision Model (2026).}
 \end{frame}
 
 % -------------------------------------------------------------------------
@@ -169,13 +161,10 @@
       A harmful note can be rolled back.
     \end{column}
     \begin{column}{0.41\textwidth}
-      \begin{block}{Example to test}
+      \begin{block}{Example product note}
         \small
-        A verified glaze pattern helps interpret a later photo of the same product.
-      \end{block}
-      \begin{block}{Control case}
-        \small
-        A genuine rim chip must still reach human review.
+        Small glaze speckles can be normal for cup \texttt{CER-102}.\par\medskip
+        Triage uses this context when assessing a later claim for the same product. A chipped rim still goes to human review.
       \end{block}
     \end{column}
   \end{columns}
@@ -232,26 +221,21 @@
 % -------------------------------------------------------------------------
 % 8. Recorded demo evidence
 % -------------------------------------------------------------------------
-\begin{frame}{What the claims demo showed}
+\begin{frame}{Two claims resolved in the Slack demo}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
-      \begin{block}{Slack review handoff}
+      \begin{block}{Shattered cup}
         \small
-        A Slack mention triggered Fleet Triage for claim \texttt{CM-4471}.\par\medskip
-        \textbf{Result:} human review with four reasons, posted in the same thread.\par\medskip
-        \footnotesize
-        Matching backend trace starts with \texttt{9283581d}.
+        The backend recorded one simulated refund for \texttt{CM-4470}.\par\medskip
+        A repeat request returned the same receipt, \texttt{SIM-CM-4470-01}.
       \end{block}
-      % This is a summary of the successful test record. Add a screenshot
-      % here if you have one that shows this same connected Slack run.
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{block}{Duplicate refund prevention}
+      \begin{block}{Chipped cup}
         \small
-        Four local requests arrived at the same time for one eligible claim.\par\medskip
-        \textbf{Result:} one simulated refund. The other three requests got the existing receipt.\par\medskip
-        \footnotesize
-        The ledger retained the record after a restart.
+        An unauthorized reply left \texttt{CM-4471} in review.\par\medskip
+        An authorized reviewer issued one simulated replacement.\par\medskip
+        Replaying the reply returned the same receipt, \texttt{SIM-CM-4471-01}.
       \end{block}
     \end{column}
   \end{columns}
