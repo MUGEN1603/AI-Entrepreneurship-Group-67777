@@ -45,7 +45,7 @@ Hard rules for every agent:
 | Trigger | @mention in `#claims-review` with a synthetic claim ID. A webshop `claim.created` webhook is the planned production intake. It is specified, not built. |
 | Triage request | `op=triage`, `shop_id`, `claim_id`, `order_id`, `line_id`, `photo_ref`, `claim_text`, `requested_remedy`, plus `slack_channel_id` and `slack_root_ts` of the claim thread so a reviewer can resolve it there. The classroom intake looks up the synthetic claim from its ID. |
 | Design tools | `triage_claim` (guarded service that runs `shop_order_lookup`, then `liquid_d1_system1`, then the policy router), `slack_post_review_card`, `memory_store_io` (read and flag only) |
-| Bound in Fleet now | Fleet Slack tools and `triage_claim` through the temporary classroom MCP connection. Intake is verified live. The adapter also handles `op=review_decision`; that path is verified offline and its live run is pending. |
+| Bound in Fleet now | Fleet Slack tools and `triage_claim` through the temporary classroom MCP connection. Intake is verified live. The adapter also handles `op=review_decision`. That path is verified live in Slack through Fleet for `CM-4471` (see Section 3). |
 | Memory scope | Reads approved SKU notes and current policy. May flag a missing or contradictory note. May not write notes. |
 
 **Outcome prompt**
@@ -112,12 +112,36 @@ Owner: Member D. This is the path for `CM-4471`.
 | Rejected | `DEMO-OBSERVER` is not authorized. The click is logged and ignored. |
 
 **Reviewer rules**
-1. **Identity.** For a connected review, check the Slack author against `slack.reviewer_allowlist`. The live reviewer is Akash (Member D, Slack ID `U0CPUCMSV8S`). Everyone else, including the agent, is refused. The offline replay uses `fixture_review.reviewer_allowlist` and rejects `DEMO-OBSERVER`.
+1. **Identity.** For a connected review, check the Slack author against `slack.reviewer_allowlist`. The live reviewer is Akash (Member D, Slack ID `U0CPUCMSV8S`). Everyone else, including the agent, is refused. The offline replay uses `fixture_review.reviewer_allowlist` and rejects `DEMO-OBSERVER`. Two separate gates apply to a live reviewer: the backend allowlist above, and Fleet's own access setting for the ClaimMate Triage bot. A person missing from the Fleet setting gets "This bot is private and can only be used by people authorized to interact with it" and nothing reaches the backend. Fix this in Fleet; do not ask someone else to record a decision for them.
 2. **Review reply.** The reviewer posts “Replacement. Rim damage affects use.” in the claim thread, then mentions Triage in a follow-up in that thread to resume the case. Triage calls `triage_claim` with `op=review_decision`, the claim ID, the channel ID and the **reviewer’s reply timestamp**. The service re-reads that reply from Slack, checks it is a person's reply in the thread linked at intake, takes the author from Slack and checks the allowlist. Bot messages, the thread's parent, other channels and other threads are refused. `Team Mate C/integration/check_triage_mcp.py` verifies these rules offline with a recorded thread.
 3. **Reason.** Every decision needs at least one sentence explaining it. A decline must say which policy point applies.
 4. **Record.** The connected ledger must link the actor, decision, reason, trace ID and Slack thread. A completed refund or replacement also carries a receipt.
 5. **Request evidence.** The case stays `pending_review`. The new evidence comes back into the same thread.
 6. **Closed case.** A completed remedy closes the case with its receipt. A human decline closes it with the recorded reason and no remedy receipt. A repeated decision returns `review.duplicate_ignored` and leaves the outcome unchanged.
+
+**Live Order 2 result, `CM-4471`** (`Team Mate C/evidence/triage-mcp-review-slack.json`; Slack and Fleet live, visual scores recorded, remedy simulated)
+
+| Step | Result |
+| --- | --- |
+| Reply from an unauthorized person | `review.unauthorized`, case unchanged, still `pending_review` |
+| Authorized reply, "Rim damage affects use." | `review.replacement`, `completed`, receipt `SIM-CM-4471-01` |
+| Same Slack reply replayed | `review.duplicate_ignored`, same receipt, no second action |
+
+### 3a. Glaze-speckle reviews for `CER-102` (Orders 3 and 4)
+
+Three synthetic development claims teach the Curator one SKU note. The reviewer decides on the claim text and records a reason. Nothing here is automatic.
+
+| Claim | Claim text | Reply when the reviewer agrees | Backend result |
+| --- | --- | --- | --- |
+| `CM-4480` | Dark speckles under the blue glaze; rim intact. | `Decline. [fact:glaze_speckles=normal] <reason>` | `review.declined`, status `declined`, no receipt |
+| `CM-4481` | Small dark dots beneath the glaze on another cup. | `Decline. [fact:glaze_speckles=normal] <reason>` | `review.declined`, status `declined`, no receipt |
+| `CM-4482` | A piece of ceramic is missing from the rim. | `Replacement. [control:glaze_speckles] <reason>` | `review.replacement`, status `completed`, simulated receipt |
+
+1. **Post the decision in the claim's own thread.** The marker comes straight after `Decline.` or `Replacement.`, followed by the reviewer's own non-empty reason. A missing or different marker is accepted as a decision but cannot become a learning fact.
+2. **A Slack reply alone is not recorded.** In the same thread, mention Triage: "Please record the review for synthetic claim `CM-448x` from this exact Slack reply: <permalink to the reply>. Report the backend result, status, and trace ID." Link the reviewer's reply, not the claim message or Triage's reply. The backend checks the reply's author and thread.
+3. **Save the trace ID** of each recorded decision. The Curator matches it to the completed claim.
+4. **Disagreement stays.** If the reviewer disagrees with the proposed reading, post the real decision. The Curator may then report insufficient evidence for a note, which is a valid result.
+5. **Unrelated approval cards.** If Fleet shows "Approval needed" for `edit_file` or "Update Instructions", reject it. It is not the human approval of a SKU note.
 
 ## 4. knowledge-curator-agent
 
@@ -126,7 +150,7 @@ Owner: Member D. This is the path for `CM-4471`.
 | Fleet name | ClaimMate Curator |
 | Trigger | Daily at `0 1 * * *` UTC. A manual run for the demo is labelled as a replay of the nightly job. |
 | Design tools | `memory_store_io` reads published notes and submits proposals. Triage owns the flag operation. Only a human may authorize publication. |
-| Bound in Fleet now | No tools. The case-data source is still to be connected. |
+| Bound in Fleet now | Connected to the team memory service with five tools: `claimmate_completed_claims`, `claimmate_curate_completed`, `memory_store_io`, `claimmate_memory_status` and `claimmate_run_evaluation`. On 6 December a temporary schedule processed `CM-4470` and `CM-4471` once each (cursor 0 to 9) and a manual repeat returned nothing (cursor 9). |
 | Memory scope | Reads traces, reviewer decisions and current SKU notes. Writes proposals only. Keeps notes separate from the claim ledger. |
 
 **Outcome prompt**
@@ -139,6 +163,8 @@ Owner: Member D. This is the path for `CM-4471`.
 3. Learn from successful approvals as well as overrides. Restricting memory to failures made it less useful in Anthropic's evaluated task.
 4. Keep counterexamples. Example: a glaze-speckle note for `CER-102` must not stop a real rim chip from going to review.
 5. Never propose a change to eligibility or the $40 cap as a SKU note. Route it to the shop owner.
+6. Read only reviews that Triage recorded in the ledger. A Slack reply that was never recorded is invisible to the Curator. Report each batch's cursor before and after, and never reset the cursor.
+7. With both qualifying glaze precedents (`CM-4480`, `CM-4481`) and the chip control (`CM-4482`), propose the baseline `team-CER-102-baseline-v1` (base version 0). If the reviewer's decisions do not support the note, report the gap and stop. The support lead then approves with a written reason, outside Fleet, and publishes. A v2 proposal builds on version 1.
 
 **Note lifecycle:** proposed by the Curator, approved by the support lead, then published as a new version (`sku-v1` becomes `sku-v2`) with author, date, prior version and reason. If a note causes a wrong route or confusing advice, restore the prior version, record why, and rerun the affected tests.
 
@@ -171,6 +197,7 @@ Slack @mention ──> Triage ──> triage_claim (order lookup → d1.2 → ro
 | Curator daily schedule, and a timer run that paused for approval | Live in Fleet |
 | Visual scores, order data, reviewer decision, refunds and replacements | Fixture. Member C's offline replay runs `CM-4470` and `CM-4471`, including the blocked observer and the ignored repeat. |
 | `triage_claim` | Member B’s reference implementation passes 37 router checks and 8 workflow steps using fixtures. The original Fleet export predates the demo binding. Member C verified a Slack-triggered MCP call using the router. |
-| Curator case feed and webshop webhook | Specified. Awaiting connection. |
-| Slack reviewer → backend (`op=review_decision`) | Built in Member C's adapter. Offline check passes: unauthorized reply unchanged, reply without a reason refused, one replacement `SIM-CM-4471-01`, repeats and later decisions ignored after a restart. Live run needs a Slack bot token and a live reviewer ID. |
-| Reviewer allowlist | Offline: `DEMO-REVIEWER`. Live: Akash's Slack ID `U0CPUCMSV8S` in the demo workspace. |
+| Curator case feed | Live in Fleet on 6 December: reads completed claims from the ledger with a cursor. Webshop webhook is specified, not built. |
+| Slack reviewer → backend (`op=review_decision`) | Live in Slack through Fleet for `CM-4471`: unauthorized reply unchanged, one replacement `SIM-CM-4471-01`, replay ignored. Offline check also passes. |
+| Glaze-speckle reviews `CM-4480`, `CM-4481`, `CM-4482` | Intake processed by Triage (pending review). Reviewer decisions are posted in the threads. Recording by Triage is not yet verified, because the reviewer is waiting for Fleet access to the Triage bot. Curator, v1 and v2 notes and `CM-4483` to `CM-4485` depend on this and are not yet verified live. |
+| Reviewer allowlist | Offline: `DEMO-REVIEWER`. Live backend: Akash's Slack ID `U0CPUCMSV8S` in the demo workspace. Fleet bot access is a separate setting. |
