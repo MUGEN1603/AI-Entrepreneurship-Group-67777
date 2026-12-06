@@ -9,5 +9,13 @@
   "memory": {"local_mcp_url": "http://127.0.0.1:8766/mcp", "public_https_url": null, "authentication_header": "Authorization", "authentication_value_format": "Bearer <private role token>", "access_file": "<private runtime>/section-e-memory/access.json", "data_directory": "same CLAIMMATE_MEMORY_DATA as C adapter", "ledger": "same C ledger.sqlite3, read-only", "tools": "integration/team_tool_contracts.json"},
   "curator": {"credential_role": "curator", "schedule_utc": "0 1 * * *", "trigger": "Fleet schedule", "prompt": "integration/curator.AGENTS.md", "tools": ["claimmate_completed_claims", "claimmate_curate_completed", "memory_store_io", "claimmate_memory_status", "claimmate_run_evaluation"], "publication_allowed": false},
   "publisher": {"credential_role": "support_lead", "human_only": true, "command": "python -m claimmate_e team-publish", "never_bind_to_agent": true},
-  "verification": {"direct_backend_synthetic_replay": "evidence/team_integration/connected_replay.json", "live_fleet_mcp_binding": false, "live_schedule_execution": false, "live_human_publication": false}
+  "verification": {
+    "direct_backend_synthetic_replay": "evidence/team_integration/connected_replay.json",
+    "live_team_evidence": "../Team Mate C/evidence/fleet-slack-2026-12-06.json",
+    "live_fleet_mcp_binding": true,
+    "live_schedule_execution": true,
+    "live_schedule_scope": "Temporary trigger with operator intervention. Unattended nightly operation is unverified.",
+    "live_human_publication": false,
+    "later_triage_reads_verified": false
+  }
 }

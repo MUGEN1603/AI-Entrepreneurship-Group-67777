@@ -9,8 +9,8 @@ Open **ClaimMate_Section_E.html** in a browser. It works offline and needs no in
 - `integration/TEAM_RUNBOOK.md`: exact C/E launch, binding, verified-review and live evidence steps.
 - `claimmate_e/team.py`: read-only final-claim feed, persistent checkpoint and proposal-only curation.
 - `evidence/team_integration/connected_replay.json`: executed connected synthetic replay using B and C code (not a live Fleet trace).
-- `evidence/team_integration/reference_regression/`: fresh reference evaluation after the pinned model-version hardening. The original HTML, PDFs and `evidence/release/` are retained as the historical standalone release; their embedded results are not updated.
-- `evaluation/human_review/`: separate blank A/D review forms, with `evaluation/adjudicate_human_reviews.py` to compile genuine returns.
+- `evidence/team_integration/reference_regression/` contains the reference evaluation with the model version check. The HTML, pitch slides, evidence PDF and `evidence/release/` retain the earlier standalone results.
+- [Independent review instructions](evaluation/human_review/REVIEW.md) accompany the separate blank A and D sheets. Reviewers should finish before consulting the demo, answer key or results.
 - `reports/PITCH_HANDOFF.md`: precise metrics, scope, handoff and remaining live evidence.
 
 The team service requires the accompanying B/C integration changes in the repository update bundle. Use team shop `ceramics-demo`, C's existing port 8765 and private X-ClaimMate-Key, E's separate memory port 8766 and private role-bound bearer token. No credential or working SQLite database is included.
@@ -41,9 +41,9 @@ The optional Fleet service is already implemented. **Start_Fleet_Server.cmd** / 
 
 ## Evidence status
 
-The completed run is a **synthetic replay**, executed against the supplied code. The fixture policy scores, observations and demo reviewers are authored. No real photos, paid model calls, live Slack/Fleet deployment, independent A/D annotations or human productivity measurements were provided. Those results are not fabricated. The test sheet and annotation interface are usable now; uncollected human measurements remain explicitly marked.
+On 6 December, [Gaurav’s Fleet record](../Team%20Mate%20C/evidence/fleet-slack-2026-12-06.json) shows the scheduled Curator picking up CM-4470 and CM-4471 once. A repeat returned no completions. A later preview excluded three pending reviews. The operator rejected an unrelated instruction edit on both runs. The claims and scores were fixtures and the remedies were simulated.
 
-The package implements Section E and includes reference simulators for testing its interfaces. Orders 3–4 now have a direct connected synthetic replay using B/C backend code. The live team deployment still requires Fleet binding and the actual reviewer/publisher actions.
+The [handoff](reports/PITCH_HANDOFF.md) lists the remaining steps on the same team ledger. The version comparison and approvals in the local replay are simulated. Independent A/D results remain outstanding.
 
-The original individual PDF and pitch slides remain historical standalone artifacts. The new pitch handoff and evidence supplement them; the assigned Week 10 reading and course submission must be confirmed by the student.
+The [individual report](reports/ClaimMate_Section_E_Individual_s252719.pdf) includes the connected run. Govind still needs to confirm the assigned Week 10 reading and submit the report through DTU Learn.
 

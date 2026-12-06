@@ -2,7 +2,7 @@
   "package": "ClaimMate Section E: integrated Orders 3\u20134",
   "owner": "Govind Nair, s252719",
   "verified_base": "94c2a88991a78fa3b08107d59004fd20e3445b41",
-  "scope": "Standalone and direct B/C synthetic evidence; excludes live Fleet/Slack execution and independent human review",
+  "scope": "Standalone and B/C synthetic replay. The handoff cites C\u2019s live schedule evidence. Live publication and independent human reviews remain unverified.",
   "excluded": [
     "runtime databases",
     "credentials",
@@ -37,8 +37,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5344,
-      "sha256": "98e6c6619cf09c60fc423d4ca51d53008bae63d6a9b326ad6894ef9a738d3c4a"
+      "bytes": 5206,
+      "sha256": "1594502912b0f1c47fcb4e434bf81e17159861ca312f810992db12ed2cd5864f"
     },
     {
       "path": "Run_Evaluation.cmd",
@@ -134,6 +134,21 @@
       "path": "evaluation/frozen_prompts.json",
       "bytes": 594,
       "sha256": "86f7bae78e18dbb9b338cfa79137313ca62630db0364dbfdb3720df45093be30"
+    },
+    {
+      "path": "evaluation/human_review/ClaimMate_review_A.zip",
+      "bytes": 69661,
+      "sha256": "98acc8125b9c9e61ef50fc8ba2f708e02519c491001605aba9f18423789925d8"
+    },
+    {
+      "path": "evaluation/human_review/ClaimMate_review_D.zip",
+      "bytes": 69661,
+      "sha256": "8e40d94c2d425f5e58f4bcc6acf4c642bd83bc8b2bb2d6cd27c92127c2dd8476"
+    },
+    {
+      "path": "evaluation/human_review/REVIEW.md",
+      "bytes": 2345,
+      "sha256": "99c1d222b4425a3a8a68c2fdc2bbd297ad9cc92bee1d4b24d8ab924dd07432b3"
     },
     {
       "path": "evaluation/human_review/reviewer_A_blind.csv",
@@ -392,13 +407,13 @@
     },
     {
       "path": "integration/ClaimMate_Agent_Skill.zip",
-      "bytes": 21013,
-      "sha256": "6e7cda29bd60e02f4b5472efa0913cc43ca38c33f64cdc2f68b0632975b1c964"
+      "bytes": 21085,
+      "sha256": "3fd0ee8e96c80a06dc62de091be632a77f1566980667ce235549b3404680691f"
     },
     {
       "path": "integration/TEAM_RUNBOOK.md",
-      "bytes": 8817,
-      "sha256": "1d5018da571e0dc42dfd38f19c656715c7700447148f0a28fd366606624e9dbe"
+      "bytes": 9065,
+      "sha256": "729c424d02faad136dc08dafe10505c07ecf238bdb6723749f61f205cf14166b"
     },
     {
       "path": "integration/curator.AGENTS.md",
@@ -422,8 +437,8 @@
     },
     {
       "path": "integration/team_binding.json",
-      "bytes": 1577,
-      "sha256": "3896192c50e88c4c41f36b2e377f67b707ff8666ee90dfb6cf0f701a627bc5ee"
+      "bytes": 1838,
+      "sha256": "b5a423b20bd5462dbe2edd177d81afcea6dc23169a0926a68eff3d93992fe85e"
     },
     {
       "path": "integration/team_contract.py",
@@ -477,8 +492,8 @@
     },
     {
       "path": "references/team-runbook.md",
-      "bytes": 8817,
-      "sha256": "1d5018da571e0dc42dfd38f19c656715c7700447148f0a28fd366606624e9dbe"
+      "bytes": 9065,
+      "sha256": "729c424d02faad136dc08dafe10505c07ecf238bdb6723749f61f205cf14166b"
     },
     {
       "path": "reports/ClaimMate_Section_E_Evidence.pdf",
@@ -487,13 +502,13 @@
     },
     {
       "path": "reports/ClaimMate_Section_E_Individual_s252719.md",
-      "bytes": 3926,
-      "sha256": "e037fb91868f1653c01e9f0e7a91afd43eed32ca436530291c547d2ca292e008"
+      "bytes": 3243,
+      "sha256": "ec13cd741841d432550966cf42da981c44f3ffa83f0afa025f263262fbce7544"
     },
     {
       "path": "reports/ClaimMate_Section_E_Individual_s252719.pdf",
-      "bytes": 47441,
-      "sha256": "c3931c5fa55bf94b51bfd62cd2a5b6536f86982fa94009cfab5ed1108ada5b6f"
+      "bytes": 74229,
+      "sha256": "3ab22403c4bf5ff54f70c464a5fd1456832c0a93ee75973f9afdadb472f63603"
     },
     {
       "path": "reports/ClaimMate_Section_E_Pitch.pdf",
@@ -507,8 +522,8 @@
     },
     {
       "path": "reports/PITCH_HANDOFF.md",
-      "bytes": 2068,
-      "sha256": "1d055ad24d702b0c685e9e76611a8d2c279070423716c29c0c65466363ee9dbf"
+      "bytes": 4024,
+      "sha256": "c165063078bad447c4bf91a3ce9396858b285aed16f4a914b7b628fcb0bf190d"
     },
     {
       "path": "requirements-mcp.txt",
@@ -567,8 +582,8 @@
     },
     {
       "path": "skills/claimmate-memory-evaluation/references/team-runbook.md",
-      "bytes": 8817,
-      "sha256": "1d5018da571e0dc42dfd38f19c656715c7700447148f0a28fd366606624e9dbe"
+      "bytes": 9065,
+      "sha256": "729c424d02faad136dc08dafe10505c07ecf238bdb6723749f61f205cf14166b"
     },
     {
       "path": "start_fleet_server.sh",
