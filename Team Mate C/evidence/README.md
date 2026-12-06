@@ -36,8 +36,8 @@ Live Slack review verified for `CM-4471`. An unauthorized reply left the case pe
 
 See [the Order 2 live Slack review record](triage-mcp-review-slack.json) (and the earlier [offline review check](triage-mcp-review-local.json)).
 
-## Connected demo checks to run
+## Connected clear claim and scheduled Curator
 
-1. **Verified:** Connected Slack reviewer path for `CM-4471` ([record](triage-mcp-review-slack.json)) — an unauthorized reply left the case pending, the authorized reviewer recorded one simulated replacement (`SIM-CM-4471-01`), and a replay returned the same receipt without another change.
-2. Run `CM-4470` from Slack and repeat the same claim in a separate request. Confirm one simulated refund in the backend ledger. The local MCP test already covers this check.
-3. Connect the Curator to approved case data and verify the scheduled run retrieves source trace IDs.
+The [December 6 evidence](fleet-slack-2026-12-06.json) records the first Slack call and replay of `CM-4470`. Both use `SIM-CM-4470-01`; the routes are `auto_refund` and `return_existing_receipt`. The scheduled Curator processed one completion per claim for `CM-4470` and `CM-4471`. The manual Fleet repeat processed zero new records. The record includes the original source trace IDs and the cursor values. The cloud transport was live, with fixture visual scores and simulated remedies.
+
+The Order 4 development cases are staged for an authorized human reviewer. Publication and later v1/v2 reads remain pending. Follow the [team runbook](../../Team%20Mate%20E/integration/TEAM_RUNBOOK.md).

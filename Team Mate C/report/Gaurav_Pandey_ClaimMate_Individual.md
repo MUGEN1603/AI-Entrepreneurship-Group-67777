@@ -12,7 +12,7 @@ Horowitz and McGuiness describe a system of record that gives agents business co
 
 ## Evidence and limits
 
-In the offline replay, `CM-4471` reached human review. The script blocked an unauthorized test identity, recorded a replacement because rim damage affects use, and returned `SIM-CM-4471-01` when the action was repeated. There was one completed simulated replacement in 11 events. In Fleet, a Slack mention returned the same claim ID, a manual Curator test preserved the source trace ID, and a timer run paused a proposed instruction change for approval. The replay uses fixed visual scores and resets its ledger each run. The next connected test is to call the real demo backend from Slack and check the same claim and receipt across repeated requests in its persistent ledger.
+In the connected Fleet and Slack test, `CM-4471` went to human review. An unauthorized reply left it pending. The authorized reviewer chose replacement because rim damage affects use. Replaying the reply returned the same receipt, `SIM-CM-4471-01`. A separate Slack test for `CM-4470` returned one simulated refund and reused its receipt on replay. The claim and trace IDs linked both threads to the persistent ledger. These tests used synthetic claims, recorded visual scores and simulated remedies.
 
 ## References
 

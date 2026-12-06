@@ -81,4 +81,4 @@ sqlite3 "Team Mate C/integration/.claimmate-runtime/ledger.sqlite3" \
 
 ## Orders 3–4: Section E integration
 
-The updated C adapter and E memory service have passed a direct connected synthetic backend replay. See [the runbook](../Team%20Mate%20E/integration/TEAM_RUNBOOK.md) for the read-only ledger feed, persistent cursor, actual versioned memory read, deployment binding, and human approval. Earlier evidence above is historical. Live Fleet scheduling and real publication still require the team workspace and authorized participants.
+The December 6 Fleet check used the connected Team E memory service and the existing B/C ledger. Triage refunded `CM-4470` once in the simulator and reused its receipt on Slack replay. A scheduled Curator run processed two completed claims without pasted input, and a manual repeat returned zero new records. See the [redacted evidence](evidence/fleet-slack-2026-12-06.json). The original Fleet ZIPs above are historical exports. Follow the [team runbook](../Team%20Mate%20E/integration/TEAM_RUNBOOK.md) for live reviewer decisions, human publication and later Triage reads.

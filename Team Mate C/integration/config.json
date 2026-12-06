@@ -1,6 +1,6 @@
 {
   "document_kind": "claimmate_course_design",
-  "design_version": "1.2",
+  "design_version": "1.3",
   "environment": "classroom_demo",
   "shop_id": "ceramics-demo",
   "default_action_mode": "simulated",
@@ -70,7 +70,7 @@
     "equivalent_utc_cron": "0 1 * * *",
     "local_timezone": "Europe/Copenhagen",
     "local_time_during_assignment": "02:00",
-    "last_successful_cursor": null,
+    "last_successful_cursor": 9,
     "timezone": "UTC",
     "cursor_storage": "Section E team-feed.sqlite3, keyed by shop and stable C ledger identity; no agent-supplied cursor"
   },
@@ -144,9 +144,9 @@
   },
   "connection_status": {
     "slack_triage": "Seven Slack tools in the sandbox export. Mention and threaded reply observed. The original sandbox test reported the tool unavailable. A later Slack run called the demo MCP adapter and returned human_review in the same thread for CM-4471.",
-    "triage_claim": "Tested through the ClaimMate-Triage-Demo Fleet connection using the local MCP adapter and a temporary HTTPS tunnel. See Team Mate C/evidence/triage-mcp-slack.json. The course contract retains its placeholder URL for shared hosting.",
+    "triage_claim": "Live Slack intake and replay verified for CM-4470 using the existing ledger. The original and replay returned the same simulated receipt.",
     "review": "Order 2 verified through live Slack reviewer path; see Team Mate C/evidence/triage-mcp-review-slack.json.",
-    "curator": "Completed feed and proposal-only curation implemented and tested against the B/C backend using synthetic fixtures. Live Fleet MCP binding and scheduled run still pending.",
+    "curator": "Five Curator tools bound, and the Fleet scheduler fetched completed claims from the existing B/C ledger. A manual repeat returned zero new claims. See the December 6 evidence.",
     "shared_ids": "Null entries under live_bindings have no verified shared binding recorded here."
   },
   "demo_cases": {
@@ -183,6 +183,9 @@
     "ledger_default": "Team Mate C/integration/.claimmate-runtime/ledger.sqlite3",
     "binding": "Team Mate E/integration/team_binding.json",
     "memory_version_meaning": "sku-v1 is the B router contract label, not evidence that a note was read. The C adapter reports memory_read.note_id/version/content_sha256 and memory_version_source; sku-vN maps to the actual integer N for the canonical note.",
-    "live_binding_verified": false
+    "live_binding_verified": true,
+    "live_scheduled_feed_verified": true,
+    "live_human_publication_verified": false,
+    "verification_evidence": "Team Mate C/evidence/fleet-slack-2026-12-06.json"
   }
 }
