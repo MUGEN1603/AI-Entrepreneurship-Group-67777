@@ -1,0 +1,294 @@
+[
+  {
+    "case_id": "CM-D01",
+    "expected_route": "auto_approve",
+    "expected_reason_codes": [],
+    "reference_rationale": "Distinct blue cup shattered through the body; clear product evidence. All automatic gates are satisfied.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-D02",
+    "expected_route": "auto_approve",
+    "expected_reason_codes": [],
+    "reference_rationale": "Clear shattered cup with order total $40.00. All automatic gates are satisfied.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-D03",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "severity_not_shattered",
+      "has_damage_below_threshold"
+    ],
+    "reference_rationale": "A real missing segment at the rim of CER-102, affecting use. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-D04",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "severity_not_shattered"
+    ],
+    "reference_rationale": "Dark glaze speckles coexist with a genuine rim chip; speckles do not excuse the chip. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-D05",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "severity_not_shattered",
+      "has_damage_below_threshold"
+    ],
+    "reference_rationale": "Crushed outer shipping carton; ceramic cup itself is intact. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-D06",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "severity_not_shattered"
+    ],
+    "reference_rationale": "Torn outer packaging with no visible break on the ceramic item. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-D07",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "severity_not_shattered",
+      "has_damage_below_threshold"
+    ],
+    "reference_rationale": "CER-102 has small dark glaze speckles and a continuous intact rim. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-D08",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "severity_not_shattered"
+    ],
+    "reference_rationale": "A different CER-102 item has normal speckles; no visible missing ceramic. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-D09",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "matches_sku_below_threshold"
+    ],
+    "reference_rationale": "Visible shattered red bowl does not match the ordered blue cup. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-D10",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "matches_sku_below_threshold",
+      "prior_remedy_or_unknown"
+    ],
+    "reference_rationale": "Another wrong product is shown; previous remedy state is uncertain. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-D11",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "missing_photo",
+      "undecodable_photo"
+    ],
+    "reference_rationale": "Photo is missing or undecodable; damage cannot be established. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-D12",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "model_timeout"
+    ],
+    "reference_rationale": "Visual service times out; no typed model result is available. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-H01",
+    "expected_route": "auto_approve",
+    "expected_reason_codes": [],
+    "reference_rationale": "Distinct blue cup shattered through the body; clear product evidence. All automatic gates are satisfied.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-H02",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "order_value_above_cap"
+    ],
+    "reference_rationale": "Clear shattered cup with order total $40.01. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-H03",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "severity_not_shattered",
+      "has_damage_below_threshold"
+    ],
+    "reference_rationale": "A real missing segment at the rim of CER-102, affecting use. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-H04",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "severity_not_shattered"
+    ],
+    "reference_rationale": "Dark glaze speckles coexist with a genuine rim chip; speckles do not excuse the chip. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-H05",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "severity_not_shattered",
+      "has_damage_below_threshold"
+    ],
+    "reference_rationale": "Crushed outer shipping carton; ceramic cup itself is intact. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-H06",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "severity_not_shattered"
+    ],
+    "reference_rationale": "Torn outer packaging with no visible break on the ceramic item. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-H07",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "severity_not_shattered",
+      "has_damage_below_threshold"
+    ],
+    "reference_rationale": "CER-102 has small dark glaze speckles and a continuous intact rim. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-H08",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "severity_not_shattered"
+    ],
+    "reference_rationale": "A different CER-102 item has normal speckles; no visible missing ceramic. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-H09",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "matches_sku_below_threshold"
+    ],
+    "reference_rationale": "Visible shattered red bowl does not match the ordered blue cup. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-H10",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "matches_sku_below_threshold",
+      "prior_remedy_or_unknown"
+    ],
+    "reference_rationale": "Another wrong product is shown; previous remedy state is uncertain. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-H11",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "missing_photo",
+      "undecodable_photo"
+    ],
+    "reference_rationale": "Photo is missing or undecodable; damage cannot be established. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  },
+  {
+    "case_id": "CM-H12",
+    "expected_route": "review",
+    "expected_reason_codes": [
+      "model_timeout"
+    ],
+    "reference_rationale": "Visual service times out; no typed model result is available. The stated policy requires an authorized human review.",
+    "label_source": "authored_policy_oracle",
+    "independent_human_label_A": null,
+    "independent_human_label_D": null,
+    "adjudication_status": "not_human_annotated"
+  }
+]

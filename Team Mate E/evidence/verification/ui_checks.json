@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "verification_mode": "Node execution with a lightweight DOM test double; not a visual browser test",
+  "checks": [
+    "24 cases rendered",
+    "56 safeguards rendered",
+    "memory content, traces and actors match embedded records",
+    "0/4→4/4 retrieval and 2/2 chip preservation",
+    "curate/publish/rollback v3/reset controls",
+    "12-case held-out filter",
+    "unlabeled original inputs hide expected and model routes",
+    "reviewer A/D field isolation",
+    "save annotations and exposure state",
+    "CSV output includes human-entry provenance"
+  ],
+  "browser_render": "Not executed: Chromium binary missing; download blocked",
+  "html_sha256": "b7e2f17a97d073101749de572768f187af023868c59384f22994a3d40b680199",
+  "javascript_syntax": "passed"
+}

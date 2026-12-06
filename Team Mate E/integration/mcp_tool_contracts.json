@@ -1,0 +1,104 @@
+{
+  "transport": "streamable-http",
+  "path": "/mcp",
+  "tools": [
+    {
+      "name": "memory_store_io",
+      "description": "Read/flag/propose/curate/publish/rollback scoped memory. Caller authority comes from the connection, never payload. Operations: read, flag, trace_append, propose, publish, rollback, history, curate, export.",
+      "inputSchema": {
+        "properties": {
+          "operation": {
+            "title": "Operation",
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "title": "Payload",
+            "type": "object"
+          }
+        },
+        "required": [
+          "operation",
+          "payload"
+        ],
+        "title": "memory_store_ioArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "memory_store_ioDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "claimmate_run_evaluation",
+      "description": "Execute the packaged synthetic policy and integration suite; this is not a live visual-model benchmark.",
+      "inputSchema": {
+        "properties": {},
+        "title": "claimmate_run_evaluationArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "claimmate_run_evaluationDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "claimmate_memory_status",
+      "description": "Return this shop's published memory and audit history. No payment state is stored in this memory.",
+      "inputSchema": {
+        "properties": {},
+        "title": "claimmate_memory_statusArguments",
+        "type": "object"
+      },
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "claimmate_memory_statusDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "claimmate_completed_claims",
+      "description": "Preview finalized classroom transitions without committing the cursor.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "availability": "team mode --ledger only; curator role"
+    },
+    {
+      "name": "claimmate_curate_completed",
+      "description": "Ingest completed claims, propose changes, and commit cursor only on success. Never publishes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "availability": "team mode --ledger only; curator role"
+    }
+  ]
+}

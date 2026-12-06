@@ -1,0 +1,23 @@
+{
+  "1": {
+    "note_id": "CER-102",
+    "version": 1,
+    "status": "approved_fixture",
+    "content": "Review uncertain CER-102 claims under policy 1.0. No product-specific marking reference is available.",
+    "source_trace_ids": []
+  },
+  "2": {
+    "note_id": "CER-102",
+    "version": 2,
+    "status": "approved_fixture",
+    "content": "For CER-102, small dark glaze speckles alone are a normal surface finish in the synthetic product reference. Compare the reference and inspect the rim. A missing ceramic segment, sharp rim chip or crack remains genuine damage requiring human review. This note does not change policy eligibility, currency, the $40 cap or any threshold.",
+    "source_trace_ids": [
+      "trace-glaze-01",
+      "trace-glaze-02",
+      "trace-chip-01",
+      "trace-success-01"
+    ],
+    "example": "Intact rim and surface speckles",
+    "counterexample": "A real rim chip next to speckles"
+  }
+}

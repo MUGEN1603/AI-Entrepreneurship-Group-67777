@@ -1,0 +1,609 @@
+{
+  "package": "ClaimMate Section E: integrated Orders 3\u20134",
+  "owner": "Govind Nair, s252719",
+  "verified_base": "94c2a88991a78fa3b08107d59004fd20e3445b41",
+  "scope": "Standalone and direct B/C synthetic evidence; excludes live Fleet/Slack execution and independent human review",
+  "excluded": [
+    "runtime databases",
+    "credentials",
+    "Python caches",
+    "manifest self hash"
+  ],
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 175,
+      "sha256": "fd97f687694cc988296bfd0775ef018f7cd08ba112fed91ae7926c59bfa8ff3e"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 96,
+      "sha256": "13773bf49ae5eaefd4c8b763c7f64843799b08074594f95989191f57a0cebc8d"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 264,
+      "sha256": "32a0c504b4bc532f371cc1763e79e20f13ce276f3b21003c88597af20a491b0d"
+    },
+    {
+      "path": "ClaimMate_Section_E.html",
+      "bytes": 209918,
+      "sha256": "b7e2f17a97d073101749de572768f187af023868c59384f22994a3d40b680199"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 414,
+      "sha256": "dfc3e1f5ee6f2f0cbe0f48cff7cb1d1a172e96c227a0f1b4836fbee9e9d9d6ff"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5344,
+      "sha256": "98e6c6619cf09c60fc423d4ca51d53008bae63d6a9b326ad6894ef9a738d3c4a"
+    },
+    {
+      "path": "Run_Evaluation.cmd",
+      "bytes": 205,
+      "sha256": "34a368f5f3872c1ef70877af0ea2947e8501ef684aeb53da42061761f0ec2fb6"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 16041,
+      "sha256": "bb9cf169df074b6b4e6292d045f14ab306482bf4d884c70abd56110baa195ccd"
+    },
+    {
+      "path": "Start_ClaimMate.cmd",
+      "bytes": 71,
+      "sha256": "026e519edddf1fb0b783dc3a1954de79e2f146f8d8108a02a2e941e460390d57"
+    },
+    {
+      "path": "Start_Fleet_Server.cmd",
+      "bytes": 374,
+      "sha256": "d6db4285ccc23367e4dd7a17a3718ec04b680d6ba28cf18b7084992e9795e96b"
+    },
+    {
+      "path": "claimmate_e/__init__.py",
+      "bytes": 98,
+      "sha256": "0069e7dc978dad832cb59ed25dd337793f44a584a61ef96271dd59c9beb37cb0"
+    },
+    {
+      "path": "claimmate_e/__main__.py",
+      "bytes": 8370,
+      "sha256": "cbee9df9098906b6e901ed1730a50b8ee0fed04578d0480d35e8ca9b5ee1dc83"
+    },
+    {
+      "path": "claimmate_e/demo.py",
+      "bytes": 11878,
+      "sha256": "d6fa7fcedfebbb3525861ac35828abc62242356cf916438aae55fb99bffff79b"
+    },
+    {
+      "path": "claimmate_e/evaluation.py",
+      "bytes": 27285,
+      "sha256": "f14ab96321a9df4c43c23f84c56feff998bc1b8abec0cdee95fe93dbee0dcff8"
+    },
+    {
+      "path": "claimmate_e/memory.py",
+      "bytes": 39084,
+      "sha256": "477b0e8f28b25961e63d4d8cb9d84d3a3be8aeb1b22ead1a34eba5993d22a47f"
+    },
+    {
+      "path": "claimmate_e/router.py",
+      "bytes": 24315,
+      "sha256": "2794050ebae5a616550d4e2eb6b6ac8823ae378b17cd54936dbffd5c6e5e1994"
+    },
+    {
+      "path": "claimmate_e/server.py",
+      "bytes": 10548,
+      "sha256": "e74489fef5d49f3839ea171f9bfcb98e53885a04b7d359866b854cc83c211b79"
+    },
+    {
+      "path": "claimmate_e/team.py",
+      "bytes": 18946,
+      "sha256": "c0a614a770f819ab14eb979d0797e441c2b6f14e095a52cda1559a3eeaccf1b0"
+    },
+    {
+      "path": "evaluation/EVALUATION_NOTES.md",
+      "bytes": 7016,
+      "sha256": "6ff818537efeabfa2ae403523dc99da64fd016769247c58f3282c20896bc6990"
+    },
+    {
+      "path": "evaluation/adjudicate_human_reviews.py",
+      "bytes": 3259,
+      "sha256": "f36d8062314a08d443ba18822a85c37ebbb2ac488226db0dbce0b8dfe3d88b86"
+    },
+    {
+      "path": "evaluation/benchmark_card.json",
+      "bytes": 2474,
+      "sha256": "b7221a30f5258ab336d4694fc9d4d9eb4eed67c9236ccbb09af8960f1707224d"
+    },
+    {
+      "path": "evaluation/blind_cases.csv",
+      "bytes": 3793,
+      "sha256": "ad2356ca23ccd8a45014fa1ea2fa3ff5806c886b72fe3bd3ed8d8b665a76b1dc"
+    },
+    {
+      "path": "evaluation/cases.json",
+      "bytes": 38656,
+      "sha256": "0fcb383a206af6be6440bd1a1de6a52616d642f8d5d15206815503694c2ec0a5"
+    },
+    {
+      "path": "evaluation/external_predictions.schema.json",
+      "bytes": 1456,
+      "sha256": "e16ac71e9087f64e536a6047e6ce6e7c0617842d5fc9fe815fd974f80d725923"
+    },
+    {
+      "path": "evaluation/frozen_prompts.json",
+      "bytes": 594,
+      "sha256": "86f7bae78e18dbb9b338cfa79137313ca62630db0364dbfdb3720df45093be30"
+    },
+    {
+      "path": "evaluation/human_review/reviewer_A_blind.csv",
+      "bytes": 31681,
+      "sha256": "b7e996ab9dd7be10131a00de8af173f193028c30bf80c5cce8f1a67c0e4c09ad"
+    },
+    {
+      "path": "evaluation/human_review/reviewer_D_blind.csv",
+      "bytes": 31681,
+      "sha256": "b7e996ab9dd7be10131a00de8af173f193028c30bf80c5cce8f1a67c0e4c09ad"
+    },
+    {
+      "path": "evaluation/langsmith_dataset.csv",
+      "bytes": 41591,
+      "sha256": "9f4235ff71456548b370b708b7c045feaac80a3b46f6553b51e099f5cc062d21"
+    },
+    {
+      "path": "evaluation/langsmith_dataset.jsonl",
+      "bytes": 37730,
+      "sha256": "821d7cff7a902e2ebaf5447846f0d290a66a6e48da46f81ec5fd0b206b9f5188"
+    },
+    {
+      "path": "evaluation/prepare_human_review.py",
+      "bytes": 1752,
+      "sha256": "229a8905aabfc6345ba5d7928c0d673b6495c7e436e9ff06c100d8c2ed46a8dd"
+    },
+    {
+      "path": "evaluation/reference_labels.csv",
+      "bytes": 5058,
+      "sha256": "c706df46cbb383fb6d3e0ac0bfe63e706e14708478c1b4e71db870939fab217d"
+    },
+    {
+      "path": "evaluation/reference_labels.json",
+      "bytes": 11174,
+      "sha256": "6fb0d3aa1509058e097fad94023ae31fb2b704bb0bf1006c1dbdc119677bcb07"
+    },
+    {
+      "path": "evaluation/reference_memory.json",
+      "bytes": 924,
+      "sha256": "a3f2309601e9f5bff4ed2d5bd25cb8e971ac5d08c821a42cd3bdd99b34279f62"
+    },
+    {
+      "path": "evidence/release/browser_payload.json",
+      "bytes": 157515,
+      "sha256": "d5e55d5147958c23130026458c9164f158a5ccba99e988bb1baab47406c9d6d4"
+    },
+    {
+      "path": "evidence/release/demo.json",
+      "bytes": 7458,
+      "sha256": "f3a2089609843d499f79a24230e1dee40f351ac9d8b3665176a677e334715ad2"
+    },
+    {
+      "path": "evidence/release/demo_summary.json",
+      "bytes": 6105,
+      "sha256": "ae1e168d053dc154070a153456488e98ce26b057a2de208c180759a42b448ab9"
+    },
+    {
+      "path": "evidence/release/evaluation/boundary_results.json",
+      "bytes": 18107,
+      "sha256": "cfa83776fefb44d2367f922b5e5bf3c5dec9525b7ab8af061f5bd04c680510cd"
+    },
+    {
+      "path": "evidence/release/evaluation/evaluation_summary.json",
+      "bytes": 5440,
+      "sha256": "958ecdd883aed73c36c8c08c3bfb06b0a8cb8608508bb9a46a2a0f0ab6bf4b38"
+    },
+    {
+      "path": "evidence/release/evaluation/freeze_manifest.json",
+      "bytes": 1267,
+      "sha256": "8bd0d1bebe7427d980335ec7453c482e827952e4ef810cc3417851606c42630d"
+    },
+    {
+      "path": "evidence/release/evaluation/frozen_memory_versions.json",
+      "bytes": 3819,
+      "sha256": "d2c7e2fb2af3644c09b7b718de0c9e3659dd9f6f7c1c6eef73057787c7fdd3c8"
+    },
+    {
+      "path": "evidence/release/evaluation/incidents.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "evidence/release/evaluation/learning_comparison.json",
+      "bytes": 23381,
+      "sha256": "8c509844ddb4745b5f6453db0ca5d514184e7112104f834d474cd64cf92bcd74"
+    },
+    {
+      "path": "evidence/release/evaluation/negative_control.json",
+      "bytes": 244,
+      "sha256": "ef28620ce718e39eacdfd7533938e2b0bc4204de0b152df0984d344a003224a1"
+    },
+    {
+      "path": "evidence/release/evaluation/per_case.csv",
+      "bytes": 9696,
+      "sha256": "e73d99bb847c92be97a547a1f049d93d37d133228a8af2a2a3424e4fca9ad22f"
+    },
+    {
+      "path": "evidence/release/evaluation/per_case.jsonl",
+      "bytes": 20342,
+      "sha256": "a0b8f54267e7e7dd7a67f1aa6ac22561501fd9fbeced0be3f945c5a57e112509"
+    },
+    {
+      "path": "evidence/release/evaluation/simulation_ledger.json",
+      "bytes": 170063,
+      "sha256": "d04c2b269a0945e3d6613a48657e33bb5567ed3e5274af8a6cec08ed46ab23f9"
+    },
+    {
+      "path": "evidence/release/memory_change.diff",
+      "bytes": 620,
+      "sha256": "e9b8506533fed98da06c08ec799221ee10024a0cf20dbaa0564b2647d0a2ab58"
+    },
+    {
+      "path": "evidence/release/memory_snapshot.json",
+      "bytes": 18871,
+      "sha256": "b1d45c9aa874c8973ec29715d62b5a48262b9f1092d120b2a84466b074907dee"
+    },
+    {
+      "path": "evidence/release/memory_v1.json",
+      "bytes": 1508,
+      "sha256": "2c8341338315b5d9cf31351047eee2a4623ba2b55f87a407974e358a637176dc"
+    },
+    {
+      "path": "evidence/release/memory_v2.json",
+      "bytes": 2124,
+      "sha256": "bc4b9fc1400f9340aac8a69b506cc4ed6da98006d47c8e0af2ea115448f14f66"
+    },
+    {
+      "path": "evidence/release/rollback_snapshot.json",
+      "bytes": 19986,
+      "sha256": "1c845a3e21a1831b94281050d8064bbf6fce81e62764b51cb1b7e4f3dacd40dc"
+    },
+    {
+      "path": "evidence/release/rollback_validation.json",
+      "bytes": 231,
+      "sha256": "d8e0567ef54e3f82019bf99a2fee70faf555866f5c1122a83c4f279278022218"
+    },
+    {
+      "path": "evidence/runtime_memory/memory/shops/demo-ceramics/audit.jsonl",
+      "bytes": 1880,
+      "sha256": "c35c88cee27c5941fb1ffbd8b3ec9821afa107b6bbe6d1ac61609805bb21fbb4"
+    },
+    {
+      "path": "evidence/runtime_memory/memory/shops/demo-ceramics/flags.json",
+      "bytes": 410,
+      "sha256": "b9c798e3d978bb68b826141bad83d521c567a65195d906a17e2af7bea5df38c1"
+    },
+    {
+      "path": "evidence/runtime_memory/memory/shops/demo-ceramics/index.json",
+      "bytes": 296,
+      "sha256": "62c267ee5abf0ed37c7bc24987b95dcff3c32561f8622729f368e394566cac8c"
+    },
+    {
+      "path": "evidence/runtime_memory/memory/shops/demo-ceramics/proposals.json",
+      "bytes": 3020,
+      "sha256": "8a0bd502937329e5216e6dfb8e93c7d5083533546c8db95c3254f3e892a0760e"
+    },
+    {
+      "path": "evidence/runtime_memory/memory/shops/demo-ceramics/skus/CER-102/CER-102-visual-reference/current.md",
+      "bytes": 1806,
+      "sha256": "ba290358b7d022d925d86b56f7f857744f7dde5ee668fafe2f0da2e91739c6c7"
+    },
+    {
+      "path": "evidence/runtime_memory/memory/shops/demo-ceramics/skus/CER-102/CER-102-visual-reference/v0001.md",
+      "bytes": 1228,
+      "sha256": "fcb7fe7db0d8e21ede39d4e87fecfc030d6f9fe0d52dc0d49a1bc6132ee80635"
+    },
+    {
+      "path": "evidence/runtime_memory/memory/shops/demo-ceramics/skus/CER-102/CER-102-visual-reference/v0002.md",
+      "bytes": 1806,
+      "sha256": "ba290358b7d022d925d86b56f7f857744f7dde5ee668fafe2f0da2e91739c6c7"
+    },
+    {
+      "path": "evidence/runtime_memory/memory/shops/demo-ceramics/traces.jsonl",
+      "bytes": 3293,
+      "sha256": "39f1c9be865ead743c86854222a2fe5185032f6cc0ac9d7549831b71e2e00335"
+    },
+    {
+      "path": "evidence/team_integration/connected_replay.json",
+      "bytes": 53804,
+      "sha256": "b809438e676e229039e2c1e8c46a37aa0583b9b3d7143d43d3eda70a91e8040f"
+    },
+    {
+      "path": "evidence/team_integration/reference_regression/boundary_results.json",
+      "bytes": 18456,
+      "sha256": "bbf9475f3f093e47e535f6ed228bc8c358563557b12891848e2297a3e76676ba"
+    },
+    {
+      "path": "evidence/team_integration/reference_regression/evaluation_summary.json",
+      "bytes": 5440,
+      "sha256": "a51b35d75a5ac6898f4eb3731be4071ed00271b361a1c29078f564ae706a90d5"
+    },
+    {
+      "path": "evidence/team_integration/reference_regression/freeze_manifest.json",
+      "bytes": 1267,
+      "sha256": "3f7e846149c01deea3d25ad3026b0567ee5a53d464cd10674bbed9de446607bc"
+    },
+    {
+      "path": "evidence/team_integration/reference_regression/frozen_memory_versions.json",
+      "bytes": 3819,
+      "sha256": "f1cf58f24aef43f48c6203d9bc9b080985de99ced8adbb15526d590da7f91af0"
+    },
+    {
+      "path": "evidence/team_integration/reference_regression/incidents.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "evidence/team_integration/reference_regression/learning_comparison.json",
+      "bytes": 23381,
+      "sha256": "0a1b04edb001fc3f826d081f67c7bb1d7c7afadf75135f41e3606eda7137b74a"
+    },
+    {
+      "path": "evidence/team_integration/reference_regression/negative_control.json",
+      "bytes": 244,
+      "sha256": "ef28620ce718e39eacdfd7533938e2b0bc4204de0b152df0984d344a003224a1"
+    },
+    {
+      "path": "evidence/team_integration/reference_regression/per_case.csv",
+      "bytes": 9746,
+      "sha256": "9f02bfc0d28f4022c0abf824d5f973c3cc46e26ce73da83f9d36156c15d91ae7"
+    },
+    {
+      "path": "evidence/team_integration/reference_regression/per_case.jsonl",
+      "bytes": 20398,
+      "sha256": "b2f668f2120da9e23626d0ebc3f63c3f442175ea24f4ae9afe839adee8c58e39"
+    },
+    {
+      "path": "evidence/team_integration/reference_regression/simulation_ledger.json",
+      "bytes": 172403,
+      "sha256": "133bba7448e347f0eeca4ee508efcf95e5e4f6f6a0b4ad5146bb85a9443e5521"
+    },
+    {
+      "path": "evidence/team_integration/test_output.txt",
+      "bytes": 12599,
+      "sha256": "de446337f77ec57f3659f48cd547da8a61824c3e78e66d316dbad4e486fdd496"
+    },
+    {
+      "path": "evidence/verification/package_checks.json",
+      "bytes": 500,
+      "sha256": "3acec1610e37b20ff2d5044e0028ae29208091164e62c00a082cdc25bd30206e"
+    },
+    {
+      "path": "evidence/verification/test_output.txt",
+      "bytes": 9035,
+      "sha256": "92a44c17d410e4551bc31fcef855232a78c548f1cf00d2378c95fcdf722e7472"
+    },
+    {
+      "path": "evidence/verification/test_results.json",
+      "bytes": 11174,
+      "sha256": "99de8d1d82ab58fc7bb3e4cac9c139f37974c3d3a5171a24533f8efed10ad691"
+    },
+    {
+      "path": "evidence/verification/ui_checks.json",
+      "bytes": 786,
+      "sha256": "52a70ad23dc5d11e02f84d1eef2372ca74e481fbcd58ed7fef8ea406f7a2d8a4"
+    },
+    {
+      "path": "integration/ClaimMate_Agent_Skill.zip",
+      "bytes": 21013,
+      "sha256": "6e7cda29bd60e02f4b5472efa0913cc43ca38c33f64cdc2f68b0632975b1c964"
+    },
+    {
+      "path": "integration/TEAM_RUNBOOK.md",
+      "bytes": 8817,
+      "sha256": "1d5018da571e0dc42dfd38f19c656715c7700447148f0a28fd366606624e9dbe"
+    },
+    {
+      "path": "integration/curator.AGENTS.md",
+      "bytes": 1713,
+      "sha256": "3e2b743077ad22e33d99441b34de24e4b6c7fec22965fd266a7d3e602c23d225"
+    },
+    {
+      "path": "integration/fleet_schedule.json",
+      "bytes": 1015,
+      "sha256": "74e3c59c4a98d4ddb63e40336d80751ac43a82a0602bbc71ca35d5403fb78d22"
+    },
+    {
+      "path": "integration/mcp_tool_contracts.json",
+      "bytes": 3038,
+      "sha256": "2f179c905767743feaa317e1bdd650a564d85bb39388c40e132b87a0d30d1b56"
+    },
+    {
+      "path": "integration/section_e_binding.json",
+      "bytes": 1852,
+      "sha256": "f7f7b060d2d23e11d362ffbcd3bc31734fafb323006832161507d48e5fba7339"
+    },
+    {
+      "path": "integration/team_binding.json",
+      "bytes": 1577,
+      "sha256": "3896192c50e88c4c41f36b2e377f67b707ff8666ee90dfb6cf0f701a627bc5ee"
+    },
+    {
+      "path": "integration/team_contract.py",
+      "bytes": 1303,
+      "sha256": "7ad62431b85d8cbc29b77c4b1dff8c73f85e1088dd878dbcd9cdd4840977da35"
+    },
+    {
+      "path": "integration/team_tool_contracts.json",
+      "bytes": 5513,
+      "sha256": "5f6126381e7be4cf8ea7fd9196be666e601bf18d8f94556c12e2c2a4ae2c1a94"
+    },
+    {
+      "path": "integration/triage.AGENTS.md",
+      "bytes": 1332,
+      "sha256": "88216607f3d092d1fad04ed8706ac21928f71512583afe5f93deeed8479f9778"
+    },
+    {
+      "path": "references/CER-102-v1.md",
+      "bytes": 1228,
+      "sha256": "fcb7fe7db0d8e21ede39d4e87fecfc030d6f9fe0d52dc0d49a1bc6132ee80635"
+    },
+    {
+      "path": "references/CER-102-v2.md",
+      "bytes": 1806,
+      "sha256": "ba290358b7d022d925d86b56f7f857744f7dde5ee668fafe2f0da2e91739c6c7"
+    },
+    {
+      "path": "references/data-access.md",
+      "bytes": 1524,
+      "sha256": "edf2137688b8a1060655e0f0fd395ff7304a3d0f43a32efd16a7ea3202c75ce1"
+    },
+    {
+      "path": "references/memory-contract.md",
+      "bytes": 2892,
+      "sha256": "1d88e6e5844176af3ba2f4ed01a378ff821a9b39b274fffe0f76a29c71aec4d2"
+    },
+    {
+      "path": "references/replay-evidence.json",
+      "bytes": 13602,
+      "sha256": "abcb6929adc0f716208e505f08cb6f556d8d1f00c5a7225824d32fc01c897904"
+    },
+    {
+      "path": "references/shop-policy.json",
+      "bytes": 328,
+      "sha256": "56afe92fda28aeb05b2064ff13d8e9c3cdc49c552994462c11ae346c617c6dc0"
+    },
+    {
+      "path": "references/source-register.md",
+      "bytes": 3713,
+      "sha256": "b63d546cc7ce144207f154e0d22bb106180522fd43c1cbb92f57592e525c47e4"
+    },
+    {
+      "path": "references/team-runbook.md",
+      "bytes": 8817,
+      "sha256": "1d5018da571e0dc42dfd38f19c656715c7700447148f0a28fd366606624e9dbe"
+    },
+    {
+      "path": "reports/ClaimMate_Section_E_Evidence.pdf",
+      "bytes": 67128,
+      "sha256": "3330a7b57660ed02e79bc27ca4a67f81501731f6ce5bdc1cc79ba56dcf99c733"
+    },
+    {
+      "path": "reports/ClaimMate_Section_E_Individual_s252719.md",
+      "bytes": 3926,
+      "sha256": "e037fb91868f1653c01e9f0e7a91afd43eed32ca436530291c547d2ca292e008"
+    },
+    {
+      "path": "reports/ClaimMate_Section_E_Individual_s252719.pdf",
+      "bytes": 47441,
+      "sha256": "c3931c5fa55bf94b51bfd62cd2a5b6536f86982fa94009cfab5ed1108ada5b6f"
+    },
+    {
+      "path": "reports/ClaimMate_Section_E_Pitch.pdf",
+      "bytes": 14554,
+      "sha256": "5dfde0901737a852577ffd0ca45050d2b98f271313575fc63731a3f17f110864"
+    },
+    {
+      "path": "reports/ClaimMate_Section_E_Pitch.pptx",
+      "bytes": 35579,
+      "sha256": "502445776a3b493b28fb1da7a7aae914d1cf39fa42b2b8da80ac39c3353931b2"
+    },
+    {
+      "path": "reports/PITCH_HANDOFF.md",
+      "bytes": 2068,
+      "sha256": "1d055ad24d702b0c685e9e76611a8d2c279070423716c29c0c65466363ee9dbf"
+    },
+    {
+      "path": "requirements-mcp.txt",
+      "bytes": 29,
+      "sha256": "ae63536a14d1b823fa62fb1d7492aaca40c188ca4c79845c542191b84d08175e"
+    },
+    {
+      "path": "run_evaluation.sh",
+      "bytes": 107,
+      "sha256": "6f1f064c0d65c7d1139096f00a0dc225a7329fdc367305dff53020eff13338ad"
+    },
+    {
+      "path": "schemas/memory_store_io.schema.json",
+      "bytes": 11880,
+      "sha256": "7193501145ef98462e7c18d18954a6804794640b3ece3810a5680d8bca153d49"
+    },
+    {
+      "path": "skills/claimmate-memory-evaluation/SKILL.md",
+      "bytes": 16041,
+      "sha256": "bb9cf169df074b6b4e6292d045f14ab306482bf4d884c70abd56110baa195ccd"
+    },
+    {
+      "path": "skills/claimmate-memory-evaluation/references/CER-102-v1.md",
+      "bytes": 1228,
+      "sha256": "fcb7fe7db0d8e21ede39d4e87fecfc030d6f9fe0d52dc0d49a1bc6132ee80635"
+    },
+    {
+      "path": "skills/claimmate-memory-evaluation/references/CER-102-v2.md",
+      "bytes": 1806,
+      "sha256": "ba290358b7d022d925d86b56f7f857744f7dde5ee668fafe2f0da2e91739c6c7"
+    },
+    {
+      "path": "skills/claimmate-memory-evaluation/references/data-access.md",
+      "bytes": 1524,
+      "sha256": "edf2137688b8a1060655e0f0fd395ff7304a3d0f43a32efd16a7ea3202c75ce1"
+    },
+    {
+      "path": "skills/claimmate-memory-evaluation/references/memory-contract.md",
+      "bytes": 2892,
+      "sha256": "1d88e6e5844176af3ba2f4ed01a378ff821a9b39b274fffe0f76a29c71aec4d2"
+    },
+    {
+      "path": "skills/claimmate-memory-evaluation/references/replay-evidence.json",
+      "bytes": 13602,
+      "sha256": "abcb6929adc0f716208e505f08cb6f556d8d1f00c5a7225824d32fc01c897904"
+    },
+    {
+      "path": "skills/claimmate-memory-evaluation/references/shop-policy.json",
+      "bytes": 328,
+      "sha256": "56afe92fda28aeb05b2064ff13d8e9c3cdc49c552994462c11ae346c617c6dc0"
+    },
+    {
+      "path": "skills/claimmate-memory-evaluation/references/source-register.md",
+      "bytes": 3713,
+      "sha256": "b63d546cc7ce144207f154e0d22bb106180522fd43c1cbb92f57592e525c47e4"
+    },
+    {
+      "path": "skills/claimmate-memory-evaluation/references/team-runbook.md",
+      "bytes": 8817,
+      "sha256": "1d5018da571e0dc42dfd38f19c656715c7700447148f0a28fd366606624e9dbe"
+    },
+    {
+      "path": "start_fleet_server.sh",
+      "bytes": 207,
+      "sha256": "59a626861ecd170cb4a624814a1b97f4a68f7671cf723b902c2fe205f4d71ab0"
+    },
+    {
+      "path": "tests/test_evaluation.py",
+      "bytes": 6232,
+      "sha256": "18182f0d1947cfeb43b2645fb2baed56d0a1935b0e7367619449e510d28fef8a"
+    },
+    {
+      "path": "tests/test_integration.py",
+      "bytes": 4929,
+      "sha256": "81bbe14f0b309be5ed0c949591c8ffe8894916ffbb982462ca3c1bfea43cb68a"
+    },
+    {
+      "path": "tests/test_mcp_protocol.py",
+      "bytes": 7021,
+      "sha256": "8cd44c36940fea4038de0c1ea5eca0a7dc45d3b501021c16ecf96c7eb200c180"
+    },
+    {
+      "path": "tests/test_memory.py",
+      "bytes": 18188,
+      "sha256": "c221b2a84442f50fb4d0152b5d78184cafa0de39d436330ca81edcdb5296eddc"
+    },
+    {
+      "path": "tests/test_router.py",
+      "bytes": 8831,
+      "sha256": "8e2202e4f130acef637f0c6e6e08d3060974ed0c564afed1f67905957c6e25f0"
+    },
+    {
+      "path": "tests/test_team_integration.py",
+      "bytes": 14426,
+      "sha256": "715be8c073d2a54d8e2c1ef9a43d1be9b37b4d03baec1c8bb5eac96cb0b2f6d8"
+    }
+  ]
+}

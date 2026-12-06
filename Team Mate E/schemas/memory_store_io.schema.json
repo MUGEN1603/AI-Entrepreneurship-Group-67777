@@ -1,0 +1,467 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:claimmate:memory-store-io:1",
+  "title": "ClaimMate memory_store_io request",
+  "description": "Tool arguments only. Actor, role and shop are bound by authenticated transport. A published SKU note is evidence only and cannot change money gates. Additional runtime checks enforce trace provenance, authority, independent cases, version consistency and sensitive-data exclusions.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "read"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "sku": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "note_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "sku"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "trace_append"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "trace_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "claim_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "sku": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "provenance": {
+              "enum": [
+                "synthetic",
+                "live"
+              ]
+            },
+            "kind": {
+              "enum": [
+                "success",
+                "override",
+                "counterexample",
+                "observation"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "image_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "source_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "model_version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "policy_version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "fact_key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "fact_value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "fact_statement": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "counterexample_for": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "occurred_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "memory_version": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "trace_id",
+            "claim_id",
+            "sku",
+            "provenance",
+            "kind",
+            "summary"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "flag"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "flag_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "sku": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "trace_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+              },
+              "minItems": 0,
+              "maxItems": 100,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "flag_id",
+            "sku",
+            "summary",
+            "trace_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "propose"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposal_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "note_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "sku": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "base_version": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "kind": {
+              "enum": [
+                "sku_fact",
+                "policy"
+              ]
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "body": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 12000
+            },
+            "source_trace_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+              },
+              "minItems": 2,
+              "maxItems": 100,
+              "uniqueItems": true
+            },
+            "counterexample_trace_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true
+            },
+            "example": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "counterexample": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "effective_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "proposal_id",
+            "note_id",
+            "sku",
+            "base_version",
+            "kind",
+            "title",
+            "body",
+            "source_trace_ids",
+            "counterexample_trace_ids",
+            "example",
+            "counterexample",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "publish"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposal_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "expected_version": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "approval_reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            }
+          },
+          "required": [
+            "proposal_id",
+            "expected_version",
+            "approval_reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "rollback"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "note_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "target_version": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "expected_version": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            },
+            "rollback_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            }
+          },
+          "required": [
+            "note_id",
+            "target_version",
+            "expected_version",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "history"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "note_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            }
+          },
+          "required": [
+            "note_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "curate"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "sku": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "note_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "pattern_key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "proposal_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            }
+          },
+          "required": [
+            "sku"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "const": "export"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

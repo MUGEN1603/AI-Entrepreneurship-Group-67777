@@ -31,3 +31,8 @@ Live Slack review verified for `CM-4471`. An unauthorized reply left the case pe
 The verified run used Gaurav's local server, SQLite ledger and a temporary HTTPS tunnel. Agree who will run the backend for the next demo. Keep the server and tunnel running while testing and update the Fleet connection if the address changes. Share credentials privately. If a teammate starts a fresh server, run `CM-4471` once to create their pending case before testing the reviewer path. The earlier run remains in the evidence file.
 
 A assembles the group pitch and four course design files. C's group contribution is `integration/config.json`. B and D own `tools.json` and `AGENTS.md`. E owns `SKILL.md`. Each member submits their own one-page PDF via the course portal.
+
+
+## Orders 3–4: Section E integration
+
+The updated C adapter and E memory service have passed a direct connected synthetic backend replay. See [the runbook](../Team%20Mate%20E/integration/TEAM_RUNBOOK.md) for the read-only ledger feed, persistent cursor, actual versioned memory read, deployment binding, and human approval. Earlier evidence above is historical. Live Fleet scheduling and real publication still require the team workspace and authorized participants.

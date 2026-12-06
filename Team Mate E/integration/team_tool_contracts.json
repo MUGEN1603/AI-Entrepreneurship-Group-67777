@@ -1,0 +1,36 @@
+{
+  "memory_version_meaning": "sku-v1 is the B router contract label, not evidence that a note was read. The C adapter reports memory_read.note_id/version/content_sha256 and memory_version_source; sku-vN maps to the actual integer N for the canonical note.",
+  "memory_server_url": "https://memory.claimmate.example/mcp",
+  "memory_server_name": "ClaimMate Memory and Evaluation",
+  "curator_tools": ["memory_store_io", "claimmate_completed_claims", "claimmate_curate_completed", "claimmate_run_evaluation", "claimmate_memory_status"],
+  "tools": [
+    {
+      "name": "memory_store_io", "display_name": "Memory: approved SKU notes and pending proposals",
+      "contract": {
+        "purpose": "Tenant-bound versioned evidence, separate from claim ledger and financial authority. Team shop: ceramics-demo. No caller-supplied identity or shop.",
+        "callers": ["claims-triage-agent", "knowledge-curator-agent"],
+        "authentication": "Authorization: Bearer <role-specific private token>; C triage backend uses a trusted local Principal against the same SQLite memory directory.",
+        "input": {"operation": "string", "payload": "object"},
+        "state_change": "read/history: none; flag/propose: pending only; publish/rollback: separate authorized human credential",
+        "approval": "A support lead or owner, distinct from the proposing actor, must explicitly approve. No authorization object in the payload.",
+        "operations": {
+          "read": {"roles": ["triage", "curator"], "input": {"sku": "string", "note_id": "optional string", "version": "optional integer (requires note_id)"}},
+          "flag": {"roles": ["triage", "curator"], "input": {"flag_id": "string", "sku": "string", "summary": "string", "trace_ids": "list[string], must already exist"}},
+          "trace_append": {"roles": [], "team_mode": "Disabled on team MCP; trusted ledger feed ingests authenticated terminal transitions."},
+          "curate": {"roles": ["curator"], "input": {"sku": "string", "note_id": "optional string", "pattern_key": "optional string", "proposal_id": "optional string"}, "team_schedule": "Use claimmate_curate_completed instead."},
+          "propose": {"roles": ["curator", "support_lead", "shop_owner"], "input": {"proposal_id": "string", "note_id": "string", "sku": "string", "base_version": "integer", "kind": "sku_fact | policy", "title": "string", "body": "string", "source_trace_ids": "list[string]", "counterexample_trace_ids": "list[string]", "example": "string", "counterexample": "string", "reason": "string", "effective_at": "optional ISO 8601 timestamp"}, "output_status": "pending_approval"},
+          "publish": {"roles": ["support_lead for SKU facts", "shop_owner for policy"], "input": {"proposal_id": "string", "expected_version": "integer", "approval_reason": "string"}},
+          "rollback": {"roles": ["support_lead for SKU facts", "shop_owner for policy"], "input": {"note_id": "string", "target_version": "integer", "expected_version": "integer", "reason": "string", "rollback_id": "optional string"}},
+          "history": {"input": {"note_id": "string"}}, "export": {"input": {}}
+        },
+        "output": {"ok": "boolean", "result": "operation-specific object when ok; read returns notes[] including note_id, integer version and source_trace_ids", "error": "stable string on failure", "message": "string on failure"},
+        "boundary": "Only published factual notes may add reviewer context. They never alter model scores, thresholds, eligibility, or the $40 cap. The team adapter keeps B's router as decision authority.",
+        "errors": {"forbidden": "reject", "version_conflict": "reload and review", "memory_unavailable": "C routes new claims to human review"}
+      }
+    },
+    {"name": "claimmate_completed_claims", "display_name": "Preview finalized claim feed", "contract": {"callers": ["knowledge-curator-agent"], "input": {"limit": "optional integer 1–500 (default 100)"}, "output": {"ok": "boolean", "result": "ledger_id, cursor_before, scanned_through, has_more, records[]: shop_id, sku, claim_id, source_trace_id, initial_trace_id, final_decision, reviewer_reason, review_mode, provenance"}, "state_change": false, "approval": "read-only preview, never commits cursor"}},
+    {"name": "claimmate_curate_completed", "display_name": "Process finalized claims and propose changes", "contract": {"callers": ["knowledge-curator-agent"], "input": {"limit": "optional integer 1–500 (default 100)"}, "output": {"ok": "boolean", "result": "completed feed plus curation, cursor_after, cursor_committed, publication_performed=false"}, "state_change": "append trusted traces, pending proposals and checkpoint after successful batch only", "approval": "no publication; separate human review", "errors": {"ledger_replaced": "stop and reconcile", "ledger_unavailable": "retry without advancing cursor", "forbidden": "reject"}}},
+    {"name": "claimmate_run_evaluation", "display_name": "Run isolated synthetic regression evaluation", "contract": {"callers": ["knowledge-curator-agent"], "input": {}, "output": {"ok": "boolean", "result": "reference regression metrics; no live image accuracy"}, "state_change": "local isolated evaluation files only"}},
+    {"name": "claimmate_memory_status", "display_name": "Review scoped memory and audit", "contract": {"callers": ["knowledge-curator-agent"], "input": {}, "output": {"ok": "boolean", "result": "shop-scoped memory snapshot, revisions, traces, proposals and audit"}, "state_change": false}}
+  ]
+}

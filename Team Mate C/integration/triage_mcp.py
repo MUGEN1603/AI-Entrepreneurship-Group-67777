@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["mcp==1.30.0"]
 # ///
-"""HTTP MCP adapter for the two seeded ClaimMate classroom claims.
+"""HTTP MCP adapter for the seeded ClaimMate classroom claims, including Orders 3–4.
 
 op="triage"           intake by claim ID. Pass slack_channel_id and slack_root_ts to link the
                       case to its Slack thread; the review step requires that link.
@@ -40,11 +40,19 @@ from claims_v1 import case_key
 from demo_fixtures import chipped_answers, d1, demo_shop
 from triage_claim import review_decision, triage
 
+# E owns memory and the completed-feed cursor; B remains routing authority.
+E_ROOT = HERE.parents[1] / "Team Mate E"
+sys.path.insert(0, str(E_ROOT))
+from claimmate_e.team import (extend_fixtures, ensure_ledger_identity, published_context,
+                             trace_memory, historical_context)
+
 CONFIG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 CASES = {case["claim_id"]: case for case in CONFIG["demo_cases"].values()}
 ANSWERS = {"CM-4470": d1(), "CM-4471": chipped_answers()}
 SHOP = demo_shop()
+extend_fixtures(CASES, ANSWERS, SHOP, d1, chipped_answers)
 RUNTIME = Path(os.environ.get("CLAIMMATE_RUNTIME", HERE / ".claimmate-runtime"))
+MEMORY_DATA = Path(os.environ.get("CLAIMMATE_MEMORY_DATA", RUNTIME / "section-e-memory"))
 PORT = int(os.environ.get("PORT", "8765"))
 mcp = FastMCP("ClaimMate Triage", host="127.0.0.1", port=PORT,
               stateless_http=True, json_response=True)
@@ -121,7 +129,7 @@ def apply_review(claim_id: str, channel_id: str | None, message_ts: str | None) 
             db.execute("UPDATE claims SET state=? WHERE case_key=?", (json.dumps(ledger[key]), key))
         state = ledger.get(key, {})
         decision, _, reason = event["text"].partition(".")
-        output = {"shop_id": CONFIG["shop_id"], "claim_id": claim_id, "op": "review_decision",
+        output = {"shop_id": CONFIG["shop_id"], "claim_id": claim_id, "sku": CASES[claim_id]["sku"], "op": "review_decision",
                   "result": result["result"], "changed": result["changed"],
                   "status": state.get("status"), "receipt_id": state.get("receipt_id"),
                   "reviewer_slack_id": message["user"],
@@ -168,9 +176,20 @@ def triage_claim(claim_id: str, op: Literal["triage", "review_decision"] = "tria
         db.execute("BEGIN IMMEDIATE")
         prior = db.execute("SELECT state, first_result FROM claims WHERE case_key=?", (key,)).fetchone()
         ledger = {key: json.loads(prior[0])} if prior else {}
-        result = triage(claim, SHOP, ANSWERS[claim_id], ledger, str(uuid4()))
-        first = json.loads(prior[1]) if prior else {
-            "route": result["route"], "reasons": result["reasons"], "trace_id": result["trace_id"]}
+        previous = json.loads(prior[1]) if prior else None
+        # A repeat preserves the memory context actually used at original intake.
+        context = historical_context(previous) if previous is not None else published_context(
+            MEMORY_DATA, claim["shop_id"], case["sku"])
+        # Fixed typed scores are fixtures. The retrieved note supplies reviewer
+        # evidence, never score edits, threshold changes or a new action right.
+        answers = None if context["status"] == "unavailable" else ANSWERS[claim_id]
+        result = triage(claim, SHOP, answers, ledger, str(uuid4()))
+        memory = trace_memory(context, result["memory_version"])
+        if context["status"] == "unavailable" and previous is None:
+            result["reasons"].append("memory_unavailable")
+        first = previous if previous is not None else {
+            "route": result["route"], "reasons": result["reasons"], "trace_id": result["trace_id"],
+            "sku": case["sku"], **memory}
         if prior is None:
             db.execute("INSERT INTO claims VALUES (?, ?, ?)",
                        (key, json.dumps(ledger[key]), json.dumps(first)))
@@ -178,11 +197,13 @@ def triage_claim(claim_id: str, op: Literal["triage", "review_decision"] = "tria
             # The first thread a claim is posted in stays its review thread.
             db.execute("INSERT OR IGNORE INTO threads VALUES (?, ?, ?)",
                        (key, slack_channel_id, slack_root_ts))
-        output = {"shop_id": claim["shop_id"], "claim_id": claim_id, "order_id": case["order_id"],
+        output = {"shop_id": claim["shop_id"], "claim_id": claim_id, "order_id": case["order_id"], "sku": case["sku"],
                   "route": result["route"], "reasons": result["reasons"],
                   "status": ledger[key]["status"], "receipt_id": result.get("receipt_id"),
                   "trace_id": result["trace_id"], "initial_decision": first,
-                  "policy_version": result["policy_version"], "memory_version": result["memory_version"],
+                  "policy_version": result["policy_version"], **memory,
+                  "memory_read_at": "original_intake" if prior else "this_intake",
+                  "routing_trace": {**{k: v for k, v in result["trace"].items() if k != "action"}, **memory},
                   "model_mode": "fixture", "action_mode": "simulated"}
         db.execute("INSERT INTO calls (case_key, result) VALUES (?, ?)", (key, json.dumps(output)))
         return output
@@ -204,6 +225,7 @@ def create_app():
                    "case_key TEXT NOT NULL, result TEXT NOT NULL)")
         db.execute("CREATE TABLE IF NOT EXISTS threads (case_key TEXT PRIMARY KEY, "
                    "channel_id TEXT NOT NULL, root_ts TEXT NOT NULL)")
+        ensure_ledger_identity(db)
     service = mcp.streamable_http_app()
 
     async def app(scope, receive, send):

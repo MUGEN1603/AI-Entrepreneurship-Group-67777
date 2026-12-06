@@ -1,0 +1,340 @@
+{
+  "executed_at": "2026-12-05T14:23:54.273277+00:00",
+  "tests_run": 66,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "tests": [
+    {
+      "test": "test_evaluation.EvaluationTests.test_blind_sheet_excludes_reference_answers",
+      "status": "passed",
+      "elapsed_seconds": 0.001815
+    },
+    {
+      "test": "test_evaluation.EvaluationTests.test_duplicate_predictions_rejected",
+      "status": "passed",
+      "elapsed_seconds": 0.001219
+    },
+    {
+      "test": "test_evaluation.EvaluationTests.test_fixture_groups_are_disjoint_and_categories_covered",
+      "status": "passed",
+      "elapsed_seconds": 0.000902
+    },
+    {
+      "test": "test_evaluation.EvaluationTests.test_metadata_cannot_masquerade_as_retrieved_fact",
+      "status": "passed",
+      "elapsed_seconds": 0.003524
+    },
+    {
+      "test": "test_evaluation.EvaluationTests.test_missing_v2_note_does_not_invent_improvement",
+      "status": "passed",
+      "elapsed_seconds": 0.001683
+    },
+    {
+      "test": "test_evaluation.EvaluationTests.test_real_callback_notes_used_and_routes_preserved",
+      "status": "passed",
+      "elapsed_seconds": 0.001575
+    },
+    {
+      "test": "test_evaluation.EvaluationTests.test_run_requires_both_callback_versions",
+      "status": "passed",
+      "elapsed_seconds": 0.001815
+    },
+    {
+      "test": "test_evaluation.EvaluationTests.test_run_writes_auditable_outputs_and_frozen_memory",
+      "status": "passed",
+      "elapsed_seconds": 0.047394
+    },
+    {
+      "test": "test_evaluation.EvaluationTests.test_scorer_detects_unsafe_auto_approval",
+      "status": "passed",
+      "elapsed_seconds": 0.000799
+    },
+    {
+      "test": "test_evaluation.EvaluationTests.test_scorer_flags_adverse_and_missing_outputs",
+      "status": "passed",
+      "elapsed_seconds": 0.000726
+    },
+    {
+      "test": "test_evaluation.EvaluationTests.test_zero_auto_precision_is_undefined",
+      "status": "passed",
+      "elapsed_seconds": 0.000929
+    },
+    {
+      "test": "test_integration.CompletedDemoIntegrationTests.test_actual_memory_callback_is_frozen_and_rollback_only_changes_private_copy",
+      "status": "passed",
+      "elapsed_seconds": 0.092133
+    },
+    {
+      "test": "test_integration.CompletedDemoIntegrationTests.test_repeat_retains_demonstration_evidence_without_duplicate_revisions",
+      "status": "passed",
+      "elapsed_seconds": 0.112679
+    },
+    {
+      "test": "test_integration.CompletedDemoIntegrationTests.test_replay_after_a_rollback_preserves_the_actual_store_head",
+      "status": "passed",
+      "elapsed_seconds": 0.135078
+    },
+    {
+      "test": "test_mcp_protocol.MCPProtocolTests.test_agent_cannot_publish_or_read_curation_audit",
+      "status": "passed",
+      "elapsed_seconds": 0.590938
+    },
+    {
+      "test": "test_mcp_protocol.MCPProtocolTests.test_authorized_publication_replay_returns_original",
+      "status": "passed",
+      "elapsed_seconds": 0.035636
+    },
+    {
+      "test": "test_mcp_protocol.MCPProtocolTests.test_discovery_and_published_read",
+      "status": "passed",
+      "elapsed_seconds": 0.058924
+    },
+    {
+      "test": "test_mcp_protocol.MCPProtocolTests.test_payload_cannot_impersonate_lead",
+      "status": "passed",
+      "elapsed_seconds": 0.025582
+    },
+    {
+      "test": "test_mcp_protocol.MCPProtocolTests.test_rejects_missing_or_invalid_transport_credentials",
+      "status": "passed",
+      "elapsed_seconds": 0.016365
+    },
+    {
+      "test": "test_mcp_protocol.MCPProtocolTests.test_service_evaluation_uses_real_memory_in_isolation",
+      "status": "passed",
+      "elapsed_seconds": 0.121729
+    },
+    {
+      "test": "test_mcp_protocol.MCPProtocolTests.test_shop_isolation",
+      "status": "passed",
+      "elapsed_seconds": 0.04063
+    },
+    {
+      "test": "test_memory.MemoryTests.test_concurrent_separate_connections_publish_only_one_competing_note",
+      "status": "passed",
+      "elapsed_seconds": 0.021217
+    },
+    {
+      "test": "test_memory.MemoryTests.test_conflicting_precedents_are_visible_and_block_publication",
+      "status": "passed",
+      "elapsed_seconds": 0.008654
+    },
+    {
+      "test": "test_memory.MemoryTests.test_curator_cannot_publish",
+      "status": "passed",
+      "elapsed_seconds": 0.00752
+    },
+    {
+      "test": "test_memory.MemoryTests.test_curator_includes_success_and_override_and_requires_publication",
+      "status": "passed",
+      "elapsed_seconds": 0.010679
+    },
+    {
+      "test": "test_memory.MemoryTests.test_data_survives_new_service_instance",
+      "status": "passed",
+      "elapsed_seconds": 0.009485
+    },
+    {
+      "test": "test_memory.MemoryTests.test_duplicate_publication_has_one_revision_and_audit_event",
+      "status": "passed",
+      "elapsed_seconds": 0.01155
+    },
+    {
+      "test": "test_memory.MemoryTests.test_dynamic_financial_state_is_rejected",
+      "status": "passed",
+      "elapsed_seconds": 0.00469
+    },
+    {
+      "test": "test_memory.MemoryTests.test_export_is_reproducible_and_cannot_override_canonical_note",
+      "status": "passed",
+      "elapsed_seconds": 0.01221
+    },
+    {
+      "test": "test_memory.MemoryTests.test_future_effective_note_keeps_previous_effective_revision",
+      "status": "passed",
+      "elapsed_seconds": 0.011709
+    },
+    {
+      "test": "test_memory.MemoryTests.test_historical_read_is_pinned_and_default_returns_current",
+      "status": "passed",
+      "elapsed_seconds": 0.010923
+    },
+    {
+      "test": "test_memory.MemoryTests.test_identity_fields_cannot_override_transport",
+      "status": "passed",
+      "elapsed_seconds": 0.004314
+    },
+    {
+      "test": "test_memory.MemoryTests.test_malformed_identity_versions_and_fields_are_rejected",
+      "status": "passed",
+      "elapsed_seconds": 0.00445
+    },
+    {
+      "test": "test_memory.MemoryTests.test_missing_source_and_reused_counterexample_rejected",
+      "status": "passed",
+      "elapsed_seconds": 0.005003
+    },
+    {
+      "test": "test_memory.MemoryTests.test_money_directive_cannot_masquerade_as_sku_fact",
+      "status": "passed",
+      "elapsed_seconds": 0.004973
+    },
+    {
+      "test": "test_memory.MemoryTests.test_nightly_curation_is_idempotent_before_and_after_publication",
+      "status": "passed",
+      "elapsed_seconds": 0.014014
+    },
+    {
+      "test": "test_memory.MemoryTests.test_other_shop_cannot_read_or_reuse_source_traces",
+      "status": "passed",
+      "elapsed_seconds": 0.008142
+    },
+    {
+      "test": "test_memory.MemoryTests.test_pending_proposal_is_not_published_memory",
+      "status": "passed",
+      "elapsed_seconds": 0.005796
+    },
+    {
+      "test": "test_memory.MemoryTests.test_policy_change_needs_shop_owner",
+      "status": "passed",
+      "elapsed_seconds": 0.007292
+    },
+    {
+      "test": "test_memory.MemoryTests.test_proposal_idempotence_and_collision",
+      "status": "passed",
+      "elapsed_seconds": 0.007348
+    },
+    {
+      "test": "test_memory.MemoryTests.test_publication_preserves_success_override_and_counterexample",
+      "status": "passed",
+      "elapsed_seconds": 0.007328
+    },
+    {
+      "test": "test_memory.MemoryTests.test_reviewer_flags_but_cannot_propose",
+      "status": "passed",
+      "elapsed_seconds": 0.00508
+    },
+    {
+      "test": "test_memory.MemoryTests.test_rollback_appends_revision_and_preserves_history",
+      "status": "passed",
+      "elapsed_seconds": 0.013613
+    },
+    {
+      "test": "test_memory.MemoryTests.test_self_approval_is_rejected",
+      "status": "passed",
+      "elapsed_seconds": 0.006626
+    },
+    {
+      "test": "test_memory.MemoryTests.test_sources_cannot_cross_sku",
+      "status": "passed",
+      "elapsed_seconds": 0.005251
+    },
+    {
+      "test": "test_memory.MemoryTests.test_stale_competing_proposal_cannot_replace_newer_note",
+      "status": "passed",
+      "elapsed_seconds": 0.008696
+    },
+    {
+      "test": "test_memory.MemoryTests.test_trace_idempotence_and_immutability",
+      "status": "passed",
+      "elapsed_seconds": 0.00763
+    },
+    {
+      "test": "test_memory.MemoryTests.test_triage_cannot_forge_human_override",
+      "status": "passed",
+      "elapsed_seconds": 0.004089
+    },
+    {
+      "test": "test_memory.MemoryTests.test_two_views_of_one_claim_do_not_count_as_two_precedents",
+      "status": "passed",
+      "elapsed_seconds": 0.005833
+    },
+    {
+      "test": "test_memory.MemoryTests.test_unreviewed_agent_success_cannot_replace_second_human_precedent",
+      "status": "passed",
+      "elapsed_seconds": 0.007642
+    },
+    {
+      "test": "test_router.RouterTests.test_all_failed_reasons_are_retained",
+      "status": "passed",
+      "elapsed_seconds": 0.000353
+    },
+    {
+      "test": "test_router.RouterTests.test_authorized_decline_requires_reason",
+      "status": "passed",
+      "elapsed_seconds": 0.001649
+    },
+    {
+      "test": "test_router.RouterTests.test_auto_denial_never_generated",
+      "status": "passed",
+      "elapsed_seconds": 0.000751
+    },
+    {
+      "test": "test_router.RouterTests.test_complete_boundary_and_integration_suite",
+      "status": "passed",
+      "elapsed_seconds": 0.011301
+    },
+    {
+      "test": "test_router.RouterTests.test_concurrent_duplicate_submissions_only_one_action",
+      "status": "passed",
+      "elapsed_seconds": 0.013706
+    },
+    {
+      "test": "test_router.RouterTests.test_cross_shop_duplicate_claim_id_is_blocked",
+      "status": "passed",
+      "elapsed_seconds": 0.001215
+    },
+    {
+      "test": "test_router.RouterTests.test_malformed_case_fails_closed",
+      "status": "passed",
+      "elapsed_seconds": 0.000316
+    },
+    {
+      "test": "test_router.RouterTests.test_nonfinite_model_value_kept_as_invalid_evidence",
+      "status": "passed",
+      "elapsed_seconds": 0.000784
+    },
+    {
+      "test": "test_router.RouterTests.test_persistent_replay_returns_original_receipt",
+      "status": "passed",
+      "elapsed_seconds": 0.001643
+    },
+    {
+      "test": "test_router.RouterTests.test_request_evidence_then_resolve",
+      "status": "passed",
+      "elapsed_seconds": 0.001582
+    },
+    {
+      "test": "test_router.RouterTests.test_same_claim_cannot_be_rebound_to_another_order",
+      "status": "passed",
+      "elapsed_seconds": 0.001127
+    },
+    {
+      "test": "test_router.RouterTests.test_second_claim_reuses_existing_receipt_on_human_retry",
+      "status": "passed",
+      "elapsed_seconds": 0.002762
+    },
+    {
+      "test": "test_router.RouterTests.test_separate_instances_serialize_duplicate_submissions",
+      "status": "passed",
+      "elapsed_seconds": 0.017267
+    },
+    {
+      "test": "test_router.RouterTests.test_shared_database_operations_enforce_bound_shop",
+      "status": "passed",
+      "elapsed_seconds": 0.002082
+    },
+    {
+      "test": "test_router.RouterTests.test_stale_action_facts_block_action_and_preserve_attempt",
+      "status": "passed",
+      "elapsed_seconds": 0.005998
+    },
+    {
+      "test": "test_router.RouterTests.test_uncertain_reconciliation_never_creates_negative_balance_or_new_action",
+      "status": "passed",
+      "elapsed_seconds": 0.001399
+    }
+  ]
+}
