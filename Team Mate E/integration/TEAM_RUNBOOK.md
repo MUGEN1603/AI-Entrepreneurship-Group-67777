@@ -27,12 +27,12 @@ Local alternative when Fleet is unavailable: `python -m claimmate_e team-curate 
 
 ## Order 3 live proof
 
-1. In #claims-review ask Triage to process the synthetic CM-4480, CM-4481 and CM-4482 cases in separate threads. Leave CM-4482 pending initially. Keep any existing completed CM-4470/CM-4471 in the ledger; they will be ingested as salient final events, not false glaze precedents.
+1. Continue on the team's existing ledger. On 6 December a temporary Fleet schedule processed CM-4470 and CM-4471 once each. A repeat returned no new completions and a preview excluded the three pending development claims. Use the original threads for CM-4480, CM-4481 and CM-4482 in #claims-review. Only stage these intakes if starting a separate demo on a fresh ledger.
 2. D, or a separately authorized reviewer, inspects the synthetic case descriptions and can decide independently. If they agree with the fixture reference, use the exact structured reason marker at the beginning of each reason (followed by their own nonempty explanation):
    - CM-4480 and CM-4481: `Decline. [fact:glaze_speckles=normal] <reviewer's reason about the intact glaze>`.
    - CM-4482: `Replacement. [control:glaze_speckles] <reviewer's reason about the missing rim material>`.
    Triage reads each actual reply through its existing verified reviewer path. Do not pressure a reviewer to choose these labels if the evidence disagrees. Different decisions or absent markers deliberately yield no qualifying proposal. Only the three matching development fixtures can become learning facts; later holdout cases never do.
-3. Run Curator from its actual schedule and save tool result, trace IDs, cursor_before/after and pending exclusions. After the first run, have the authorized reviewer resolve CM-4482. Run again and check that its later terminal transition appears despite the earlier cursor. An unchanged next scan returns zero completed records. The local replay also includes injected failure/retry/restart and duplicate checks.
+3. After Triage saves a verified decision, check the scheduled runs and use `claimmate_curate_completed` for any remaining completions. Keep the tool responses, source trace IDs and cursor values for every batch. If a claim was pending in an earlier batch, match its later completion to the review trace. Across runs, verify that each completed claim appears once. An unchanged repeat should return zero new records. Never reset the cursor to reproduce a result.
 
 ## Order 4 live proof
 
@@ -55,4 +55,4 @@ Send `evaluation/human_review/reviewer_A_blind.csv` and `reviewer_D_blind.csv` s
 
 ## Remaining non-code dependencies
 
-C must keep a reachable host and bind the actual Fleet connection; D/support lead must supply real reviewer replies and publication approval; C must capture the live scheduled run. A receives the course `SKILL.md` and the pitch materials. E confirms the assigned Week 10 reading in DTU Learn and submits the individual PDF personally. No live Fleet, Slack, DTU Learn or real payments are claimed by this branch. Private credentials, runtime databases and actual reviewer identifiers from new runs must not be committed.
+See `Team Mate C/evidence/fleet-slack-2026-12-06.json` in the team repository for the verified connection and temporary schedule. The operator rejected an unrelated instruction edit on both runs. Unattended nightly operation remains unverified. C keeps the same ledger reachable and captures later Triage reads. D reviews the claims and the designated support lead decides whether to publish each version. E compiles the independent evaluations, confirms the assigned Week 10 reading and submits the individual PDF personally. Share only redacted evidence. Keep credentials, runtime databases and reviewer identifiers private.
