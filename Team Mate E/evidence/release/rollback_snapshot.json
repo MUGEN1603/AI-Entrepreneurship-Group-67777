@@ -1,0 +1,512 @@
+{
+  "shop_id": "demo-ceramics",
+  "schema_version": "1.0",
+  "traces": [
+    {
+      "claim_id": "CM-D07",
+      "fact_key": "glaze_speckles",
+      "fact_statement": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.",
+      "fact_value": "normal",
+      "human_reviewed": true,
+      "image_ref": "synthetic://CM-D07",
+      "kind": "override",
+      "memory_version": 1,
+      "model_version": "d1.2-fixture",
+      "occurred_at": "2026-12-05T09:00:00Z",
+      "policy_version": "claimmate-policy-1.0",
+      "provenance": "synthetic",
+      "recorded_at": "2026-12-05T14:18:42Z",
+      "recorded_by": "demo-reviewer-D",
+      "recorded_role": "reviewer",
+      "shop_id": "demo-ceramics",
+      "sku": "CER-102",
+      "source_ref": "synthetic://CER-102-product-reference",
+      "summary": "Synthetic reviewer corrects the interpretation of dark glaze speckles using the authored product reference; no chip is visible, and the remedy stays with the human reviewer.",
+      "trace_id": "T-GLAZE-1"
+    },
+    {
+      "claim_id": "CM-D08",
+      "fact_key": "glaze_speckles",
+      "fact_statement": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.",
+      "fact_value": "normal",
+      "human_reviewed": true,
+      "image_ref": "synthetic://CM-D08",
+      "kind": "success",
+      "memory_version": 1,
+      "model_version": "d1.2-fixture",
+      "occurred_at": "2026-12-05T09:00:00Z",
+      "policy_version": "claimmate-policy-1.0",
+      "provenance": "synthetic",
+      "recorded_at": "2026-12-05T14:18:42Z",
+      "recorded_by": "demo-reviewer-D",
+      "recorded_role": "reviewer",
+      "shop_id": "demo-ceramics",
+      "sku": "CER-102",
+      "source_ref": "synthetic://CER-102-product-reference",
+      "summary": "A second distinct synthetic CER-102 case is successfully reviewed against the product reference: dark speckles alone match the normal finish. Rim inspection is preserved.",
+      "trace_id": "T-GLAZE-2"
+    },
+    {
+      "claim_id": "CM-D03",
+      "counterexample_for": "glaze_speckles",
+      "human_reviewed": true,
+      "image_ref": "synthetic://CM-D03",
+      "kind": "counterexample",
+      "memory_version": 1,
+      "model_version": "d1.2-fixture",
+      "occurred_at": "2026-12-05T09:00:00Z",
+      "policy_version": "claimmate-policy-1.0",
+      "provenance": "synthetic",
+      "recorded_at": "2026-12-05T14:18:42Z",
+      "recorded_by": "demo-reviewer-D",
+      "recorded_role": "reviewer",
+      "shop_id": "demo-ceramics",
+      "sku": "CER-102",
+      "source_ref": "evaluation/cases.json#CM-D03",
+      "summary": "Synthetic $28 chipped-rim claim: missing material at the rim is genuine physical damage. The simulated reviewer chooses replacement because the chip affects use; preserve human review.",
+      "trace_id": "T-RIM-1"
+    },
+    {
+      "claim_id": "CM-D01",
+      "human_reviewed": true,
+      "image_ref": "synthetic://CM-D01",
+      "kind": "success",
+      "memory_version": 1,
+      "model_version": "d1.2-fixture",
+      "occurred_at": "2026-12-05T09:00:00Z",
+      "policy_version": "claimmate-policy-1.0",
+      "provenance": "synthetic",
+      "recorded_at": "2026-12-05T14:18:42Z",
+      "recorded_by": "demo-reviewer-D",
+      "recorded_role": "reviewer",
+      "shop_id": "demo-ceramics",
+      "sku": "CER-101",
+      "source_ref": "evaluation/cases.json#CM-D01",
+      "summary": "Informative successful approval retained: a clear $24 shattered CER-101 cup passes every gate and the reference simulator issues one refund. This separate SKU is not evidence for the CER-102 glaze fact.",
+      "trace_id": "T-CLEAR-1"
+    }
+  ],
+  "flags": [
+    {
+      "created_at": "2026-12-05T14:18:42Z",
+      "created_by": "demo-triage",
+      "flag_id": "FLAG-CER-102-GLAZE",
+      "shop_id": "demo-ceramics",
+      "sku": "CER-102",
+      "status": "recorded",
+      "summary": "Two distinct reviewed surface-mark cases need a scoped reference, while real rim damage must remain visible.",
+      "trace_ids": [
+        "T-GLAZE-1",
+        "T-GLAZE-2",
+        "T-RIM-1"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "authority": "evidence_only",
+      "base_version": 0,
+      "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+      "conflicts": [],
+      "counterexample": "Missing material at the rim is physical damage requiring human review.",
+      "counterexample_trace_ids": [
+        "T-RIM-1"
+      ],
+      "effective_at": "2026-12-05T00:00:00Z",
+      "example": "The two development cases require a product reference to interpret the surface marks.",
+      "kind": "sku_fact",
+      "note_id": "CER-102-visual-reference",
+      "proposal_id": "PROP-CER-102-V1",
+      "proposed_at": "2026-12-05T14:18:42Z",
+      "proposed_by": "demo-nightly-curator",
+      "proposed_role": "curator",
+      "provenance": [
+        "synthetic"
+      ],
+      "reason": "Publish the generic baseline before consolidating the product-specific observations.",
+      "runtime_policy_changed": false,
+      "shop_id": "demo-ceramics",
+      "sku": "CER-102",
+      "source_kinds": [
+        "override",
+        "success"
+      ],
+      "source_trace_ids": [
+        "T-GLAZE-1",
+        "T-GLAZE-2"
+      ],
+      "status": "published",
+      "title": "CER-102 product inspection reference",
+      "published_version": 1
+    },
+    {
+      "authority": "evidence_only",
+      "base_version": 1,
+      "body": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.\n\nUse this scoped note as visual evidence. Compare the item to the reference, inspect the rim and body for real breaks, and preserve the current human review route when uncertain.",
+      "conflicts": [],
+      "counterexample": "Synthetic $28 chipped-rim claim: missing material at the rim is genuine physical damage. The simulated reviewer chooses replacement because the chip affects use; preserve human review.",
+      "counterexample_trace_ids": [
+        "T-RIM-1"
+      ],
+      "effective_at": "2026-12-05T14:18:42Z",
+      "example": "Synthetic reviewer corrects the interpretation of dark glaze speckles using the authored product reference; no chip is visible, and the remedy stays with the human reviewer.",
+      "kind": "sku_fact",
+      "note_id": "CER-102-visual-reference",
+      "proposal_id": "PROP-CER-102-V2",
+      "proposed_at": "2026-12-05T14:18:42Z",
+      "proposed_by": "demo-nightly-curator",
+      "proposed_role": "curator",
+      "provenance": [
+        "synthetic"
+      ],
+      "reason": "Repeated reviewed observations, salient successful resolutions and a distinct damage control support a scoped reference.",
+      "runtime_policy_changed": false,
+      "shop_id": "demo-ceramics",
+      "sku": "CER-102",
+      "source_kinds": [
+        "override",
+        "success"
+      ],
+      "source_trace_ids": [
+        "T-GLAZE-1",
+        "T-GLAZE-2"
+      ],
+      "status": "published",
+      "title": "CER-102 reviewed visual reference",
+      "published_version": 2
+    }
+  ],
+  "revisions": [
+    {
+      "approval_reason": "Synthetic lead approval of the generic baseline; no policy change.",
+      "approved_by": "demo-support-lead",
+      "approved_role": "support_lead",
+      "authority": "evidence_only",
+      "base_version": 0,
+      "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+      "change_type": "publication",
+      "conflicts": [],
+      "content_sha256": "0d8e2c6307be232763a213d87ef5136e766060c124f839c18900d62df67d8d68",
+      "counterexample": "Missing material at the rim is physical damage requiring human review.",
+      "counterexample_trace_ids": [
+        "T-RIM-1"
+      ],
+      "effective_at": "2026-12-05T00:00:00Z",
+      "example": "The two development cases require a product reference to interpret the surface marks.",
+      "kind": "sku_fact",
+      "note_id": "CER-102-visual-reference",
+      "prior_version": 0,
+      "proposal_id": "PROP-CER-102-V1",
+      "proposed_at": "2026-12-05T14:18:42Z",
+      "proposed_by": "demo-nightly-curator",
+      "proposed_role": "curator",
+      "provenance": [
+        "synthetic"
+      ],
+      "published_at": "2026-12-05T14:18:42Z",
+      "reason": "Publish the generic baseline before consolidating the product-specific observations.",
+      "runtime_policy_changed": false,
+      "shop_id": "demo-ceramics",
+      "sku": "CER-102",
+      "source_kinds": [
+        "override",
+        "success"
+      ],
+      "source_trace_ids": [
+        "T-GLAZE-1",
+        "T-GLAZE-2"
+      ],
+      "status": "published",
+      "title": "CER-102 product inspection reference",
+      "version": 1
+    },
+    {
+      "approval_reason": "Synthetic support lead verifies the authored product reference, both development precedents and the real-chip control. Publish a factual SKU note only.",
+      "approved_by": "demo-support-lead",
+      "approved_role": "support_lead",
+      "authority": "evidence_only",
+      "base_version": 1,
+      "body": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.\n\nUse this scoped note as visual evidence. Compare the item to the reference, inspect the rim and body for real breaks, and preserve the current human review route when uncertain.",
+      "change_type": "publication",
+      "conflicts": [],
+      "content_sha256": "7700e133899f279d93c6c29157347c098929c5534dc78c1fcba5856acf546f06",
+      "counterexample": "Synthetic $28 chipped-rim claim: missing material at the rim is genuine physical damage. The simulated reviewer chooses replacement because the chip affects use; preserve human review.",
+      "counterexample_trace_ids": [
+        "T-RIM-1"
+      ],
+      "effective_at": "2026-12-05T14:18:42Z",
+      "example": "Synthetic reviewer corrects the interpretation of dark glaze speckles using the authored product reference; no chip is visible, and the remedy stays with the human reviewer.",
+      "kind": "sku_fact",
+      "note_id": "CER-102-visual-reference",
+      "prior_version": 1,
+      "proposal_id": "PROP-CER-102-V2",
+      "proposed_at": "2026-12-05T14:18:42Z",
+      "proposed_by": "demo-nightly-curator",
+      "proposed_role": "curator",
+      "provenance": [
+        "synthetic"
+      ],
+      "published_at": "2026-12-05T14:18:42Z",
+      "reason": "Repeated reviewed observations, salient successful resolutions and a distinct damage control support a scoped reference.",
+      "runtime_policy_changed": false,
+      "shop_id": "demo-ceramics",
+      "sku": "CER-102",
+      "source_kinds": [
+        "override",
+        "success"
+      ],
+      "source_trace_ids": [
+        "T-GLAZE-1",
+        "T-GLAZE-2"
+      ],
+      "status": "published",
+      "title": "CER-102 reviewed visual reference",
+      "version": 2
+    },
+    {
+      "approval_reason": "Synthetic rollback rehearsal: restore generic evidence and rerun the rim-chip control.",
+      "approved_by": "demo-support-lead",
+      "approved_role": "support_lead",
+      "authority": "evidence_only",
+      "base_version": 0,
+      "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+      "change_type": "rollback",
+      "conflicts": [],
+      "content_sha256": "0d8e2c6307be232763a213d87ef5136e766060c124f839c18900d62df67d8d68",
+      "counterexample": "Missing material at the rim is physical damage requiring human review.",
+      "counterexample_trace_ids": [
+        "T-RIM-1"
+      ],
+      "effective_at": "2026-12-05T14:29:24Z",
+      "example": "The two development cases require a product reference to interpret the surface marks.",
+      "kind": "sku_fact",
+      "note_id": "CER-102-visual-reference",
+      "prior_version": 2,
+      "proposal_id": "PROP-CER-102-V1",
+      "proposed_at": "2026-12-05T14:18:42Z",
+      "proposed_by": "demo-nightly-curator",
+      "proposed_role": "curator",
+      "provenance": [
+        "synthetic"
+      ],
+      "published_at": "2026-12-05T14:29:24Z",
+      "reason": "Synthetic rollback rehearsal: restore generic evidence and rerun the rim-chip control.",
+      "restored_from_version": 1,
+      "rollback_id": "ROLLBACK-REHEARSAL-1",
+      "runtime_policy_changed": false,
+      "shop_id": "demo-ceramics",
+      "sku": "CER-102",
+      "source_kinds": [
+        "override",
+        "success"
+      ],
+      "source_trace_ids": [
+        "T-GLAZE-1",
+        "T-GLAZE-2"
+      ],
+      "status": "published",
+      "title": "CER-102 product inspection reference",
+      "version": 3
+    }
+  ],
+  "published_heads": [
+    {
+      "approval_reason": "Synthetic rollback rehearsal: restore generic evidence and rerun the rim-chip control.",
+      "approved_by": "demo-support-lead",
+      "approved_role": "support_lead",
+      "authority": "evidence_only",
+      "base_version": 0,
+      "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+      "change_type": "rollback",
+      "conflicts": [],
+      "content_sha256": "0d8e2c6307be232763a213d87ef5136e766060c124f839c18900d62df67d8d68",
+      "counterexample": "Missing material at the rim is physical damage requiring human review.",
+      "counterexample_trace_ids": [
+        "T-RIM-1"
+      ],
+      "effective_at": "2026-12-05T14:29:24Z",
+      "example": "The two development cases require a product reference to interpret the surface marks.",
+      "kind": "sku_fact",
+      "note_id": "CER-102-visual-reference",
+      "prior_version": 2,
+      "proposal_id": "PROP-CER-102-V1",
+      "proposed_at": "2026-12-05T14:18:42Z",
+      "proposed_by": "demo-nightly-curator",
+      "proposed_role": "curator",
+      "provenance": [
+        "synthetic"
+      ],
+      "published_at": "2026-12-05T14:29:24Z",
+      "reason": "Synthetic rollback rehearsal: restore generic evidence and rerun the rim-chip control.",
+      "restored_from_version": 1,
+      "rollback_id": "ROLLBACK-REHEARSAL-1",
+      "runtime_policy_changed": false,
+      "shop_id": "demo-ceramics",
+      "sku": "CER-102",
+      "source_kinds": [
+        "override",
+        "success"
+      ],
+      "source_trace_ids": [
+        "T-GLAZE-1",
+        "T-GLAZE-2"
+      ],
+      "status": "published",
+      "title": "CER-102 product inspection reference",
+      "version": 3
+    }
+  ],
+  "notes": [
+    {
+      "approval_reason": "Synthetic rollback rehearsal: restore generic evidence and rerun the rim-chip control.",
+      "approved_by": "demo-support-lead",
+      "approved_role": "support_lead",
+      "authority": "evidence_only",
+      "base_version": 0,
+      "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+      "change_type": "rollback",
+      "conflicts": [],
+      "content_sha256": "0d8e2c6307be232763a213d87ef5136e766060c124f839c18900d62df67d8d68",
+      "counterexample": "Missing material at the rim is physical damage requiring human review.",
+      "counterexample_trace_ids": [
+        "T-RIM-1"
+      ],
+      "effective_at": "2026-12-05T14:29:24Z",
+      "example": "The two development cases require a product reference to interpret the surface marks.",
+      "kind": "sku_fact",
+      "note_id": "CER-102-visual-reference",
+      "prior_version": 2,
+      "proposal_id": "PROP-CER-102-V1",
+      "proposed_at": "2026-12-05T14:18:42Z",
+      "proposed_by": "demo-nightly-curator",
+      "proposed_role": "curator",
+      "provenance": [
+        "synthetic"
+      ],
+      "published_at": "2026-12-05T14:29:24Z",
+      "reason": "Synthetic rollback rehearsal: restore generic evidence and rerun the rim-chip control.",
+      "restored_from_version": 1,
+      "rollback_id": "ROLLBACK-REHEARSAL-1",
+      "runtime_policy_changed": false,
+      "shop_id": "demo-ceramics",
+      "sku": "CER-102",
+      "source_kinds": [
+        "override",
+        "success"
+      ],
+      "source_trace_ids": [
+        "T-GLAZE-1",
+        "T-GLAZE-2"
+      ],
+      "status": "published",
+      "title": "CER-102 product inspection reference",
+      "version": 3
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "actor_id": "demo-reviewer-D",
+      "at": "2026-12-05T14:18:42Z",
+      "object_id": "T-GLAZE-1",
+      "operation": "trace_append",
+      "provenance": "synthetic",
+      "role": "reviewer"
+    },
+    {
+      "seq": 2,
+      "actor_id": "demo-reviewer-D",
+      "at": "2026-12-05T14:18:42Z",
+      "object_id": "T-GLAZE-2",
+      "operation": "trace_append",
+      "provenance": "synthetic",
+      "role": "reviewer"
+    },
+    {
+      "seq": 3,
+      "actor_id": "demo-reviewer-D",
+      "at": "2026-12-05T14:18:42Z",
+      "object_id": "T-RIM-1",
+      "operation": "trace_append",
+      "provenance": "synthetic",
+      "role": "reviewer"
+    },
+    {
+      "seq": 4,
+      "actor_id": "demo-reviewer-D",
+      "at": "2026-12-05T14:18:42Z",
+      "object_id": "T-CLEAR-1",
+      "operation": "trace_append",
+      "provenance": "synthetic",
+      "role": "reviewer"
+    },
+    {
+      "seq": 5,
+      "actor_id": "demo-nightly-curator",
+      "at": "2026-12-05T14:18:42Z",
+      "base_version": 0,
+      "conflicts": [],
+      "object_id": "PROP-CER-102-V1",
+      "operation": "propose",
+      "role": "curator"
+    },
+    {
+      "seq": 6,
+      "actor_id": "demo-support-lead",
+      "approval_reason": "Synthetic lead approval of the generic baseline; no policy change.",
+      "at": "2026-12-05T14:18:42Z",
+      "object_id": "CER-102-visual-reference",
+      "operation": "publish",
+      "proposal_id": "PROP-CER-102-V1",
+      "role": "support_lead",
+      "runtime_policy_changed": false,
+      "version": 1
+    },
+    {
+      "seq": 7,
+      "actor_id": "demo-triage",
+      "at": "2026-12-05T14:18:42Z",
+      "object_id": "FLAG-CER-102-GLAZE",
+      "operation": "flag",
+      "role": "triage",
+      "trace_ids": [
+        "T-GLAZE-1",
+        "T-GLAZE-2",
+        "T-RIM-1"
+      ]
+    },
+    {
+      "seq": 8,
+      "actor_id": "demo-nightly-curator",
+      "at": "2026-12-05T14:18:42Z",
+      "base_version": 1,
+      "conflicts": [],
+      "object_id": "PROP-CER-102-V2",
+      "operation": "propose",
+      "role": "curator"
+    },
+    {
+      "seq": 9,
+      "actor_id": "demo-support-lead",
+      "approval_reason": "Synthetic support lead verifies the authored product reference, both development precedents and the real-chip control. Publish a factual SKU note only.",
+      "at": "2026-12-05T14:18:42Z",
+      "object_id": "CER-102-visual-reference",
+      "operation": "publish",
+      "proposal_id": "PROP-CER-102-V2",
+      "role": "support_lead",
+      "runtime_policy_changed": false,
+      "version": 2
+    },
+    {
+      "seq": 10,
+      "actor_id": "demo-support-lead",
+      "at": "2026-12-05T14:29:24Z",
+      "object_id": "CER-102-visual-reference",
+      "operation": "rollback",
+      "reason": "Synthetic rollback rehearsal: restore generic evidence and rerun the rim-chip control.",
+      "restored_from_version": 1,
+      "role": "support_lead",
+      "version": 3
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Local execution state and authentication. Never commit credentials or databases.
+runtime/
+.claimmate-runtime/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+access.json
+fleet-key
+slack-bot-token
+.env
+.venv/
+__pycache__/
+*.py[cod]
+evaluation/latest/
+evidence/latest/

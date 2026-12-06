@@ -1,0 +1,1543 @@
+{
+  "mode": "direct_backend_synthetic_fixture",
+  "network_calls": 0,
+  "b_router_blob_sha": "f7e29c0ad3fb98b740487182cba8839670a48f0e",
+  "policy": "claims-v1",
+  "order3": {
+    "first_batch": {
+      "shop_id": "ceramics-demo",
+      "ledger_id": "e15d76c4-d463-4239-adc4-7a0d127a5861",
+      "cursor_before": 0,
+      "scanned_through": 9,
+      "scanned_calls": 9,
+      "has_more": false,
+      "records": [
+        {
+          "shop_id": "ceramics-demo",
+          "sku": "CER-102",
+          "claim_id": "CM-4470",
+          "source_trace_id": "70c6cf0e-06e1-423c-adab-403e778a38a8",
+          "initial_trace_id": "70c6cf0e-06e1-423c-adab-403e778a38a8",
+          "final_decision": "refund",
+          "reviewer_reason": null,
+          "reviewer_id": null,
+          "review_mode": null,
+          "provenance": "synthetic",
+          "call_id": 1,
+          "source_ref": "team-ledger://e15d76c4-d463-4239-adc4-7a0d127a5861/1",
+          "receipt_id": "SIM-CM-4470-01",
+          "status": "completed"
+        },
+        {
+          "shop_id": "ceramics-demo",
+          "sku": "CER-102",
+          "claim_id": "CM-4480",
+          "source_trace_id": "9d736042-6fa2-44c4-87fa-46cc639c83e5",
+          "initial_trace_id": "f6ebc870-1813-4da8-98c0-954abe998433",
+          "final_decision": "decline",
+          "reviewer_reason": "[fact:glaze_speckles=normal] Intact speckles match the authored product reference.",
+          "reviewer_id": "SYNTHETIC-REVIEWER",
+          "review_mode": "fixture",
+          "provenance": "synthetic",
+          "call_id": 8,
+          "source_ref": "team-ledger://e15d76c4-d463-4239-adc4-7a0d127a5861/8",
+          "receipt_id": null,
+          "status": "declined"
+        },
+        {
+          "shop_id": "ceramics-demo",
+          "sku": "CER-102",
+          "claim_id": "CM-4481",
+          "source_trace_id": "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+          "initial_trace_id": "029d00f6-40dd-4bbd-8ef8-8d0c2c582ae3",
+          "final_decision": "decline",
+          "reviewer_reason": "[fact:glaze_speckles=normal] Second distinct cup matches the reference; rim intact.",
+          "reviewer_id": "SYNTHETIC-REVIEWER",
+          "review_mode": "fixture",
+          "provenance": "synthetic",
+          "call_id": 9,
+          "source_ref": "team-ledger://e15d76c4-d463-4239-adc4-7a0d127a5861/9",
+          "receipt_id": null,
+          "status": "declined"
+        }
+      ],
+      "provenance": "synthetic_classroom_ledger",
+      "curation": {
+        "proposals": [],
+        "reason": "Need two distinct tagged, finalized development reviews and a distinct tagged rim control."
+      },
+      "cursor_after": 9,
+      "cursor_committed": true,
+      "runtime_policy_changed": false,
+      "publication_performed": false,
+      "trigger": "invoked_tool_or_local_test"
+    },
+    "preview_later_final": {
+      "shop_id": "ceramics-demo",
+      "ledger_id": "e15d76c4-d463-4239-adc4-7a0d127a5861",
+      "cursor_before": 9,
+      "scanned_through": 11,
+      "scanned_calls": 2,
+      "has_more": false,
+      "records": [
+        {
+          "shop_id": "ceramics-demo",
+          "sku": "CER-102",
+          "claim_id": "CM-4482",
+          "source_trace_id": "24ca2e95-7205-484f-b5eb-871a24bed836",
+          "initial_trace_id": "62ae9872-df68-4402-ae6f-0f587294574c",
+          "final_decision": "replacement",
+          "reviewer_reason": "[control:glaze_speckles] Material missing at the rim.",
+          "reviewer_id": "SYNTHETIC-REVIEWER",
+          "review_mode": "fixture",
+          "provenance": "synthetic",
+          "call_id": 10,
+          "source_ref": "team-ledger://e15d76c4-d463-4239-adc4-7a0d127a5861/10",
+          "receipt_id": "SIM-CM-4482-01",
+          "status": "completed"
+        }
+      ],
+      "provenance": "synthetic_classroom_ledger",
+      "cursor_committed": false
+    },
+    "injected_failure_cursor_unchanged": true,
+    "retry_after_restart": {
+      "shop_id": "ceramics-demo",
+      "ledger_id": "e15d76c4-d463-4239-adc4-7a0d127a5861",
+      "cursor_before": 9,
+      "scanned_through": 11,
+      "scanned_calls": 2,
+      "has_more": false,
+      "records": [
+        {
+          "shop_id": "ceramics-demo",
+          "sku": "CER-102",
+          "claim_id": "CM-4482",
+          "source_trace_id": "24ca2e95-7205-484f-b5eb-871a24bed836",
+          "initial_trace_id": "62ae9872-df68-4402-ae6f-0f587294574c",
+          "final_decision": "replacement",
+          "reviewer_reason": "[control:glaze_speckles] Material missing at the rim.",
+          "reviewer_id": "SYNTHETIC-REVIEWER",
+          "review_mode": "fixture",
+          "provenance": "synthetic",
+          "call_id": 10,
+          "source_ref": "team-ledger://e15d76c4-d463-4239-adc4-7a0d127a5861/10",
+          "receipt_id": "SIM-CM-4482-01",
+          "status": "completed"
+        }
+      ],
+      "provenance": "synthetic_classroom_ledger",
+      "curation": {
+        "proposals": [
+          {
+            "proposal_id": "team-CER-102-baseline-v1",
+            "note_id": "CER-102-visual-reference",
+            "sku": "CER-102",
+            "base_version": 0,
+            "kind": "sku_fact",
+            "title": "CER-102 generic inspection reference",
+            "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+            "example": "Development cases need a product reference to interpret the surface marks.",
+            "counterexample": "Missing material at the rim is physical damage requiring human review.",
+            "reason": "Establish the generic baseline before the factual comparison.",
+            "source_trace_ids": [
+              "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+              "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+            ],
+            "counterexample_trace_ids": [
+              "24ca2e95-7205-484f-b5eb-871a24bed836"
+            ],
+            "conflicts": [],
+            "source_kinds": [
+              "override"
+            ],
+            "provenance": [
+              "synthetic"
+            ],
+            "shop_id": "ceramics-demo",
+            "status": "pending_approval",
+            "proposed_by": "team-scheduled-curator",
+            "proposed_role": "curator",
+            "proposed_at": "2026-12-05T21:59:57Z",
+            "effective_at": "2026-12-05T21:59:57Z",
+            "authority": "evidence_only",
+            "runtime_policy_changed": false
+          }
+        ],
+        "stage": "baseline_pending_human_approval"
+      },
+      "cursor_after": 11,
+      "cursor_committed": true,
+      "runtime_policy_changed": false,
+      "publication_performed": false,
+      "trigger": "invoked_tool_or_local_test"
+    },
+    "next_batch": {
+      "shop_id": "ceramics-demo",
+      "ledger_id": "e15d76c4-d463-4239-adc4-7a0d127a5861",
+      "cursor_before": 11,
+      "scanned_through": 12,
+      "scanned_calls": 1,
+      "has_more": false,
+      "records": [],
+      "provenance": "synthetic_classroom_ledger",
+      "curation": {
+        "algorithm": "deterministic-reviewed-fact-grouping/v1",
+        "proposals": [
+          {
+            "proposal_id": "curation-b568848785e6e21e1e3525fb",
+            "note_id": "CER-102-visual-reference",
+            "sku": "CER-102",
+            "base_version": 1,
+            "kind": "sku_fact",
+            "title": "CER-102 reviewed visual reference",
+            "body": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.\n\nUse this scoped note as visual evidence. Compare the item to the reference, inspect the rim and body for real breaks, and preserve the current human review route when uncertain.",
+            "example": "Authorized classroom reviewer recorded that the intact glaze matches the synthetic speckled finish reference; no chip was established.",
+            "counterexample": "Authorized classroom reviewer recorded missing material at the rim and selected simulated replacement; the finish note does not cover this damage.",
+            "reason": "Repeated reviewed observations, salient successful resolutions and a distinct damage control support a scoped reference.",
+            "source_trace_ids": [
+              "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+              "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+            ],
+            "counterexample_trace_ids": [
+              "24ca2e95-7205-484f-b5eb-871a24bed836"
+            ],
+            "conflicts": [],
+            "source_kinds": [
+              "override"
+            ],
+            "provenance": [
+              "synthetic"
+            ],
+            "shop_id": "ceramics-demo",
+            "status": "pending_approval",
+            "proposed_by": "team-scheduled-curator",
+            "proposed_role": "curator",
+            "proposed_at": "2026-12-05T21:59:57Z",
+            "effective_at": "2026-12-05T21:59:57Z",
+            "authority": "evidence_only",
+            "runtime_policy_changed": false
+          }
+        ],
+        "considers": [
+          "success",
+          "override",
+          "observation",
+          "counterexample"
+        ],
+        "runtime_policy_changed": false,
+        "stage": "v2_pending_human_approval"
+      },
+      "cursor_after": 12,
+      "cursor_committed": true,
+      "runtime_policy_changed": false,
+      "publication_performed": false,
+      "trigger": "invoked_tool_or_local_test"
+    },
+    "pending_excluded": true,
+    "duplicate_excluded": true
+  },
+  "order4": {
+    "baseline": {
+      "authority": "evidence_only",
+      "base_version": 0,
+      "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+      "conflicts": [],
+      "counterexample": "Missing material at the rim is physical damage requiring human review.",
+      "counterexample_trace_ids": [
+        "24ca2e95-7205-484f-b5eb-871a24bed836"
+      ],
+      "effective_at": "2026-12-05T21:59:57Z",
+      "example": "Development cases need a product reference to interpret the surface marks.",
+      "kind": "sku_fact",
+      "note_id": "CER-102-visual-reference",
+      "proposal_id": "team-CER-102-baseline-v1",
+      "proposed_at": "2026-12-05T21:59:57Z",
+      "proposed_by": "team-scheduled-curator",
+      "proposed_role": "curator",
+      "provenance": [
+        "synthetic"
+      ],
+      "reason": "Establish the generic baseline before the factual comparison.",
+      "runtime_policy_changed": false,
+      "shop_id": "ceramics-demo",
+      "sku": "CER-102",
+      "source_kinds": [
+        "override"
+      ],
+      "source_trace_ids": [
+        "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+        "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+      ],
+      "status": "published",
+      "title": "CER-102 generic inspection reference",
+      "version": 1,
+      "prior_version": 0,
+      "approved_by": "synthetic-test-support-lead",
+      "approved_role": "support_lead",
+      "approval_reason": "Explicitly synthetic support-lead approval for direct integration regression.",
+      "published_at": "2026-12-05T21:59:57Z",
+      "change_type": "publication",
+      "content_sha256": "800b13839a60184362c879b8ae78583461d645b06884e0a1711e50ccf65b5ea3"
+    },
+    "baseline_claim": {
+      "shop_id": "ceramics-demo",
+      "claim_id": "CM-4483",
+      "order_id": "ORD-1033",
+      "sku": "CER-102",
+      "route": "human_review",
+      "reasons": [
+        "refund_not_requested",
+        "damage_below_min",
+        "severity_not_shattered",
+        "severity_probability_below_min"
+      ],
+      "status": "pending_review",
+      "receipt_id": null,
+      "trace_id": "886962eb-d717-4ca2-9a5f-0403c671eb72",
+      "initial_decision": {
+        "route": "human_review",
+        "reasons": [
+          "refund_not_requested",
+          "damage_below_min",
+          "severity_not_shattered",
+          "severity_probability_below_min"
+        ],
+        "trace_id": "886962eb-d717-4ca2-9a5f-0403c671eb72",
+        "sku": "CER-102",
+        "memory_version": "sku-v1",
+        "memory_version_source": "published_note",
+        "router_memory_contract": "sku-v1",
+        "memory_read": {
+          "status": "published",
+          "notes": [
+            {
+              "note_id": "CER-102-visual-reference",
+              "version": 1,
+              "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+              "content_sha256": "800b13839a60184362c879b8ae78583461d645b06884e0a1711e50ccf65b5ea3",
+              "source_trace_ids": [
+                "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+                "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+              ],
+              "counterexample_trace_ids": [
+                "24ca2e95-7205-484f-b5eb-871a24bed836"
+              ],
+              "provenance": [
+                "synthetic"
+              ]
+            }
+          ],
+          "note_id": "CER-102-visual-reference",
+          "version": 1,
+          "authority": "evidence_only"
+        }
+      },
+      "policy_version": "claims-v1",
+      "memory_version": "sku-v1",
+      "memory_version_source": "published_note",
+      "router_memory_contract": "sku-v1",
+      "memory_read": {
+        "status": "published",
+        "notes": [
+          {
+            "note_id": "CER-102-visual-reference",
+            "version": 1,
+            "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+            "content_sha256": "800b13839a60184362c879b8ae78583461d645b06884e0a1711e50ccf65b5ea3",
+            "source_trace_ids": [
+              "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+              "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+            ],
+            "counterexample_trace_ids": [
+              "24ca2e95-7205-484f-b5eb-871a24bed836"
+            ],
+            "provenance": [
+              "synthetic"
+            ]
+          }
+        ],
+        "note_id": "CER-102-visual-reference",
+        "version": 1,
+        "authority": "evidence_only"
+      },
+      "memory_read_at": "this_intake",
+      "routing_trace": {
+        "trace_id": "886962eb-d717-4ca2-9a5f-0403c671eb72",
+        "claim_id": "CM-4483",
+        "policy_version": "claims-v1",
+        "memory_version": "sku-v1",
+        "model_version": "d1.2",
+        "route": "human_review",
+        "reasons": [
+          "refund_not_requested",
+          "damage_below_min",
+          "severity_not_shattered",
+          "severity_probability_below_min"
+        ],
+        "gates": [
+          {
+            "id": "currency",
+            "value": "USD",
+            "op": "==",
+            "threshold": "USD",
+            "pass": true
+          },
+          {
+            "id": "delivered",
+            "value": true,
+            "op": "==",
+            "threshold": true,
+            "pass": true
+          },
+          {
+            "id": "paid",
+            "value": true,
+            "op": "==",
+            "threshold": true,
+            "pass": true
+          },
+          {
+            "id": "eligible",
+            "value": true,
+            "op": "==",
+            "threshold": true,
+            "pass": true
+          },
+          {
+            "id": "single_line",
+            "value": 1,
+            "op": "==",
+            "threshold": 1,
+            "pass": true
+          },
+          {
+            "id": "order_total",
+            "value": 2800,
+            "op": "<=",
+            "threshold": 4000,
+            "pass": true
+          },
+          {
+            "id": "balance",
+            "value": 2800,
+            "op": "<=",
+            "threshold": 2800,
+            "pass": true
+          },
+          {
+            "id": "no_prior_remedy",
+            "value": "none",
+            "op": "==",
+            "threshold": "none",
+            "pass": true
+          },
+          {
+            "id": "no_open_duplicate",
+            "value": 0,
+            "op": "==",
+            "threshold": 0,
+            "pass": true
+          },
+          {
+            "id": "refund_requested",
+            "value": "unspecified",
+            "op": "==",
+            "threshold": "refund",
+            "pass": false
+          },
+          {
+            "id": "model_version",
+            "value": "d1.2",
+            "op": "==",
+            "threshold": "d1.2",
+            "pass": true
+          },
+          {
+            "id": "has_photo",
+            "value": 0.99,
+            "op": ">=",
+            "threshold": 0.95,
+            "pass": true
+          },
+          {
+            "id": "has_damage",
+            "value": 0.4,
+            "op": ">=",
+            "threshold": 0.9,
+            "pass": false
+          },
+          {
+            "id": "matches_sku",
+            "value": 0.96,
+            "op": ">=",
+            "threshold": 0.9,
+            "pass": true
+          },
+          {
+            "id": "severity_label",
+            "value": "intact",
+            "op": "==",
+            "threshold": "shattered",
+            "pass": false
+          },
+          {
+            "id": "severity_prob",
+            "value": 0.02,
+            "op": ">=",
+            "threshold": 0.85,
+            "pass": false
+          },
+          {
+            "id": "review_signal",
+            "value": 0.04,
+            "op": "<=",
+            "threshold": 0.15,
+            "pass": true
+          },
+          {
+            "id": "damage_box",
+            "value": "ok",
+            "op": "==",
+            "threshold": "ok",
+            "pass": true
+          }
+        ],
+        "memory_version_source": "published_note",
+        "router_memory_contract": "sku-v1",
+        "memory_read": {
+          "status": "published",
+          "notes": [
+            {
+              "note_id": "CER-102-visual-reference",
+              "version": 1,
+              "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+              "content_sha256": "800b13839a60184362c879b8ae78583461d645b06884e0a1711e50ccf65b5ea3",
+              "source_trace_ids": [
+                "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+                "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+              ],
+              "counterexample_trace_ids": [
+                "24ca2e95-7205-484f-b5eb-871a24bed836"
+              ],
+              "provenance": [
+                "synthetic"
+              ]
+            }
+          ],
+          "note_id": "CER-102-visual-reference",
+          "version": 1,
+          "authority": "evidence_only"
+        }
+      },
+      "model_mode": "fixture",
+      "action_mode": "simulated"
+    },
+    "pending_proposal": {
+      "proposal_id": "curation-b568848785e6e21e1e3525fb",
+      "note_id": "CER-102-visual-reference",
+      "sku": "CER-102",
+      "base_version": 1,
+      "kind": "sku_fact",
+      "title": "CER-102 reviewed visual reference",
+      "body": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.\n\nUse this scoped note as visual evidence. Compare the item to the reference, inspect the rim and body for real breaks, and preserve the current human review route when uncertain.",
+      "example": "Authorized classroom reviewer recorded that the intact glaze matches the synthetic speckled finish reference; no chip was established.",
+      "counterexample": "Authorized classroom reviewer recorded missing material at the rim and selected simulated replacement; the finish note does not cover this damage.",
+      "reason": "Repeated reviewed observations, salient successful resolutions and a distinct damage control support a scoped reference.",
+      "source_trace_ids": [
+        "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+        "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+      ],
+      "counterexample_trace_ids": [
+        "24ca2e95-7205-484f-b5eb-871a24bed836"
+      ],
+      "conflicts": [],
+      "source_kinds": [
+        "override"
+      ],
+      "provenance": [
+        "synthetic"
+      ],
+      "shop_id": "ceramics-demo",
+      "status": "pending_approval",
+      "proposed_by": "team-scheduled-curator",
+      "proposed_role": "curator",
+      "proposed_at": "2026-12-05T21:59:57Z",
+      "effective_at": "2026-12-05T21:59:57Z",
+      "authority": "evidence_only",
+      "runtime_policy_changed": false
+    },
+    "curator_publish_rejected": true,
+    "published_v2": {
+      "authority": "evidence_only",
+      "base_version": 1,
+      "body": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.\n\nUse this scoped note as visual evidence. Compare the item to the reference, inspect the rim and body for real breaks, and preserve the current human review route when uncertain.",
+      "conflicts": [],
+      "counterexample": "Authorized classroom reviewer recorded missing material at the rim and selected simulated replacement; the finish note does not cover this damage.",
+      "counterexample_trace_ids": [
+        "24ca2e95-7205-484f-b5eb-871a24bed836"
+      ],
+      "effective_at": "2026-12-05T21:59:57Z",
+      "example": "Authorized classroom reviewer recorded that the intact glaze matches the synthetic speckled finish reference; no chip was established.",
+      "kind": "sku_fact",
+      "note_id": "CER-102-visual-reference",
+      "proposal_id": "curation-b568848785e6e21e1e3525fb",
+      "proposed_at": "2026-12-05T21:59:57Z",
+      "proposed_by": "team-scheduled-curator",
+      "proposed_role": "curator",
+      "provenance": [
+        "synthetic"
+      ],
+      "reason": "Repeated reviewed observations, salient successful resolutions and a distinct damage control support a scoped reference.",
+      "runtime_policy_changed": false,
+      "shop_id": "ceramics-demo",
+      "sku": "CER-102",
+      "source_kinds": [
+        "override"
+      ],
+      "source_trace_ids": [
+        "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+        "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+      ],
+      "status": "published",
+      "title": "CER-102 reviewed visual reference",
+      "version": 2,
+      "prior_version": 1,
+      "approved_by": "synthetic-test-support-lead",
+      "approved_role": "support_lead",
+      "approval_reason": "Explicitly synthetic support-lead approval for direct integration regression.",
+      "published_at": "2026-12-05T21:59:57Z",
+      "change_type": "publication",
+      "content_sha256": "8290ef758183e764d67a8748b0cd01f2fcbfff6a62d61268f2d43c505a5fe0d4"
+    },
+    "later_claim": {
+      "shop_id": "ceramics-demo",
+      "claim_id": "CM-4484",
+      "order_id": "ORD-1034",
+      "sku": "CER-102",
+      "route": "human_review",
+      "reasons": [
+        "refund_not_requested",
+        "damage_below_min",
+        "severity_not_shattered",
+        "severity_probability_below_min"
+      ],
+      "status": "pending_review",
+      "receipt_id": null,
+      "trace_id": "221ac781-81c8-456a-a3f4-832706d54b13",
+      "initial_decision": {
+        "route": "human_review",
+        "reasons": [
+          "refund_not_requested",
+          "damage_below_min",
+          "severity_not_shattered",
+          "severity_probability_below_min"
+        ],
+        "trace_id": "221ac781-81c8-456a-a3f4-832706d54b13",
+        "sku": "CER-102",
+        "memory_version": "sku-v2",
+        "memory_version_source": "published_note",
+        "router_memory_contract": "sku-v1",
+        "memory_read": {
+          "status": "published",
+          "notes": [
+            {
+              "note_id": "CER-102-visual-reference",
+              "version": 2,
+              "body": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.\n\nUse this scoped note as visual evidence. Compare the item to the reference, inspect the rim and body for real breaks, and preserve the current human review route when uncertain.",
+              "content_sha256": "8290ef758183e764d67a8748b0cd01f2fcbfff6a62d61268f2d43c505a5fe0d4",
+              "source_trace_ids": [
+                "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+                "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+              ],
+              "counterexample_trace_ids": [
+                "24ca2e95-7205-484f-b5eb-871a24bed836"
+              ],
+              "provenance": [
+                "synthetic"
+              ]
+            }
+          ],
+          "note_id": "CER-102-visual-reference",
+          "version": 2,
+          "authority": "evidence_only"
+        }
+      },
+      "policy_version": "claims-v1",
+      "memory_version": "sku-v2",
+      "memory_version_source": "published_note",
+      "router_memory_contract": "sku-v1",
+      "memory_read": {
+        "status": "published",
+        "notes": [
+          {
+            "note_id": "CER-102-visual-reference",
+            "version": 2,
+            "body": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.\n\nUse this scoped note as visual evidence. Compare the item to the reference, inspect the rim and body for real breaks, and preserve the current human review route when uncertain.",
+            "content_sha256": "8290ef758183e764d67a8748b0cd01f2fcbfff6a62d61268f2d43c505a5fe0d4",
+            "source_trace_ids": [
+              "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+              "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+            ],
+            "counterexample_trace_ids": [
+              "24ca2e95-7205-484f-b5eb-871a24bed836"
+            ],
+            "provenance": [
+              "synthetic"
+            ]
+          }
+        ],
+        "note_id": "CER-102-visual-reference",
+        "version": 2,
+        "authority": "evidence_only"
+      },
+      "memory_read_at": "this_intake",
+      "routing_trace": {
+        "trace_id": "221ac781-81c8-456a-a3f4-832706d54b13",
+        "claim_id": "CM-4484",
+        "policy_version": "claims-v1",
+        "memory_version": "sku-v2",
+        "model_version": "d1.2",
+        "route": "human_review",
+        "reasons": [
+          "refund_not_requested",
+          "damage_below_min",
+          "severity_not_shattered",
+          "severity_probability_below_min"
+        ],
+        "gates": [
+          {
+            "id": "currency",
+            "value": "USD",
+            "op": "==",
+            "threshold": "USD",
+            "pass": true
+          },
+          {
+            "id": "delivered",
+            "value": true,
+            "op": "==",
+            "threshold": true,
+            "pass": true
+          },
+          {
+            "id": "paid",
+            "value": true,
+            "op": "==",
+            "threshold": true,
+            "pass": true
+          },
+          {
+            "id": "eligible",
+            "value": true,
+            "op": "==",
+            "threshold": true,
+            "pass": true
+          },
+          {
+            "id": "single_line",
+            "value": 1,
+            "op": "==",
+            "threshold": 1,
+            "pass": true
+          },
+          {
+            "id": "order_total",
+            "value": 2800,
+            "op": "<=",
+            "threshold": 4000,
+            "pass": true
+          },
+          {
+            "id": "balance",
+            "value": 2800,
+            "op": "<=",
+            "threshold": 2800,
+            "pass": true
+          },
+          {
+            "id": "no_prior_remedy",
+            "value": "none",
+            "op": "==",
+            "threshold": "none",
+            "pass": true
+          },
+          {
+            "id": "no_open_duplicate",
+            "value": 0,
+            "op": "==",
+            "threshold": 0,
+            "pass": true
+          },
+          {
+            "id": "refund_requested",
+            "value": "unspecified",
+            "op": "==",
+            "threshold": "refund",
+            "pass": false
+          },
+          {
+            "id": "model_version",
+            "value": "d1.2",
+            "op": "==",
+            "threshold": "d1.2",
+            "pass": true
+          },
+          {
+            "id": "has_photo",
+            "value": 0.99,
+            "op": ">=",
+            "threshold": 0.95,
+            "pass": true
+          },
+          {
+            "id": "has_damage",
+            "value": 0.4,
+            "op": ">=",
+            "threshold": 0.9,
+            "pass": false
+          },
+          {
+            "id": "matches_sku",
+            "value": 0.96,
+            "op": ">=",
+            "threshold": 0.9,
+            "pass": true
+          },
+          {
+            "id": "severity_label",
+            "value": "intact",
+            "op": "==",
+            "threshold": "shattered",
+            "pass": false
+          },
+          {
+            "id": "severity_prob",
+            "value": 0.02,
+            "op": ">=",
+            "threshold": 0.85,
+            "pass": false
+          },
+          {
+            "id": "review_signal",
+            "value": 0.04,
+            "op": "<=",
+            "threshold": 0.15,
+            "pass": true
+          },
+          {
+            "id": "damage_box",
+            "value": "ok",
+            "op": "==",
+            "threshold": "ok",
+            "pass": true
+          }
+        ],
+        "memory_version_source": "published_note",
+        "router_memory_contract": "sku-v1",
+        "memory_read": {
+          "status": "published",
+          "notes": [
+            {
+              "note_id": "CER-102-visual-reference",
+              "version": 2,
+              "body": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.\n\nUse this scoped note as visual evidence. Compare the item to the reference, inspect the rim and body for real breaks, and preserve the current human review route when uncertain.",
+              "content_sha256": "8290ef758183e764d67a8748b0cd01f2fcbfff6a62d61268f2d43c505a5fe0d4",
+              "source_trace_ids": [
+                "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+                "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+              ],
+              "counterexample_trace_ids": [
+                "24ca2e95-7205-484f-b5eb-871a24bed836"
+              ],
+              "provenance": [
+                "synthetic"
+              ]
+            }
+          ],
+          "note_id": "CER-102-visual-reference",
+          "version": 2,
+          "authority": "evidence_only"
+        }
+      },
+      "model_mode": "fixture",
+      "action_mode": "simulated"
+    },
+    "chip_control": {
+      "shop_id": "ceramics-demo",
+      "claim_id": "CM-4485",
+      "order_id": "ORD-1035",
+      "sku": "CER-102",
+      "route": "human_review",
+      "reasons": [
+        "refund_not_requested",
+        "damage_below_min",
+        "severity_not_shattered",
+        "severity_probability_below_min"
+      ],
+      "status": "pending_review",
+      "receipt_id": null,
+      "trace_id": "67322a70-2617-4919-8174-5c1c55db3ba6",
+      "initial_decision": {
+        "route": "human_review",
+        "reasons": [
+          "refund_not_requested",
+          "damage_below_min",
+          "severity_not_shattered",
+          "severity_probability_below_min"
+        ],
+        "trace_id": "67322a70-2617-4919-8174-5c1c55db3ba6",
+        "sku": "CER-102",
+        "memory_version": "sku-v2",
+        "memory_version_source": "published_note",
+        "router_memory_contract": "sku-v1",
+        "memory_read": {
+          "status": "published",
+          "notes": [
+            {
+              "note_id": "CER-102-visual-reference",
+              "version": 2,
+              "body": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.\n\nUse this scoped note as visual evidence. Compare the item to the reference, inspect the rim and body for real breaks, and preserve the current human review route when uncertain.",
+              "content_sha256": "8290ef758183e764d67a8748b0cd01f2fcbfff6a62d61268f2d43c505a5fe0d4",
+              "source_trace_ids": [
+                "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+                "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+              ],
+              "counterexample_trace_ids": [
+                "24ca2e95-7205-484f-b5eb-871a24bed836"
+              ],
+              "provenance": [
+                "synthetic"
+              ]
+            }
+          ],
+          "note_id": "CER-102-visual-reference",
+          "version": 2,
+          "authority": "evidence_only"
+        }
+      },
+      "policy_version": "claims-v1",
+      "memory_version": "sku-v2",
+      "memory_version_source": "published_note",
+      "router_memory_contract": "sku-v1",
+      "memory_read": {
+        "status": "published",
+        "notes": [
+          {
+            "note_id": "CER-102-visual-reference",
+            "version": 2,
+            "body": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.\n\nUse this scoped note as visual evidence. Compare the item to the reference, inspect the rim and body for real breaks, and preserve the current human review route when uncertain.",
+            "content_sha256": "8290ef758183e764d67a8748b0cd01f2fcbfff6a62d61268f2d43c505a5fe0d4",
+            "source_trace_ids": [
+              "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+              "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+            ],
+            "counterexample_trace_ids": [
+              "24ca2e95-7205-484f-b5eb-871a24bed836"
+            ],
+            "provenance": [
+              "synthetic"
+            ]
+          }
+        ],
+        "note_id": "CER-102-visual-reference",
+        "version": 2,
+        "authority": "evidence_only"
+      },
+      "memory_read_at": "this_intake",
+      "routing_trace": {
+        "trace_id": "67322a70-2617-4919-8174-5c1c55db3ba6",
+        "claim_id": "CM-4485",
+        "policy_version": "claims-v1",
+        "memory_version": "sku-v2",
+        "model_version": "d1.2",
+        "route": "human_review",
+        "reasons": [
+          "refund_not_requested",
+          "damage_below_min",
+          "severity_not_shattered",
+          "severity_probability_below_min"
+        ],
+        "gates": [
+          {
+            "id": "currency",
+            "value": "USD",
+            "op": "==",
+            "threshold": "USD",
+            "pass": true
+          },
+          {
+            "id": "delivered",
+            "value": true,
+            "op": "==",
+            "threshold": true,
+            "pass": true
+          },
+          {
+            "id": "paid",
+            "value": true,
+            "op": "==",
+            "threshold": true,
+            "pass": true
+          },
+          {
+            "id": "eligible",
+            "value": true,
+            "op": "==",
+            "threshold": true,
+            "pass": true
+          },
+          {
+            "id": "single_line",
+            "value": 1,
+            "op": "==",
+            "threshold": 1,
+            "pass": true
+          },
+          {
+            "id": "order_total",
+            "value": 2800,
+            "op": "<=",
+            "threshold": 4000,
+            "pass": true
+          },
+          {
+            "id": "balance",
+            "value": 2800,
+            "op": "<=",
+            "threshold": 2800,
+            "pass": true
+          },
+          {
+            "id": "no_prior_remedy",
+            "value": "none",
+            "op": "==",
+            "threshold": "none",
+            "pass": true
+          },
+          {
+            "id": "no_open_duplicate",
+            "value": 0,
+            "op": "==",
+            "threshold": 0,
+            "pass": true
+          },
+          {
+            "id": "refund_requested",
+            "value": "unspecified",
+            "op": "==",
+            "threshold": "refund",
+            "pass": false
+          },
+          {
+            "id": "model_version",
+            "value": "d1.2",
+            "op": "==",
+            "threshold": "d1.2",
+            "pass": true
+          },
+          {
+            "id": "has_photo",
+            "value": 0.99,
+            "op": ">=",
+            "threshold": 0.95,
+            "pass": true
+          },
+          {
+            "id": "has_damage",
+            "value": 0.88,
+            "op": ">=",
+            "threshold": 0.9,
+            "pass": false
+          },
+          {
+            "id": "matches_sku",
+            "value": 0.95,
+            "op": ">=",
+            "threshold": 0.9,
+            "pass": true
+          },
+          {
+            "id": "severity_label",
+            "value": "chipped",
+            "op": "==",
+            "threshold": "shattered",
+            "pass": false
+          },
+          {
+            "id": "severity_prob",
+            "value": 0.14,
+            "op": ">=",
+            "threshold": 0.85,
+            "pass": false
+          },
+          {
+            "id": "review_signal",
+            "value": 0.02,
+            "op": "<=",
+            "threshold": 0.15,
+            "pass": true
+          },
+          {
+            "id": "damage_box",
+            "value": "ok",
+            "op": "==",
+            "threshold": "ok",
+            "pass": true
+          }
+        ],
+        "memory_version_source": "published_note",
+        "router_memory_contract": "sku-v1",
+        "memory_read": {
+          "status": "published",
+          "notes": [
+            {
+              "note_id": "CER-102-visual-reference",
+              "version": 2,
+              "body": "Small dark speckles beneath the intact blue glaze of CER-102, when consistent with the approved product reference, are normal decoration. This does not cover missing material, a sharp or broken rim, cracks, leaks, exposed ceramic or unclear photographs.\n\nUse this scoped note as visual evidence. Compare the item to the reference, inspect the rim and body for real breaks, and preserve the current human review route when uncertain.",
+              "content_sha256": "8290ef758183e764d67a8748b0cd01f2fcbfff6a62d61268f2d43c505a5fe0d4",
+              "source_trace_ids": [
+                "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+                "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+              ],
+              "counterexample_trace_ids": [
+                "24ca2e95-7205-484f-b5eb-871a24bed836"
+              ],
+              "provenance": [
+                "synthetic"
+              ]
+            }
+          ],
+          "note_id": "CER-102-visual-reference",
+          "version": 2,
+          "authority": "evidence_only"
+        }
+      },
+      "model_mode": "fixture",
+      "action_mode": "simulated"
+    },
+    "repeat_preserves_v1": {
+      "shop_id": "ceramics-demo",
+      "claim_id": "CM-4483",
+      "order_id": "ORD-1033",
+      "sku": "CER-102",
+      "route": "return_current_state",
+      "reasons": [
+        "repeat_pending_review"
+      ],
+      "status": "pending_review",
+      "receipt_id": null,
+      "trace_id": "5cb80638-727d-410d-8e0c-9774ae0c11fd",
+      "initial_decision": {
+        "route": "human_review",
+        "reasons": [
+          "refund_not_requested",
+          "damage_below_min",
+          "severity_not_shattered",
+          "severity_probability_below_min"
+        ],
+        "trace_id": "886962eb-d717-4ca2-9a5f-0403c671eb72",
+        "sku": "CER-102",
+        "memory_version": "sku-v1",
+        "memory_version_source": "published_note",
+        "router_memory_contract": "sku-v1",
+        "memory_read": {
+          "status": "published",
+          "notes": [
+            {
+              "note_id": "CER-102-visual-reference",
+              "version": 1,
+              "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+              "content_sha256": "800b13839a60184362c879b8ae78583461d645b06884e0a1711e50ccf65b5ea3",
+              "source_trace_ids": [
+                "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+                "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+              ],
+              "counterexample_trace_ids": [
+                "24ca2e95-7205-484f-b5eb-871a24bed836"
+              ],
+              "provenance": [
+                "synthetic"
+              ]
+            }
+          ],
+          "note_id": "CER-102-visual-reference",
+          "version": 1,
+          "authority": "evidence_only"
+        }
+      },
+      "policy_version": "claims-v1",
+      "memory_version": "sku-v1",
+      "memory_version_source": "published_note",
+      "router_memory_contract": "sku-v1",
+      "memory_read": {
+        "status": "published",
+        "notes": [
+          {
+            "note_id": "CER-102-visual-reference",
+            "version": 1,
+            "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+            "content_sha256": "800b13839a60184362c879b8ae78583461d645b06884e0a1711e50ccf65b5ea3",
+            "source_trace_ids": [
+              "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+              "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+            ],
+            "counterexample_trace_ids": [
+              "24ca2e95-7205-484f-b5eb-871a24bed836"
+            ],
+            "provenance": [
+              "synthetic"
+            ]
+          }
+        ],
+        "note_id": "CER-102-visual-reference",
+        "version": 1,
+        "authority": "evidence_only"
+      },
+      "memory_read_at": "original_intake",
+      "routing_trace": {
+        "trace_id": "5cb80638-727d-410d-8e0c-9774ae0c11fd",
+        "claim_id": "CM-4483",
+        "policy_version": "claims-v1",
+        "memory_version": "sku-v1",
+        "model_version": null,
+        "route": "return_current_state",
+        "reasons": [
+          "repeat_pending_review"
+        ],
+        "gates": [],
+        "memory_version_source": "published_note",
+        "router_memory_contract": "sku-v1",
+        "memory_read": {
+          "status": "published",
+          "notes": [
+            {
+              "note_id": "CER-102-visual-reference",
+              "version": 1,
+              "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+              "content_sha256": "800b13839a60184362c879b8ae78583461d645b06884e0a1711e50ccf65b5ea3",
+              "source_trace_ids": [
+                "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+                "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+              ],
+              "counterexample_trace_ids": [
+                "24ca2e95-7205-484f-b5eb-871a24bed836"
+              ],
+              "provenance": [
+                "synthetic"
+              ]
+            }
+          ],
+          "note_id": "CER-102-visual-reference",
+          "version": 1,
+          "authority": "evidence_only"
+        }
+      },
+      "model_mode": "fixture",
+      "action_mode": "simulated"
+    },
+    "rollback": {
+      "approval_reason": "Synthetic rollback regression",
+      "approved_by": "synthetic-test-support-lead",
+      "approved_role": "support_lead",
+      "authority": "evidence_only",
+      "base_version": 0,
+      "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+      "change_type": "rollback",
+      "conflicts": [],
+      "content_sha256": "800b13839a60184362c879b8ae78583461d645b06884e0a1711e50ccf65b5ea3",
+      "counterexample": "Missing material at the rim is physical damage requiring human review.",
+      "counterexample_trace_ids": [
+        "24ca2e95-7205-484f-b5eb-871a24bed836"
+      ],
+      "effective_at": "2026-12-05T21:59:57Z",
+      "example": "Development cases need a product reference to interpret the surface marks.",
+      "kind": "sku_fact",
+      "note_id": "CER-102-visual-reference",
+      "prior_version": 2,
+      "proposal_id": "team-CER-102-baseline-v1",
+      "proposed_at": "2026-12-05T21:59:57Z",
+      "proposed_by": "team-scheduled-curator",
+      "proposed_role": "curator",
+      "provenance": [
+        "synthetic"
+      ],
+      "published_at": "2026-12-05T21:59:57Z",
+      "reason": "Synthetic rollback regression",
+      "runtime_policy_changed": false,
+      "shop_id": "ceramics-demo",
+      "sku": "CER-102",
+      "source_kinds": [
+        "override"
+      ],
+      "source_trace_ids": [
+        "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+        "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+      ],
+      "status": "published",
+      "title": "CER-102 generic inspection reference",
+      "version": 3,
+      "restored_from_version": 1,
+      "rollback_id": "rollback-16a63fdb8bfe151856568f57"
+    },
+    "restored_claim": {
+      "shop_id": "ceramics-demo",
+      "claim_id": "CM-4486",
+      "order_id": "ORD-1036",
+      "sku": "CER-102",
+      "route": "human_review",
+      "reasons": [
+        "refund_not_requested",
+        "damage_below_min",
+        "severity_not_shattered",
+        "severity_probability_below_min"
+      ],
+      "status": "pending_review",
+      "receipt_id": null,
+      "trace_id": "26a895e8-7312-481f-a7ae-dff4a46c909c",
+      "initial_decision": {
+        "route": "human_review",
+        "reasons": [
+          "refund_not_requested",
+          "damage_below_min",
+          "severity_not_shattered",
+          "severity_probability_below_min"
+        ],
+        "trace_id": "26a895e8-7312-481f-a7ae-dff4a46c909c",
+        "sku": "CER-102",
+        "memory_version": "sku-v3",
+        "memory_version_source": "published_note",
+        "router_memory_contract": "sku-v1",
+        "memory_read": {
+          "status": "published",
+          "notes": [
+            {
+              "note_id": "CER-102-visual-reference",
+              "version": 3,
+              "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+              "content_sha256": "800b13839a60184362c879b8ae78583461d645b06884e0a1711e50ccf65b5ea3",
+              "source_trace_ids": [
+                "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+                "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+              ],
+              "counterexample_trace_ids": [
+                "24ca2e95-7205-484f-b5eb-871a24bed836"
+              ],
+              "provenance": [
+                "synthetic"
+              ]
+            }
+          ],
+          "note_id": "CER-102-visual-reference",
+          "version": 3,
+          "authority": "evidence_only"
+        }
+      },
+      "policy_version": "claims-v1",
+      "memory_version": "sku-v3",
+      "memory_version_source": "published_note",
+      "router_memory_contract": "sku-v1",
+      "memory_read": {
+        "status": "published",
+        "notes": [
+          {
+            "note_id": "CER-102-visual-reference",
+            "version": 3,
+            "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+            "content_sha256": "800b13839a60184362c879b8ae78583461d645b06884e0a1711e50ccf65b5ea3",
+            "source_trace_ids": [
+              "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+              "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+            ],
+            "counterexample_trace_ids": [
+              "24ca2e95-7205-484f-b5eb-871a24bed836"
+            ],
+            "provenance": [
+              "synthetic"
+            ]
+          }
+        ],
+        "note_id": "CER-102-visual-reference",
+        "version": 3,
+        "authority": "evidence_only"
+      },
+      "memory_read_at": "this_intake",
+      "routing_trace": {
+        "trace_id": "26a895e8-7312-481f-a7ae-dff4a46c909c",
+        "claim_id": "CM-4486",
+        "policy_version": "claims-v1",
+        "memory_version": "sku-v3",
+        "model_version": "d1.2",
+        "route": "human_review",
+        "reasons": [
+          "refund_not_requested",
+          "damage_below_min",
+          "severity_not_shattered",
+          "severity_probability_below_min"
+        ],
+        "gates": [
+          {
+            "id": "currency",
+            "value": "USD",
+            "op": "==",
+            "threshold": "USD",
+            "pass": true
+          },
+          {
+            "id": "delivered",
+            "value": true,
+            "op": "==",
+            "threshold": true,
+            "pass": true
+          },
+          {
+            "id": "paid",
+            "value": true,
+            "op": "==",
+            "threshold": true,
+            "pass": true
+          },
+          {
+            "id": "eligible",
+            "value": true,
+            "op": "==",
+            "threshold": true,
+            "pass": true
+          },
+          {
+            "id": "single_line",
+            "value": 1,
+            "op": "==",
+            "threshold": 1,
+            "pass": true
+          },
+          {
+            "id": "order_total",
+            "value": 2800,
+            "op": "<=",
+            "threshold": 4000,
+            "pass": true
+          },
+          {
+            "id": "balance",
+            "value": 2800,
+            "op": "<=",
+            "threshold": 2800,
+            "pass": true
+          },
+          {
+            "id": "no_prior_remedy",
+            "value": "none",
+            "op": "==",
+            "threshold": "none",
+            "pass": true
+          },
+          {
+            "id": "no_open_duplicate",
+            "value": 0,
+            "op": "==",
+            "threshold": 0,
+            "pass": true
+          },
+          {
+            "id": "refund_requested",
+            "value": "unspecified",
+            "op": "==",
+            "threshold": "refund",
+            "pass": false
+          },
+          {
+            "id": "model_version",
+            "value": "d1.2",
+            "op": "==",
+            "threshold": "d1.2",
+            "pass": true
+          },
+          {
+            "id": "has_photo",
+            "value": 0.99,
+            "op": ">=",
+            "threshold": 0.95,
+            "pass": true
+          },
+          {
+            "id": "has_damage",
+            "value": 0.4,
+            "op": ">=",
+            "threshold": 0.9,
+            "pass": false
+          },
+          {
+            "id": "matches_sku",
+            "value": 0.96,
+            "op": ">=",
+            "threshold": 0.9,
+            "pass": true
+          },
+          {
+            "id": "severity_label",
+            "value": "intact",
+            "op": "==",
+            "threshold": "shattered",
+            "pass": false
+          },
+          {
+            "id": "severity_prob",
+            "value": 0.02,
+            "op": ">=",
+            "threshold": 0.85,
+            "pass": false
+          },
+          {
+            "id": "review_signal",
+            "value": 0.04,
+            "op": "<=",
+            "threshold": 0.15,
+            "pass": true
+          },
+          {
+            "id": "damage_box",
+            "value": "ok",
+            "op": "==",
+            "threshold": "ok",
+            "pass": true
+          }
+        ],
+        "memory_version_source": "published_note",
+        "router_memory_contract": "sku-v1",
+        "memory_read": {
+          "status": "published",
+          "notes": [
+            {
+              "note_id": "CER-102-visual-reference",
+              "version": 3,
+              "body": "No product-specific finish guidance has been established. Inspect the rim and body and retain human review when the evidence is uncertain.",
+              "content_sha256": "800b13839a60184362c879b8ae78583461d645b06884e0a1711e50ccf65b5ea3",
+              "source_trace_ids": [
+                "7725b96d-fa02-48df-b18f-f1b7653ad3ab",
+                "9d736042-6fa2-44c4-87fa-46cc639c83e5"
+              ],
+              "counterexample_trace_ids": [
+                "24ca2e95-7205-484f-b5eb-871a24bed836"
+              ],
+              "provenance": [
+                "synthetic"
+              ]
+            }
+          ],
+          "note_id": "CER-102-visual-reference",
+          "version": 3,
+          "authority": "evidence_only"
+        }
+      },
+      "model_mode": "fixture",
+      "action_mode": "simulated"
+    },
+    "all_scores_synthetic": true,
+    "approvals": "synthetic_test_principals_not_real_humans"
+  },
+  "holdout_score_inputs_equal": true,
+  "live_fleet_schedule_verified": false,
+  "live_support_lead_approval_verified": false,
+  "independent_human_labels": "not_collected"
+}

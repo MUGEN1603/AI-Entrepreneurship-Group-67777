@@ -1,0 +1,6 @@
+{
+  "version": "section-e-prompts-1.0",
+  "triage": "Retrieve current shop order facts and approved SKU notes. Route using policy gates. Every failed gate requires human review. Never decline automatically.",
+  "curator": "Read scoped source traces, flags, informative approvals, overrides and counterexamples. Propose a concise product fact with provenance. Do not publish or alter financial policy.",
+  "review_evidence": "Compare approved CER-102 glaze references and inspect the physical rim for missing ceramic. Speckles alone are not breakage; a real chip still requires human review."
+}

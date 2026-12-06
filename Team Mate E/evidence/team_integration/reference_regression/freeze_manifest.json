@@ -1,0 +1,24 @@
+{
+  "frozen_before_execution_at": "2026-12-05T21:59:58.759936+00:00",
+  "policy_version": "claimmate-policy-1.0",
+  "model_version": "d1.2-fixture",
+  "policy_sha256": "2cae6c5dd2201b0128f214cd41332afd635e9c43874270a4c67375e09702746d",
+  "prompts_sha256": "a257f97bdb2f4b7c3d0e57dd56b3272b4fb5108d0dc0465f30ad3b0e66680480",
+  "cases_sha256": "d3b87a7e7dccc2e744fe6f5fa7c30680d81027d32c9b226ed73e60a7ffa806c3",
+  "reference_labels_sha256": "33ed0493fe58b1f2cefed4925255f196856757462511d127e56ba8b4ab5c09ac",
+  "router_source_sha256": "2794050ebae5a616550d4e2eb6b6ac8823ae378b17cd54936dbffd5c6e5e1994",
+  "evaluation_source_sha256": "f14ab96321a9df4c43c23f84c56feff998bc1b8abec0cdee95fe93dbee0dcff8",
+  "skill_sha256": "bb9cf169df074b6b4e6292d045f14ab306482bf4d884c70abd56110baa195ccd",
+  "memory_versions_sha256": "27a35878bd12a909454cd0bdd3858681642e72958410c68a92a4734ece221caa",
+  "memory_versions": [
+    1,
+    2
+  ],
+  "item_group_overlap": [],
+  "split_counts": {
+    "development": 12,
+    "held_out_fixture": 12
+  },
+  "provenance": "Synthetic author-created fixtures and policy oracle; no independent human annotation.",
+  "blindness_scope": "Held-out fixture split is separate from curator development traces. It is not a blinded human/real-image study."
+}

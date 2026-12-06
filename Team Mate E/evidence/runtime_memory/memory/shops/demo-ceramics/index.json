@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "shop_id": "demo-ceramics",
+  "notes": [
+    {
+      "note_id": "CER-102-visual-reference",
+      "sku": "CER-102",
+      "kind": "sku_fact",
+      "version": 2,
+      "content_sha256": "7700e133899f279d93c6c29157347c098929c5534dc78c1fcba5856acf546f06"
+    }
+  ]
+}

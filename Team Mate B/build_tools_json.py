@@ -225,6 +225,9 @@ doc = {
     "interrupt_config": {f"{t['mcp_server_url']}::{t['name']}::{t['mcp_server_name']}": False for t in tools},
     "service_operations": service_operations,
 }
-with open(os.path.join(HERE, "tools.json"), "w") as f:
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Team Mate E", "integration"))
+from team_contract import apply_team_contracts
+apply_team_contracts(doc)
+with open(os.path.join(HERE, "tools.json"), "w", encoding="utf-8") as f:
     json.dump(doc, f, indent=2, ensure_ascii=False)
 print("tools:", [t["name"] for t in tools], "| service:", [s["name"] for s in service_operations])

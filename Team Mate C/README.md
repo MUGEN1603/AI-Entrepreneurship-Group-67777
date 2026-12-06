@@ -77,3 +77,8 @@ In `#claims-review`, mention ClaimMate Triage and ask it to process synthetic cl
 sqlite3 "Team Mate C/integration/.claimmate-runtime/ledger.sqlite3" \
   "SELECT result FROM calls WHERE case_key = 'ceramics-demo:CM-4471' ORDER BY id;"
 ```
+
+
+## Orders 3–4: Section E integration
+
+The updated C adapter and E memory service have passed a direct connected synthetic backend replay. See [the runbook](../Team%20Mate%20E/integration/TEAM_RUNBOOK.md) for the read-only ledger feed, persistent cursor, actual versioned memory read, deployment binding, and human approval. Earlier evidence above is historical. Live Fleet scheduling and real publication still require the team workspace and authorized participants.

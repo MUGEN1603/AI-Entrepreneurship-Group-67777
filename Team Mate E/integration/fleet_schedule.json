@@ -1,0 +1,14 @@
+{
+  "schema": "claimmate-section-e-schedule-1.0",
+  "purpose": "Explicit configuration handoff for the existing Fleet curator; not a native Fleet export",
+  "agent": "knowledge-curator-agent",
+  "cron": "0 1 * * *",
+  "timezone": "UTC",
+  "project_local_time": "02:00 Europe/Copenhagen during December 2026",
+  "outcome_prompt": "Call claimmate_curate_completed (limit 100) using the team curator credential. Continue only while has_more, stop on any error, report cursor and source IDs, pending proposals and counterexample. Never publish. Run isolated synthetic evaluation; report that scope.",
+  "executable_local_equivalent": "python -m claimmate_e nightly --data runtime/service --forever",
+  "manual_replay": "python -m claimmate_e nightly --data runtime/service",
+  "installed_in_live_workspace": false,
+  "schedule_status": "Team completed-feed and local scheduler implemented and directly tested; live Fleet connection and scheduled execution pending.",
+  "team_binding": "integration/team_binding.json"
+}

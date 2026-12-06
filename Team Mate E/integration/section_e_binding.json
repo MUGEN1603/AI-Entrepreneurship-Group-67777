@@ -1,0 +1,62 @@
+{
+  "schema": "claimmate-section-e-binding-1.0",
+  "platform": "LangSmith Fleet via Agent Skills and Streamable HTTP MCP",
+  "native_agent_export": false,
+  "skill_folder": "skills/claimmate-memory-evaluation",
+  "course_skill_file": "SKILL.md",
+  "curator_prompt_file": "integration/curator.AGENTS.md",
+  "mcp": {
+    "entrypoint": "python -m claimmate_e mcp",
+    "local_url": "http://127.0.0.1:8765/mcp",
+    "transport": "streamable-http",
+    "authentication": "Static Authorization bearer header bound server-side to actor, role and shop",
+    "credentials_generated_on_first_launch": true,
+    "credentials_in_delivery": false,
+    "tools": [
+      "memory_store_io",
+      "claimmate_run_evaluation",
+      "claimmate_memory_status"
+    ],
+    "tool_contracts": "integration/mcp_tool_contracts.json",
+    "live_public_url": null,
+    "deployment_status": "Standalone and local B/C backend integration verified; live Fleet connection not verified."
+  },
+  "roles": {
+    "claims-triage-agent": [
+      "read",
+      "flag",
+      "trace_append"
+    ],
+    "knowledge-curator-agent": [
+      "read",
+      "curate",
+      "propose",
+      "history",
+      "export"
+    ],
+    "support-lead": [
+      "publish_sku_fact",
+      "rollback_sku_fact"
+    ],
+    "shop-owner": [
+      "publish_policy_proposal",
+      "rollback_policy_proposal"
+    ]
+  },
+  "schedule_file": "integration/fleet_schedule.json",
+  "evaluation_jsonl": "evaluation/langsmith_dataset.jsonl",
+  "ready_without_external_accounts": [
+    "offline_browser_demo",
+    "persistent_memory",
+    "synthetic_evaluation",
+    "curator_scheduler",
+    "authenticated_MCP_service"
+  ],
+  "other_team_interfaces": [
+    "shop_order_lookup",
+    "liquid_d1_system1",
+    "issue_refund_or_replacement",
+    "slack_post_review_card"
+  ],
+  "team_binding": "integration/team_binding.json"
+}

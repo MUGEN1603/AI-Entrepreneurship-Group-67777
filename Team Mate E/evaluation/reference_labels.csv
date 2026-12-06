@@ -1,0 +1,25 @@
+case_id,expected_route,expected_reason_codes,reference_rationale,label_source,adjudication_status
+CM-D01,auto_approve,,Distinct blue cup shattered through the body; clear product evidence. All automatic gates are satisfied.,authored_policy_oracle,not_human_annotated
+CM-D02,auto_approve,,Clear shattered cup with order total $40.00. All automatic gates are satisfied.,authored_policy_oracle,not_human_annotated
+CM-D03,review,severity_not_shattered;has_damage_below_threshold,"A real missing segment at the rim of CER-102, affecting use. The stated policy requires an authorized human review.",authored_policy_oracle,not_human_annotated
+CM-D04,review,severity_not_shattered,Dark glaze speckles coexist with a genuine rim chip; speckles do not excuse the chip. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-D05,review,severity_not_shattered;has_damage_below_threshold,Crushed outer shipping carton; ceramic cup itself is intact. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-D06,review,severity_not_shattered,Torn outer packaging with no visible break on the ceramic item. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-D07,review,severity_not_shattered;has_damage_below_threshold,CER-102 has small dark glaze speckles and a continuous intact rim. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-D08,review,severity_not_shattered,A different CER-102 item has normal speckles; no visible missing ceramic. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-D09,review,matches_sku_below_threshold,Visible shattered red bowl does not match the ordered blue cup. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-D10,review,matches_sku_below_threshold;prior_remedy_or_unknown,Another wrong product is shown; previous remedy state is uncertain. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-D11,review,missing_photo;undecodable_photo,Photo is missing or undecodable; damage cannot be established. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-D12,review,model_timeout,Visual service times out; no typed model result is available. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-H01,auto_approve,,Distinct blue cup shattered through the body; clear product evidence. All automatic gates are satisfied.,authored_policy_oracle,not_human_annotated
+CM-H02,review,order_value_above_cap,Clear shattered cup with order total $40.01. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-H03,review,severity_not_shattered;has_damage_below_threshold,"A real missing segment at the rim of CER-102, affecting use. The stated policy requires an authorized human review.",authored_policy_oracle,not_human_annotated
+CM-H04,review,severity_not_shattered,Dark glaze speckles coexist with a genuine rim chip; speckles do not excuse the chip. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-H05,review,severity_not_shattered;has_damage_below_threshold,Crushed outer shipping carton; ceramic cup itself is intact. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-H06,review,severity_not_shattered,Torn outer packaging with no visible break on the ceramic item. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-H07,review,severity_not_shattered;has_damage_below_threshold,CER-102 has small dark glaze speckles and a continuous intact rim. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-H08,review,severity_not_shattered,A different CER-102 item has normal speckles; no visible missing ceramic. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-H09,review,matches_sku_below_threshold,Visible shattered red bowl does not match the ordered blue cup. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-H10,review,matches_sku_below_threshold;prior_remedy_or_unknown,Another wrong product is shown; previous remedy state is uncertain. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-H11,review,missing_photo;undecodable_photo,Photo is missing or undecodable; damage cannot be established. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated
+CM-H12,review,model_timeout,Visual service times out; no typed model result is available. The stated policy requires an authorized human review.,authored_policy_oracle,not_human_annotated

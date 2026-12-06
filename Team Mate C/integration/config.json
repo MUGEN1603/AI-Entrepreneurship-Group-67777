@@ -1,6 +1,6 @@
 {
   "document_kind": "claimmate_course_design",
-  "design_version": "1.1",
+  "design_version": "1.2",
   "environment": "classroom_demo",
   "shop_id": "ceramics-demo",
   "default_action_mode": "simulated",
@@ -18,7 +18,7 @@
       "display_name": "ClaimMate Triage",
       "project_role": "claims-triage-agent",
       "trigger": "slack_mention",
-      "outcome": "Look up the claim, process it through the guarded triage service, return its route and reasons in the originating Slack thread, and flag missing shop knowledge.",
+      "outcome": "Look up the claim, process it through the guarded triage service, return its route and reasons in the originating Slack thread, and flag missing shop knowledge. On new intake the backend reads scoped published memory and returns the actual note ID and version.",
       "entry_tool": "triage_claim",
       "model": "d1.2",
       "tools": [
@@ -35,10 +35,15 @@
       "project_role": "knowledge-curator-agent",
       "trigger": "daily_schedule",
       "tools": [
-        "memory_store_io"
+        "memory_store_io",
+        "claimmate_completed_claims",
+        "claimmate_curate_completed",
+        "claimmate_run_evaluation",
+        "claimmate_memory_status"
       ],
-      "outcome": "Read new claim traces and decisions since the last successful run; propose scoped shop notes with source IDs and counterexamples for the policy owner.",
-      "exported_bindings": "Team Mate C/agents/curator/tools.json"
+      "outcome": "Fetch completed B/C ledger transitions, commit the persistent cursor only after success, and prepare trace-backed proposals for an authorized human.",
+      "exported_bindings": "Team Mate C/agents/curator/tools.json",
+      "proposed_binding": "Team Mate E/integration/team_binding.json (not a native Fleet export)"
     }
   },
   "slack": {
@@ -66,7 +71,8 @@
     "local_timezone": "Europe/Copenhagen",
     "local_time_during_assignment": "02:00",
     "last_successful_cursor": null,
-    "timezone": "UTC"
+    "timezone": "UTC",
+    "cursor_storage": "Section E team-feed.sqlite3, keyed by shop and stable C ledger identity; no agent-supplied cursor"
   },
   "workflow": {
     "correlation_key": [
@@ -84,6 +90,7 @@
     ],
     "backend_steps": [
       "shop_order_lookup",
+      "published_sku_memory_read",
       "liquid_d1_system1",
       "policy_router"
     ],
@@ -95,7 +102,7 @@
     "fallback_for_invalid_evidence": "human_review",
     "on_duplicate": "return_existing_state_or_receipt",
     "allow_automatic_denial": false,
-    "intake_mapping": "For the classroom demo, seed intake from demo_cases. The planned Slack handler selects one record using the configured shop_id and the exact claim_id from the mention. Send its order_id, line_id, photo_ref, claim_text and requested_remedy with op=triage. If the record is missing or ambiguous, ask for the claim details and leave the case unprocessed.",
+    "intake_mapping": "For the classroom demo, seed intake from demo_cases. The planned Slack handler selects one record using the configured shop_id and the exact claim_id from the mention. Send its order_id, line_id, photo_ref, claim_text and requested_remedy with op=triage. If the record is missing or ambiguous, ask for the claim details and leave the case unprocessed. Additional synthetic CM-4480 through CM-4486 fixtures are defined in Team Mate E/claimmate_e/team.py; no live photo scoring.",
     "review_mapping": "The planned review handler resolves the reviewer reply in the original claim thread and passes its channel_id and message_ts with shop_id, claim_id and op=review_decision. The service verifies the Slack author before applying the live allowlist."
   },
   "tracing": {
@@ -106,7 +113,11 @@
       "policy_version",
       "memory_version",
       "model_mode",
-      "action_mode"
+      "action_mode",
+      "memory_version_source",
+      "router_memory_contract",
+      "memory_read",
+      "memory_read_at"
     ],
     "ledger_references": [
       "trace_id",
@@ -134,8 +145,8 @@
   "connection_status": {
     "slack_triage": "Seven Slack tools in the sandbox export. Mention and threaded reply observed. The original sandbox test reported the tool unavailable. A later Slack run called the demo MCP adapter and returned human_review in the same thread for CM-4471.",
     "triage_claim": "Tested through the ClaimMate-Triage-Demo Fleet connection using the local MCP adapter and a temporary HTTPS tunnel. See Team Mate C/evidence/triage-mcp-slack.json. The course contract retains its placeholder URL for shared hosting.",
-    "review": "Fixture identities and an in-memory ledger. The shared Slack review handler and live reviewer are pending.",
-    "curator": "Daily schedule and zero tools in the sandbox export. Manual test used supplied records. The timer test reached an instruction approval prompt. A scheduled read of the claim ledger is pending.",
+    "review": "Order 2 verified through live Slack reviewer path; see Team Mate C/evidence/triage-mcp-review-slack.json.",
+    "curator": "Completed feed and proposal-only curation implemented and tested against the B/C backend using synthetic fixtures. Live Fleet MCP binding and scheduled run still pending.",
     "shared_ids": "Null entries under live_bindings have no verified shared binding recorded here."
   },
   "demo_cases": {
@@ -161,5 +172,17 @@
       "expected_route": "auto_refund",
       "requested_remedy": "refund"
     }
+  },
+  "section_e": {
+    "shop_id": "ceramics-demo",
+    "memory_port": 8766,
+    "memory_auth": "Authorization bearer role-bound token",
+    "triage_port": 8765,
+    "triage_auth": "X-ClaimMate-Key",
+    "memory_data_default": "Team Mate C/integration/.claimmate-runtime/section-e-memory",
+    "ledger_default": "Team Mate C/integration/.claimmate-runtime/ledger.sqlite3",
+    "binding": "Team Mate E/integration/team_binding.json",
+    "memory_version_meaning": "sku-v1 is the B router contract label, not evidence that a note was read. The C adapter reports memory_read.note_id/version/content_sha256 and memory_version_source; sku-vN maps to the actual integer N for the canonical note.",
+    "live_binding_verified": false
   }
 }
