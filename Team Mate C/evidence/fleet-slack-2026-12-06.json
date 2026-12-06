@@ -1,0 +1,122 @@
+{
+  "recorded_on": "2026-12-06",
+  "timezone": "Europe/Copenhagen",
+  "tested_repo_commit": "b7c3d315e1a851778b7242af98e2bb509946ca40",
+  "shop_id": "ceramics-demo",
+  "modes": {
+    "transport": "live Slack and LangSmith Fleet",
+    "model": "recorded fixture",
+    "action": "simulated"
+  },
+  "clear_claim_slack": {
+    "claim_id": "CM-4470",
+    "order_id": "ORD-1024",
+    "completed_simulated_refunds": 1,
+    "initial": {
+      "ledger_call_id": 8,
+      "slack_request_ts": "1796555282.693839",
+      "slack_reply_ts": "1796555508.530329",
+      "trace_id": "738a71b7-aa66-4012-8d9c-36bc9c3eb78c",
+      "route": "auto_refund",
+      "status": "completed",
+      "receipt_id": "SIM-CM-4470-01"
+    },
+    "repeat": {
+      "ledger_call_id": 9,
+      "slack_request_ts": "1796555560.548539",
+      "slack_reply_ts": "1796555567.404699",
+      "trace_id": "6314281f-97d5-42a6-94b1-10d4ff94b016",
+      "route": "return_existing_receipt",
+      "status": "completed",
+      "receipt_id": "SIM-CM-4470-01"
+    }
+  },
+  "curator": {
+    "connection_verified": true,
+    "attached_skill": "claimmate-memory-evaluation",
+    "tools": [
+      "claimmate_completed_claims",
+      "claimmate_curate_completed",
+      "memory_store_io",
+      "claimmate_memory_status",
+      "claimmate_run_evaluation"
+    ],
+    "daily_schedule_utc": "0 1 * * *",
+    "temporary_schedule_utc": "15 11 6 12 *",
+    "temporary_schedule_paused_after_test": true,
+    "scheduled": {
+      "triggered_at": "2026-12-06T12:15:00+01:00",
+      "fleet_thread_id": "01a24b10-8e49-70da-bdc7-4f7c4fff398c",
+      "cursor_before": 0,
+      "cursor_after": 9,
+      "scanned_calls": 9,
+      "cursor_committed": true,
+      "proposals": 0,
+      "completed_records": [
+        {
+          "claim_id": "CM-4471",
+          "final_decision": "replacement",
+          "source_trace_id": "84533909-5546-4769-a969-05269c7fa0cf"
+        },
+        {
+          "claim_id": "CM-4470",
+          "final_decision": "refund",
+          "source_trace_id": "738a71b7-aa66-4012-8d9c-36bc9c3eb78c"
+        }
+      ]
+    },
+    "manual_repeat": {
+      "fleet_thread_id": "01a24b11-7bc0-756f-ad78-1c96e9c575f7",
+      "cursor_before": 9,
+      "cursor_after": 9,
+      "scanned_calls": 0,
+      "proposals": 0,
+      "completed_records": []
+    },
+    "run_note": "The scheduled run and manual repeat both requested an unrelated instruction edit. The operator rejected that edit before the tool call and result completed.",
+    "pending_claims_preview": {
+      "fleet_thread_id": "01a24b13-dc13-706d-beeb-e242b05fbd05",
+      "cursor_before": 9,
+      "scanned_through": 12,
+      "scanned_calls": 3,
+      "cursor_committed": false,
+      "completed_records": [],
+      "pending_intake_call_ids": {
+        "CM-4482": 10,
+        "CM-4480": 11,
+        "CM-4481": 12
+      }
+    }
+  },
+  "reviewer_handoff": {
+    "status": "pending authorized human review",
+    "cases": [
+      {
+        "claim_id": "CM-4480",
+        "slack_parent_ts": "1796555650.733359",
+        "intake_trace_id": "1812eac2-5b2e-4b77-81fe-968d670c3a71",
+        "route": "human_review",
+        "status": "pending_review",
+        "receipt_id": null
+      },
+      {
+        "claim_id": "CM-4481",
+        "slack_parent_ts": "1796555652.378169",
+        "intake_trace_id": "fcdb2cad-0839-4fb0-aa2b-eeb3c6a71b56",
+        "route": "human_review",
+        "status": "pending_review",
+        "receipt_id": null
+      },
+      {
+        "claim_id": "CM-4482",
+        "slack_parent_ts": "1796555641.180639",
+        "intake_trace_id": "34069d50-57ac-4eab-93b6-34c5d0225dcf",
+        "route": "human_review",
+        "status": "pending_review",
+        "receipt_id": null
+      }
+    ],
+    "human_publication_verified": false,
+    "later_triage_reads_verified": false
+  }
+}

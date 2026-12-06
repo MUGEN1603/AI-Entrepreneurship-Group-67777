@@ -35,4 +35,6 @@ A assembles the group pitch and four course design files. C's group contribution
 
 ## Orders 3–4: Section E integration
 
-The updated C adapter and E memory service have passed a direct connected synthetic backend replay. See [the runbook](../Team%20Mate%20E/integration/TEAM_RUNBOOK.md) for the read-only ledger feed, persistent cursor, actual versioned memory read, deployment binding, and human approval. Earlier evidence above is historical. Live Fleet scheduling and real publication still require the team workspace and authorized participants.
+On 6 December the connected Fleet schedule fetched `CM-4471` and `CM-4470` from the existing B/C ledger. The cursor advanced from `0` to `9`; the manual repeat returned zero completed records at cursor `9`. The clear claim produced one simulated refund and reused its receipt on Slack replay. See the [redacted Slack and Fleet record](evidence/fleet-slack-2026-12-06.json).
+
+The three development claims are pending human review in Slack. An authorized reviewer must supply the two glaze decisions (`CM-4480`, `CM-4481`) and the chip-control decision (`CM-4482`). The support lead reviews and publishes the v1 and v2 notes. C then captures `CM-4483` at v1 and `CM-4484`/`CM-4485` at v2, including review with no receipt for the chip. See the [team runbook](../Team%20Mate%20E/integration/TEAM_RUNBOOK.md#order-4-live-proof).
