@@ -1,9 +1,0 @@
-{"actor_id":"demo-reviewer-D","at":"2026-12-05T14:18:42Z","object_id":"T-GLAZE-1","operation":"trace_append","provenance":"synthetic","role":"reviewer","seq":1}
-{"actor_id":"demo-reviewer-D","at":"2026-12-05T14:18:42Z","object_id":"T-GLAZE-2","operation":"trace_append","provenance":"synthetic","role":"reviewer","seq":2}
-{"actor_id":"demo-reviewer-D","at":"2026-12-05T14:18:42Z","object_id":"T-RIM-1","operation":"trace_append","provenance":"synthetic","role":"reviewer","seq":3}
-{"actor_id":"demo-reviewer-D","at":"2026-12-05T14:18:42Z","object_id":"T-CLEAR-1","operation":"trace_append","provenance":"synthetic","role":"reviewer","seq":4}
-{"actor_id":"demo-nightly-curator","at":"2026-12-05T14:18:42Z","base_version":0,"conflicts":[],"object_id":"PROP-CER-102-V1","operation":"propose","role":"curator","seq":5}
-{"actor_id":"demo-support-lead","approval_reason":"Synthetic lead approval of the generic baseline; no policy change.","at":"2026-12-05T14:18:42Z","object_id":"CER-102-visual-reference","operation":"publish","proposal_id":"PROP-CER-102-V1","role":"support_lead","runtime_policy_changed":false,"seq":6,"version":1}
-{"actor_id":"demo-triage","at":"2026-12-05T14:18:42Z","object_id":"FLAG-CER-102-GLAZE","operation":"flag","role":"triage","seq":7,"trace_ids":["T-GLAZE-1","T-GLAZE-2","T-RIM-1"]}
-{"actor_id":"demo-nightly-curator","at":"2026-12-05T14:18:42Z","base_version":1,"conflicts":[],"object_id":"PROP-CER-102-V2","operation":"propose","role":"curator","seq":8}
-{"actor_id":"demo-support-lead","approval_reason":"Synthetic support lead verifies the authored product reference, both development precedents and the real-chip control. Publish a factual SKU note only.","at":"2026-12-05T14:18:42Z","object_id":"CER-102-visual-reference","operation":"publish","proposal_id":"PROP-CER-102-V2","role":"support_lead","runtime_policy_changed":false,"seq":9,"version":2}

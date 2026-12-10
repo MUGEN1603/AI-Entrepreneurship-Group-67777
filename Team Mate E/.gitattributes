@@ -1,3 +1,0 @@
-# Keep the evidence and manifest hashes stable across checkouts.
-* text=auto eol=lf
-*.csv -text

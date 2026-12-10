@@ -10,7 +10,6 @@
   "curator": {"credential_role": "curator", "schedule_utc": "0 1 * * *", "trigger": "Fleet schedule", "prompt": "integration/curator.AGENTS.md", "tools": ["claimmate_completed_claims", "claimmate_curate_completed", "memory_store_io", "claimmate_memory_status", "claimmate_run_evaluation"], "publication_allowed": false},
   "publisher": {"credential_role": "support_lead", "human_only": true, "command": "python -m claimmate_e team-publish", "never_bind_to_agent": true},
   "verification": {
-    "direct_backend_synthetic_replay": "evidence/team_integration/connected_replay.json",
     "live_team_evidence": "../Team Mate C/evidence/fleet-slack-2026-12-06.json",
     "live_fleet_mcp_binding": true,
     "live_schedule_execution": true,

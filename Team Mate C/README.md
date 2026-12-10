@@ -8,24 +8,13 @@ Fleet and Slack integration, agent exports, simulator evidence, and the individu
 
 | Folder or file | Contents |
 | --- | --- |
-| [agents/triage](agents/triage/) | ClaimMate Triage instructions, settings, tool list, and [original Fleet ZIP](agents/triage/ClaimMate_Triage.zip) |
-| [agents/curator](agents/curator/) | ClaimMate Curator instructions, settings, tool list, and [original Fleet ZIP](agents/curator/ClaimMate_Curator.zip) |
 | [integration](integration/) | Member C's [course `config.json`](integration/config.json), offline replay and [Triage MCP adapter](integration/triage_mcp.py) |
-| [evidence](evidence/) | Connected Slack result, local MCP checks, archived replays and screenshots |
+| [evidence](evidence/) | Connected Slack/Fleet results, local MCP checks and offline trace logs |
 | [report](report/Gaurav_Pandey_ClaimMate_Individual.pdf) | One-page individual report and its editable [Markdown source](report/Gaurav_Pandey_ClaimMate_Individual.md) |
-| [references](references/ClaimMate_Five_Person_Project_Plan.pdf) | The team's five-person project plan |
-| [TEAM_HANDOFF.md](TEAM_HANDOFF.md) | The verified Order 1 result and owners and checks for Orders 2–4 |
 
-## Fleet export status
+## Design ownership
 
-The ZIPs are the original files downloaded from Fleet. Their unpacked `AGENTS.md` and `tools.json` files match the exports exactly. The unpacked `config.json` files omit the original user, organization, tenant, OAuth provider, and trigger identifiers. The ZIPs retain those identifiers. Share this full folder with the team in a private repository.
-
-| Agent | Exported settings and test evidence |
-| --- | --- |
-| Triage | Seven Slack tools. The sandbox Slack mention for `CM-4471` received a threaded response. The local MCP adapter runs Member B’s router. The exported sandbox record predates that adapter. |
-| Curator | Daily schedule `0 1 * * *` (`01:00 UTC`, `02:00` Copenhagen in December). The export records zero tools. A manual test preserved the source trace ID. A separate timer run reached the instruction approval step. |
-
-The team can review the files on GitHub. Hosted agent access is managed in the Fleet workspace. Use the `integration/config.json` file as Member C's contribution when assembling the final course submission. Members B, D and E provide the course-level `tools.json`, `AGENTS.md`, and `SKILL.md`.
+Use `integration/config.json` as Member C's contribution when assembling the final course submission. Members B, D and E provide `tools.json`, `AGENTS.md`, and `SKILL.md`.
 
 ## Run the offline examples
 
@@ -81,4 +70,4 @@ sqlite3 "Team Mate C/integration/.claimmate-runtime/ledger.sqlite3" \
 
 ## Orders 3–4: Section E integration
 
-The December 6 Fleet check used the connected Team E memory service and the existing B/C ledger. Triage refunded `CM-4470` once in the simulator and reused its receipt on Slack replay. A scheduled Curator run processed two completed claims without pasted input, and a manual repeat returned zero new records. See the [redacted evidence](evidence/fleet-slack-2026-12-06.json). The original Fleet ZIPs above are historical exports. Follow the [team runbook](../Team%20Mate%20E/integration/TEAM_RUNBOOK.md) for live reviewer decisions, human publication and later Triage reads.
+The December 6 Fleet check used the connected Team E memory service and the existing B/C ledger. Triage refunded `CM-4470` once in the simulator and reused its receipt on Slack replay. A scheduled Curator run processed two completed claims without pasted input, and a manual repeat returned zero new records. See the [redacted evidence](evidence/fleet-slack-2026-12-06.json). Follow the [team runbook](../Team%20Mate%20E/integration/TEAM_RUNBOOK.md) for live reviewer decisions, human publication and later Triage reads.
