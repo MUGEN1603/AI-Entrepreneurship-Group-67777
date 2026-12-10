@@ -27,8 +27,7 @@
         "memory_store_io",
         "slack_reply_to_message",
         "slack_read_thread_messages"
-      ],
-      "exported_bindings": "Team Mate C/agents/triage/tools.json"
+      ]
     },
     "curator": {
       "display_name": "ClaimMate Curator",
@@ -42,7 +41,6 @@
         "claimmate_memory_status"
       ],
       "outcome": "Fetch completed B/C ledger transitions, commit the persistent cursor only after success, and prepare trace-backed proposals for an authorized human.",
-      "exported_bindings": "Team Mate C/agents/curator/tools.json",
       "proposed_binding": "Team Mate E/integration/team_binding.json (not a native Fleet export)"
     }
   },

@@ -2,48 +2,26 @@
 
 **Owner:** Govind Nair, s252719 · DTU 38113 · Module 4
 
-Open **ClaimMate_Section_E.html** in a browser. It works offline and needs no installation. On Windows, **Start_ClaimMate.cmd** opens it directly. The completed evidence is embedded, including the versioned memory, source traces, comparison cases and executed test results. The local role buttons are explicitly synthetic demonstrations. The blind-review screen can collect and export new reviewer labels and measured timing.
+## Start here
 
-## Team integration release — start here
+- [integration/TEAM_RUNBOOK.md](integration/TEAM_RUNBOOK.md): exact C/E launch, binding, verified-review and live evidence steps.
+- [claimmate_e/team.py](claimmate_e/team.py): read-only final-claim feed, persistent checkpoint and proposal-only curation.
+- [SKILL.md](SKILL.md): E's group procedure for intake, escalation, human resolution, curation, publication, evaluation, replay and rollback.
+- [schemas/memory_store_io.schema.json](schemas/memory_store_io.schema.json): JSON schema for `memory_store_io`.
+- [evaluation/](evaluation/): 24 synthetic fixtures (`cases.json`), `reference_labels.json`, `blind_cases.csv`, `frozen_prompts.json`, and `reference_memory.json`.
+- [integration/](integration/): team contracts (`team_binding.json`, `team_tool_contracts.json`, `team_contract.py`, `fleet_schedule.json`) and agent prompts (`triage.AGENTS.md`, `curator.AGENTS.md`).
+- [tests/](tests/): executable unit, router, evaluation, team-integration, and MCP protocol tests.
+- [reports/ClaimMate_Section_E_Individual_s252719.pdf](reports/ClaimMate_Section_E_Individual_s252719.pdf): one-page individual report.
 
-- `integration/TEAM_RUNBOOK.md`: exact C/E launch, binding, verified-review and live evidence steps.
-- `claimmate_e/team.py`: read-only final-claim feed, persistent checkpoint and proposal-only curation.
-- `evidence/team_integration/connected_replay.json`: executed connected synthetic replay using B and C code (not a live Fleet trace).
-- `evidence/team_integration/reference_regression/` contains the reference evaluation with the model version check. The HTML, pitch slides, evidence PDF and `evidence/release/` retain the earlier standalone results.
-- [Independent review instructions](evaluation/human_review/REVIEW.md) accompany the separate blank A and D sheets. Reviewers should finish before consulting the demo, answer key or results.
-- `reports/PITCH_HANDOFF.md`: precise metrics, scope, handoff and remaining live evidence.
+The team service requires the accompanying B/C integration files in the repository. Use team shop `ceramics-demo`, C's existing port 8765 and private `X-ClaimMate-Key`, E's separate memory port 8766 and private role-bound bearer token.
 
-The team service requires the accompanying B/C integration changes in the repository update bundle. Use team shop `ceramics-demo`, C's existing port 8765 and private X-ClaimMate-Key, E's separate memory port 8766 and private role-bound bearer token. No credential or working SQLite database is included.
+## Running tests and CLI
 
-## The finished deliverables
+From `Team Mate E`:
 
-| File or directory | Purpose |
-| --- | --- |
-| `SKILL.md` | E's complete group procedure: intake, escalation, human resolution, curation, publication, evaluation, replay and rollback. |
-| `skills/claimmate-memory-evaluation/` | Portable Fleet/Agent Skills folder containing the same skill and its supporting resources. |
-| `claimmate_e/` | Implemented Python memory, reference router, simulated action ledger, evaluator, curator, launchers and authenticated MCP transport. |
-| `evidence/release/` | Completed comparison, exact note diff, trace-backed v1/v2, successful rollback and case-level results. |
-| `evidence/runtime_memory/` | Readable standalone synthetic memory exports (runtime SQLite excluded from delivery). |
-| `evaluation/` | 24 synthetic fixtures, 12/12 split, separate oracle references, label-hidden CSV and importable LangSmith examples. |
-| `integration/` | Finished MCP contracts and Section E's explicit Fleet bindings/schedule metadata. |
-| `reports/` | Individual one-page PDF and complete evidence report, with editable Markdown source. |
-| `tests/` | Executable acceptance tests, including actual MCP HTTP discovery and calls. |
+```bash
+python3 -m unittest discover -s tests -v
+uv run --python 3.13 --with-requirements requirements-mcp.txt python -m unittest discover -s tests -v
+```
 
-## Running the completed programs
-
-The browser demo works without Python. The memory and evaluation core uses Python 3.10+ and its standard library. Run **Run_Evaluation.cmd** on Windows or **run_evaluation.sh** on macOS/Linux to regenerate results. The equivalent command is `python -m claimmate_e evaluate --output evaluation/latest`.
-
-The optional Fleet service is already implemented. **Start_Fleet_Server.cmd** / **start_fleet_server.sh** create an isolated environment, install the pinned MCP packages, provision private role-bound credentials and start the endpoint at `http://127.0.0.1:8765/mcp`. A complete Dockerfile is also supplied. A cloud Fleet agent needs the deployed service's reachable HTTPS address and its assigned credential. The first launch writes credentials privately to `runtime/service/access.json`; never give publisher credentials to the triage or curator agent. For an external hostname, supply `--allowed-host` or `CLAIMMATE_ALLOWED_HOSTS` at deployment.
-
-`python -m claimmate_e nightly --data runtime/service` executes proposal-only curation immediately. Adding `--forever` runs the completed scheduler at 01:00 UTC daily, with catch-up after a restart. No live schedule was installed in your account.
-
-`python -m claimmate_e score predictions.jsonl` evaluates one supplied prediction per fixture case. This gives B/C a working comparison interface without editing the evaluator. Prediction records contain `case_id`, `actual_route` and `reasons`.
-
-## Evidence status
-
-On 6 December, [Gaurav’s Fleet record](../Team%20Mate%20C/evidence/fleet-slack-2026-12-06.json) shows the scheduled Curator picking up CM-4470 and CM-4471 once. A repeat returned no completions. A later preview excluded three pending reviews. The operator rejected an unrelated instruction edit on both runs. The claims and scores were fixtures and the remedies were simulated.
-
-The [handoff](reports/PITCH_HANDOFF.md) lists the remaining steps on the same team ledger. The version comparison and approvals in the local replay are simulated. Independent A/D results remain outstanding.
-
-The [individual report](reports/ClaimMate_Section_E_Individual_s252719.pdf) includes the connected run. Govind still needs to confirm the assigned Week 10 reading and submit the report through DTU Learn.
-
+Use `python3 -m claimmate_e --help` for evaluation (`evaluate`), nightly curation (`nightly`), and MCP server (`mcp`) commands. On 6 December, [Gaurav’s Fleet record](../Team%20Mate%20C/evidence/fleet-slack-2026-12-06.json) recorded the live Slack and scheduled Curator runs against the shared B/C ledger.
